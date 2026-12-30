@@ -1,0 +1,481 @@
+/* ═══════════════════════════════════════════════════════════
+   LE BAY BEACH RESORT — Premium Micro-Interactions & UI Polish
+   Selective, GPU-friendly, 60fps, reduced-motion safe.
+   Also unifies borderless stylish brand wordmark & safe lamp/rope spacing.
+═══════════════════════════════════════════════════════════ */
+
+/* ── 1. BORDERLESS STYLISH BRAND LOGO & WORDMARK (REQ #3) ── */
+.brand,
+html[data-theme="night"] .brand {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 2px 6px 2px 0 !important;
+  gap: 8px !important;
+}
+
+.brand:hover,
+.brand:focus-visible,
+html[data-theme="night"] .brand:hover {
+  background: none !important;
+  box-shadow: none !important;
+  transform: translate3d(0, -1px, 0);
+}
+
+.brand-name {
+  font-family: "Gate Script", cursive !important;
+  font-size: clamp(28px, 3vw, 44px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1.05 !important;
+  color: #fff !important;
+  text-shadow: 0 2px 10px rgba(4, 18, 39, 0.72), 0 0 22px rgba(4, 18, 39, 0.35) !important;
+}
+
+@media (max-width: 720px) {
+  .brand-name {
+    font-size: clamp(20px, 5.4vw, 26px) !important;
+  }
+  .brand {
+    max-width: calc(100vw - 64px) !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-name {
+    font-size: 18.5px !important;
+  }
+}
+
+/* Smoothly fade out the resort logo/wordmark after the open gate before the Rooms section */
+#site-header {
+  transition: opacity 480ms cubic-bezier(.22, 1, .36, 1), visibility 480ms ease, transform 520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+#site-header.is-visible.is-past-gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -14px, 0);
+}
+
+html[data-theme="night"] .brand-name {
+  color: #fdf6e4 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88), 0 0 26px rgba(215, 189, 142, 0.38) !important;
+}
+
+/* Remove white background glow inside logo illustration via multiply blend where light, crisp drop-shadow */
+.logo-slot img,
+.brand-logo-slot img,
+.logo-slot #loader-scene {
+  filter: drop-shadow(0 4px 12px rgba(4, 18, 39, 0.38));
+}
+
+/* ── 2. TOP SCROLL PROGRESS HAIRLINE ────────────────────── */
+.lb-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9200;
+  width: 100%;
+  height: 2.5px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #06265c, #8a6d3b, #d7bd8e);
+  will-change: transform;
+}
+
+html[data-theme="night"] .lb-progress-bar {
+  background: linear-gradient(90deg, #8a6d3b, #d7bd8e, #ffe7b3);
+}
+
+/* ── 3. BUTTON PRESS & TACTILE FEEDBACK ────────────────── */
+.gate-actions a,
+.rooms-cta-btn,
+.room-band-btn,
+.ring-arrow,
+.fac-rbtn,
+.fac-back-add,
+.fac-bag-btn,
+.fac-toggle button,
+.wc-btn,
+.wc-back,
+.rooms-footer-links a,
+.room-book-submit {
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.gate-actions a:active,
+.rooms-cta-btn:active,
+.room-band-btn:active,
+.ring-arrow:active,
+.fac-rbtn:active,
+.fac-back-add:active,
+.fac-bag-btn:active,
+.wc-btn:active,
+.wc-back:active,
+.room-book-submit:active {
+  transform: scale(0.96) !important;
+}
+
+/* ── 4. ROPE ISOLATION (REQ #5) — NEVER BLOCKS CONTROLS ── */
+.lb-rope-control {
+  z-index: 9500 !important;
+  right: clamp(10px, 1.8vw, 28px) !important;
+  width: 56px !important;
+  pointer-events: none !important;
+}
+
+.lb-rope-hint {
+  display: none !important;
+}
+
+/* Keep right-aligned nav pills & toolbars safely clear of the rope */
+@media (min-width: 721px) {
+  .about-header .section-nav,
+  .site-header .section-nav,
+  .wc-back {
+    margin-right: 76px !important;
+  }
+
+  .fac-header {
+    padding-right: clamp(86px, 8vw, 128px) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .lb-rope-control {
+    right: 6px !important;
+    width: 44px !important;
+  }
+  .lb-rope-cord {
+    height: 44px !important;
+    width: 3.5px !important;
+  }
+  .lb-rope-handle {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .lb-rope-fringe {
+    width: 11px !important;
+    height: 16px !important;
+  }
+  .about-header .section-nav,
+  .site-header .section-nav,
+  .wc-back {
+    margin-right: 48px !important;
+  }
+  .about-header .section-nav,
+  .site-header .section-nav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: calc(100vw - 66px) !important;
+    gap: 10px !important;
+    padding: 7px 12px !important;
+  }
+  .about-header .section-nav::-webkit-scrollbar,
+  .site-header .section-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .about-header .section-nav a,
+  .site-header .section-nav a {
+    white-space: nowrap !important;
+    flex: 0 0 auto;
+    font-size: 9.5px !important;
+  }
+}
+
+/* ── 5. CHINESE LANTERNS — NEVER TOUCH TEXT (REQ #2) ────── */
+.lantern-fixture--left {
+  left: clamp(4px, 1vw, 18px) !important;
+  width: clamp(66px, 6.2vw, 108px) !important;
+  pointer-events: auto;
+}
+
+.lantern-fixture--right {
+  right: clamp(68px, 6.4vw, 98px) !important;
+  width: clamp(66px, 6.2vw, 108px) !important;
+}
+
+.lantern-fixture--left .lantern-cord { height: clamp(36px, 5vh, 66px) !important; }
+.lantern-fixture--right .lantern-cord { height: clamp(26px, 3.8vh, 52px) !important; }
+
+.fac-lantern-left { left: clamp(4px, 0.8vw, 16px) !important; width: clamp(58px, 5vw, 88px) !important; }
+.fac-lantern-right { right: clamp(64px, 5.8vw, 92px) !important; width: clamp(58px, 5vw, 88px) !important; }
+
+.editorial-lantern-accent { display: none !important; }
+
+@media (max-width: 960px) {
+  .rooms-stage-header {
+    width: min(68vw, 480px) !important;
+    padding-inline: 16px !important;
+  }
+  .lantern-fixture--left { left: 2px !important; width: 58px !important; }
+  .lantern-fixture--right { right: 54px !important; width: 58px !important; }
+  .fac-lantern-left, .fac-lantern-right { display: none !important; }
+  .lantern-hint { display: none !important; }
+}
+
+@media (max-width: 640px) {
+  .rooms-gallery-wrap {
+    min-height: 680px !important;
+  }
+  .rooms-stage-header {
+    top: 96px !important;
+    width: min(74vw, 300px) !important;
+    padding-inline: 10px !important;
+  }
+  .rooms-caption {
+    bottom: 74px !important;
+    padding-inline: 14px !important;
+  }
+  .rooms-caption .rm-title > span {
+    line-height: 1.18 !important;
+  }
+  .lantern-fixture--left {
+    left: 2px !important;
+    top: 6px !important;
+    width: 40px !important;
+  }
+  .lantern-fixture--right {
+    right: 46px !important;
+    top: 6px !important;
+    width: 40px !important;
+  }
+  .lantern-fixture--left .lantern-cord,
+  .lantern-fixture--right .lantern-cord {
+    height: 16px !important;
+  }
+  .lantern-hint { display: none !important; }
+}
+
+/* ── 6. MOUSE SPOTLIGHT (DESKTOP FINE POINTERS) ────────── */
+.lb-spotlight-host {
+  position: relative;
+}
+
+.lb-spotlight-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(215, 189, 142, 0.14), transparent 65%);
+  transition: opacity 420ms ease;
+}
+
+.lb-spotlight-host:hover::after {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .lb-spotlight-host::after { display: none !important; }
+}
+
+/* ── 7. SKELETON SHIMMER FOR LOADING IMAGES ────────────── */
+.lb-skeleton {
+  background: linear-gradient(90deg, rgba(138, 109, 59, 0.08) 25%, rgba(215, 189, 142, 0.2) 50%, rgba(138, 109, 59, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: lb-shimmer 1.6s linear infinite;
+}
+
+html[data-theme="night"] .lb-skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(215, 189, 142, 0.14) 50%, rgba(255, 255, 255, 0.04) 75%);
+  background-size: 200% 100%;
+}
+
+img[data-lb-fade] {
+  opacity: 0;
+  transition: opacity 520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+img[data-lb-fade].is-loaded {
+  opacity: 1;
+}
+
+@keyframes lb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── 8. FORM INPUT FEEDBACK ────────────────────────────── */
+.room-book-field input:focus,
+.room-book-field textarea:focus {
+  outline: none;
+  border-color: #d7bd8e !important;
+  box-shadow: 0 0 0 3px rgba(215, 189, 142, 0.24) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.room-book-field input:user-valid {
+  border-color: rgba(114, 212, 152, 0.72) !important;
+}
+
+.room-book-field input:user-invalid {
+  border-color: rgba(255, 122, 106, 0.8) !important;
+}
+
+/* ── 9. FLOATING CONTEXTUAL QUICK TOOLBAR (INDEX) ──────── */
+.lb-float-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 8800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  background: rgba(6, 38, 92, 0.86);
+  border: 1px solid rgba(215, 189, 142, 0.42);
+  box-shadow: 0 14px 36px rgba(4, 18, 39, 0.34);
+  backdrop-filter: blur(12px);
+  transform: translate(-50%, 110px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 420ms cubic-bezier(.19, 1, .22, 1), opacity 320ms ease;
+}
+
+.lb-float-bar.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html[data-theme="night"] .lb-float-bar {
+  background: rgba(6, 13, 29, 0.9);
+  border-color: rgba(215, 189, 142, 0.5);
+}
+
+.lb-float-bar a {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #f6f3ec;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.lb-float-bar a:hover,
+.lb-float-bar a.is-active {
+  background: #d7bd8e;
+  color: #041a3c;
+}
+
+@media (max-width: 520px) {
+  .lb-float-bar {
+    gap: 2px;
+    padding: 4px;
+    bottom: 12px;
+    max-width: 94vw;
+  }
+  .lb-float-bar a {
+    padding: 7px 9px;
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* ── 10. PARTICLE FEEDBACK & UNDO TOAST ────────────────── */
+.lb-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(circle, #fff8dc, #d7bd8e 70%, transparent);
+  box-shadow: 0 0 10px rgba(255, 204, 110, 0.85);
+}
+
+.lb-undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 9600;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #041a3c;
+  color: #f6f3ec;
+  border: 1px solid rgba(215, 189, 142, 0.5);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 340ms cubic-bezier(.19, 1, .22, 1), opacity 280ms ease;
+}
+
+.lb-undo-toast.is-open {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lb-undo-toast button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7bd8e;
+  background: #d7bd8e;
+  color: #041a3c;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+/* ── 11. HOLD-TO-CONFIRM PROGRESS BUTTON ───────────────── */
+.lb-hold-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(215, 189, 142, 0.42);
+  background: transparent;
+  color: rgba(246, 243, 236, 0.8);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lb-hold-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(215, 189, 142, 0.34);
+  transform-origin: left center;
+  transform: scaleX(var(--hold, 0));
+  transition: transform 120ms linear;
+}
+
+.lb-hold-btn span { position: relative; z-index: 1; }
+
+/* ── 12. ZERO HORIZONTAL OVERFLOW GUARD (360px → 1920px) ─ */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-skeleton { animation: none; }
+  img[data-lb-fade] { opacity: 1 !important; transition: none !important; }
+  .lb-float-bar, .lb-undo-toast, .lb-progress-bar { transition: none !important; }
+}

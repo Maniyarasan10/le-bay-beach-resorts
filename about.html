@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06265c" />
+  <title>About Le Bay Beach Resort</title>
+  <link rel="stylesheet" href="assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="assets/theme/interactions.css" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+  <script src="assets/theme/night-theme.js"></script>
+  <script src="assets/theme/interactions.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/theme/motion-engine.js" defer></script>
+  <script src="assets/theme/scroll-motion.js" defer></script>
+  <script src="assets/theme/premium-motion.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --color-ink: #082553;
+      --color-navy: #06265c;
+      --color-deep: #041a3c;
+      --color-paper: #f6f3ec;
+      --color-paper-cool: #e9edf3;
+      --color-copy: #263b5a;
+      --color-accent: #8a6d3b;
+      --color-accent-light: #d7bd8e;
+      --ease-premium: cubic-bezier(.19, 1, .22, 1);
+      --ease-silk: cubic-bezier(.22, 1, .36, 1);
+      /* Editorial typography tokens for About / Vision / Mission */
+      --font-about-display: "Gate Script", cursive;
+      --font-about-caps: "Gate Caps", Georgia, serif;
+      --font-about-editorial: "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    @font-face {
+      font-family: "Gate Script";
+      src: url("assets/gate/script.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Gate Caps";
+      src: url("assets/gate/caps.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: clip;
+      scroll-padding-top: 100px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      min-height: 100%;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      letter-spacing: 0.005em;
+    }
+
+    /* Smooth entry curtain matching the resort gate */
+    .page-entry {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(4, 18, 39, 0.18), rgba(4, 18, 39, 0.42)),
+        url("assets/gate/front.jpg") center / cover no-repeat;
+      opacity: 1;
+      transition: opacity 950ms var(--ease-premium);
+    }
+
+    .page-entry.is-cleared {
+      opacity: 0;
+    }
+
+    /* Top scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      height: 2.5px;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--color-navy), var(--color-accent), var(--color-accent-light));
+    }
+
+    /* Floating header */
+    .about-header {
+      position: fixed;
+      z-index: 30;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .about-header > * {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 2px 6px 2px 0;
+      border: 0;
+      border-radius: 0;
+      color: #fff;
+      background: transparent;
+      box-shadow: none;
+      text-decoration: none;
+      backdrop-filter: none;
+      max-width: min(100%, 380px);
+      transition: transform 420ms var(--ease-premium);
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      transform: translate3d(0, -1px, 0);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .brand {
+        animation: brand-settle 950ms var(--ease-premium) 120ms both;
+      }
+    }
+
+    .brand-logo-slot {
+      position: relative;
+      display: grid;
+      width: 114px;
+      height: 76px;
+      flex: 0 0 auto;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-slot img {
+      display: block;
+      position: absolute;
+      top: -20.78125px;
+      left: -30.28125px;
+      width: 900px;
+      height: 600px;
+      max-width: none;
+      transform: scale(0.1979167);
+      transform-origin: top left;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    @keyframes brand-settle {
+      from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .section-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.2vw, 30px);
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      background: rgba(4, 26, 60, 0.68);
+      box-shadow: 0 10px 28px rgba(4, 18, 39, 0.16);
+      backdrop-filter: blur(14px);
+    }
+
+    .section-nav a {
+      position: relative;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      padding: 4px 0;
+      transition: color 280ms ease, opacity 280ms ease;
+    }
+
+    .section-nav a:not(.return-link)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--color-accent-light);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 380ms var(--ease-premium);
+    }
+
+    .section-nav a[aria-current="location"] {
+      color: #fff;
+    }
+
+    .section-nav a[aria-current="location"]::after,
+    .section-nav a:not(.return-link):hover::after,
+    .section-nav a:not(.return-link):focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .section-nav a:hover,
+    .section-nav a:focus-visible {
+      color: #fff;
+    }
+
+    .section-nav .return-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 2px;
+      padding-right: clamp(12px, 1.6vw, 20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .return-compact {
+      display: none;
+    }
+
+    /* Discrete ambient-motion pause/play control (WCAG 2.2.2) */
+    .motion-toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-left: -4px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: background-color 240ms ease, border-color 240ms ease;
+    }
+
+    .motion-toggle:hover,
+    .motion-toggle:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .motion-toggle:focus-visible {
+      outline: 2px solid var(--color-accent-light);
+      outline-offset: 2px;
+    }
+
+    .motion-toggle svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .motion-toggle .icon-play {
+      display: none;
+    }
+
+    .motion-toggle[data-paused="true"] .icon-pause {
+      display: none;
+    }
+
+    .motion-toggle[data-paused="true"] .icon-play {
+      display: block;
+    }
+
+    /* Side bamboo framing anchored to bottom corners across every section */
+    .bamboo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bamboo-side {
+      position: absolute;
+      bottom: clamp(-24px, -1.6vw, -10px);
+      width: clamp(160px, 16vw, 290px);
+      aspect-ratio: 880 / 1080;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 12px 24px rgba(4, 18, 39, 0.14));
+      will-change: transform;
+    }
+
+    .bamboo-side--left {
+      left: clamp(-52px, -2.6vw, -18px);
+    }
+
+    .bamboo-side--right {
+      right: clamp(-52px, -2.6vw, -18px);
+    }
+
+    .bamboo-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      background: transparent;
+    }
+
+    .bamboo-side--right .bamboo-video {
+      transform: scaleX(-1);
+    }
+
+    /* Hero section */
+    .about-hero {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      background: var(--color-deep);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -8% 0;
+      background:
+        linear-gradient(180deg, rgba(4, 18, 39, 0.22), rgba(4, 18, 39, 0.46)),
+        url("assets/gate/front.jpg") center / cover no-repeat;
+      will-change: transform;
+    }
+
+    .about-hero::after {
+      position: absolute;
+      z-index: 1;
+      inset: auto -8% -1px;
+      height: clamp(140px, 24vh, 260px);
+      background:
+        radial-gradient(ellipse 30% 66% at 16% 76%, rgba(255, 255, 255, 0.68), transparent 75%),
+        radial-gradient(ellipse 28% 72% at 50% 82%, rgba(255, 255, 255, 0.55), transparent 76%),
+        radial-gradient(ellipse 32% 64% at 84% 74%, rgba(255, 255, 255, 0.62), transparent 75%),
+        linear-gradient(180deg, transparent 0%, rgba(246, 243, 236, 0.42) 56%, var(--color-paper) 100%);
+      filter: blur(12px);
+      pointer-events: none;
+      content: "";
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 120px 24px 100px;
+      text-shadow: 0 3px 16px rgba(4, 18, 39, 0.48);
+      will-change: transform, opacity;
+    }
+
+    .hero-copy-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-rule {
+      width: 68px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform-origin: center;
+    }
+
+    .eyebrow {
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding: 0.08em 0.16em 0.14em;
+    }
+
+    .mask-line > span {
+      display: block;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+    }
+
+    .about-hero h1 {
+      margin-top: 4px;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(78px, 14.5vw, 190px);
+      font-weight: 400;
+      line-height: 1.02;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-eyebrow-anim {
+        animation: hero-rise 1100ms var(--ease-premium) 220ms both;
+      }
+
+      .hero-title-anim {
+        animation: mask-rise 1350ms var(--ease-premium) 380ms both;
+      }
+
+      .hero-rule {
+        animation: rule-expand 1100ms var(--ease-premium) 620ms both;
+      }
+    }
+
+    .hero-scroll {
+      position: absolute;
+      z-index: 3;
+      bottom: clamp(26px, 5vh, 50px);
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-navy);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      transform: translateX(-50%);
+      text-shadow: 0 1px 7px rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-scroll i {
+      width: 8px;
+      height: 8px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-scroll i {
+        animation: scroll-prompt 1.8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes scroll-prompt {
+      0%, 100% { translate: 0 -2px; opacity: 0.5; }
+      50% { translate: 0 4px; opacity: 1; }
+    }
+
+    /* Section shared typography */
+    .section-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .section-kicker {
+      color: var(--color-accent);
+      font-family: var(--font-about-caps);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.36em;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      text-rendering: geometricPrecision;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      display: block;
+      width: clamp(44px, 7vw, 108px);
+      height: 1px;
+      background: currentColor;
+      opacity: 0.45;
+      color: var(--color-accent);
+      transform-origin: left center;
+    }
+
+    .value-card--mission .section-kicker,
+    .value-card--mission .section-rule {
+      color: var(--color-accent-light);
+    }
+
+    .value-card--mission .section-kicker {
+      text-shadow: 0 1px 14px rgba(4, 18, 39, 0.45);
+    }
+
+    .bg-watermark {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      font-family: var(--font-about-display);
+      font-weight: 400;
+      line-height: 0.9;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* Story section (#about) */
+    .story-section {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 108vh;
+      min-height: 108svh;
+      overflow: hidden;
+      align-items: center;
+      padding: clamp(104px, 14vh, 170px) clamp(28px, 10vw, 180px);
+      background:
+        radial-gradient(ellipse at 12% 85%, rgba(184, 151, 98, 0.12), transparent 40%),
+        radial-gradient(ellipse at 88% 20%, rgba(6, 38, 92, 0.04), transparent 45%),
+        var(--color-paper);
+    }
+
+    .story-section::after {
+      position: absolute;
+      z-index: 0;
+      inset: auto -6% -1px;
+      height: clamp(120px, 20vh, 220px);
+      background:
+        radial-gradient(ellipse 32% 62% at 18% 82%, rgba(255, 255, 255, 0.78), transparent 76%),
+        radial-gradient(ellipse 34% 72% at 72% 82%, rgba(255, 255, 255, 0.66), transparent 78%),
+        linear-gradient(180deg, transparent 0%, rgba(233, 237, 243, 0.34) 56%, var(--color-paper-cool) 100%);
+      filter: blur(12px);
+      pointer-events: none;
+      content: "";
+    }
+
+    .story-watermark {
+      top: 50%;
+      left: 50%;
+      font-size: clamp(130px, 21vw, 310px);
+      color: rgba(6, 38, 92, 0.042);
+      transform: translate(-50%, -50%);
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 920px);
+      margin: 0 auto;
+      padding-inline: clamp(0px, 2vw, 36px);
+    }
+
+    .story-section h2,
+    .value-card h2 {
+      margin-top: 6px;
+      font-family: var(--font-about-display);
+      font-size: clamp(62px, 8.2vw, 116px);
+      font-weight: 400;
+      letter-spacing: -0.018em;
+      line-height: 1;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+      text-wrap: balance;
+    }
+
+    /* Distinctive editorial presence for the About heading */
+    .story-section h2 {
+      font-size: clamp(68px, 8.9vw, 126px);
+      letter-spacing: -0.022em;
+      text-shadow: 0 3px 28px rgba(6, 38, 92, 0.06);
+    }
+
+    .value-card h2 {
+      font-size: clamp(58px, 7.4vw, 106px);
+      letter-spacing: -0.014em;
+    }
+
+    .value-card--mission h2 {
+      text-shadow: 0 2px 26px rgba(4, 18, 39, 0.32);
+    }
+
+    .story-copy {
+      display: grid;
+      gap: 22px;
+      max-width: 68ch;
+      margin-top: 30px;
+      color: var(--color-copy);
+      font-family: var(--font-about-editorial);
+      font-size: clamp(18.5px, 1.5vw, 22px);
+      font-weight: 400;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      font-feature-settings: "kern" 1, "liga" 1;
+      letter-spacing: 0.014em;
+      line-height: 1.86;
+      text-rendering: optimizeLegibility;
+      text-wrap: pretty;
+    }
+
+    /* Sophisticated editorial lead paragraph */
+    .story-copy p:first-of-type {
+      font-size: 1.06em;
+      font-weight: 400;
+      letter-spacing: 0.018em;
+      line-height: 1.84;
+      text-wrap: pretty;
+    }
+
+    .scroll-word {
+      display: inline;
+      transition: opacity 260ms var(--ease-silk);
+      will-change: opacity;
+    }
+
+    /* ── Monumental Editorial Vision & Mission Showcase (Lenis + GSAP + ScrollTrigger) ── */
+    .values-section.vm-showcase {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.08fr);
+      min-height: auto;
+      overflow: visible;
+      overflow-x: clip;
+      background:
+        radial-gradient(ellipse 70% 50% at 18% 20%, rgba(215, 189, 142, 0.16), transparent 65%),
+        linear-gradient(180deg, #f6f3ec 0%, #eaeff5 52%, #06265c 52%, #041a3c 100%);
+      border-top: 1px solid rgba(138, 109, 59, 0.22);
+    }
+
+    /* Sticky left visual window (desktop) */
+    .vm-sticky-col {
+      position: relative;
+      z-index: 4;
+      background: transparent;
+    }
+
+    .vm-sticky-frame {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: clamp(78px, 10vh, 110px) clamp(28px, 4.2vw, 64px) clamp(40px, 6vh, 64px);
+    }
+
+    .vm-arch-shell {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 3 / 3.9;
+      padding: 12px;
+      border-radius: 260px 260px 22px 22px;
+      border: 1px solid rgba(138, 109, 59, 0.42);
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 34px 80px rgba(4, 24, 58, 0.22);
+      backdrop-filter: blur(8px);
+      transition: border-color 600ms var(--ease-silk), background-color 600ms var(--ease-silk), box-shadow 600ms var(--ease-silk);
+      will-change: transform;
+    }
+
+    .values-section.is-mission-active .vm-arch-shell {
+      border-color: rgba(215, 189, 142, 0.56);
+      background: rgba(215, 189, 142, 0.08);
+      box-shadow: 0 38px 92px rgba(0, 0, 0, 0.48);
+    }
+
+    .vm-arch-window {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 248px 248px 14px 14px;
+      overflow: hidden;
+      background: var(--color-deep);
+    }
+
+    .vm-arch-img {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      will-change: transform, clip-path, opacity;
+    }
+
+    .vm-arch-img--vision {
+      z-index: 1;
+      object-position: center 45%;
+    }
+
+    .vm-arch-img--mission {
+      z-index: 2;
+      object-position: center 42%;
+      clip-path: inset(100% 0% 0% 0%);
+    }
+
+    .vm-arch-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(4, 18, 39, 0.08) 0%, rgba(4, 18, 39, 0) 48%, rgba(4, 18, 39, 0.62) 100%);
+    }
+
+    .vm-arch-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f6f3ec;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .vm-arch-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 189, 142, 0.55);
+      background: rgba(4, 24, 58, 0.58);
+      backdrop-filter: blur(8px);
+      color: var(--color-accent-light);
+    }
+
+    /* Interactive compass chapter switcher + brass scrub rail */
+    .vm-rail-controls {
+      width: min(100%, 420px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vm-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 38, 92, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--color-ink);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background-color 360ms var(--ease-silk), color 360ms var(--ease-silk), border-color 360ms var(--ease-silk), transform 280ms var(--ease-premium);
+    }
+
+    .vm-tab:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent);
+    }
+
+    .vm-tab.is-active {
+      background: var(--color-navy);
+      color: #f6f3ec;
+      border-color: var(--color-navy);
+    }
+
+    .values-section.is-mission-active .vm-tab {
+      border-color: rgba(215, 189, 142, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9edf3;
+    }
+
+    .values-section.is-mission-active .vm-tab.is-active {
+      background: var(--color-accent-light);
+      color: var(--color-deep);
+      border-color: var(--color-accent-light);
+    }
+
+    .vm-progress-track {
+      position: relative;
+      flex: 1 1 auto;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(138, 109, 59, 0.24);
+      overflow: hidden;
+    }
+
+    .vm-progress-fill {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+    }
+
+    .vm-chapters-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vm-chapter {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(92px, 11vw, 150px) clamp(34px, 5.5vw, 96px);
+      overflow: hidden;
+    }
+
+    .vm-chapter--vision {
+      color: var(--color-ink);
+      background: linear-gradient(155deg, rgba(248, 246, 240, 0.96), rgba(233, 237, 243, 0.94));
+    }
+
+    .vm-chapter--mission {
+      color: #f6f3ec;
+      background:
+        radial-gradient(ellipse 65% 55% at 82% 24%, rgba(215, 189, 142, 0.14), transparent 68%),
+        linear-gradient(155deg, #072962, #031533);
+    }
+
+    /* Inline mobile/tablet arched photo (shown below 980px) */
+    .vm-mobile-arch {
+      display: none;
+      width: min(100%, 320px);
+      aspect-ratio: 3 / 3.5;
+      margin: 0 0 28px;
+      padding: 8px;
+      border-radius: 200px 200px 16px 16px;
+      border: 1px solid rgba(138, 109, 59, 0.36);
+      overflow: hidden;
+    }
+
+    .vm-chapter--mission .vm-mobile-arch {
+      border-color: rgba(215, 189, 142, 0.44);
+    }
+
+    .vm-mobile-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 192px 192px 10px 10px;
+      display: block;
+    }
+
+    .vm-chapter > *:not(.bg-watermark) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .vm-watermark {
+      right: clamp(14px, 3vw, 44px);
+      top: clamp(24px, 8vh, 80px);
+      font-family: var(--font-about-editorial);
+      font-size: clamp(140px, 19vw, 270px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .vm-chapter--vision .vm-watermark { color: rgba(138, 109, 59, 0.1); }
+    .vm-chapter--mission .vm-watermark { color: rgba(215, 189, 142, 0.09); }
+
+    .vm-chapter-inner {
+      max-width: 560px;
+    }
+
+    .vm-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .vm-eyebrow-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 109, 59, 0.44);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--color-accent);
+    }
+
+    .vm-chapter--mission .vm-eyebrow-num {
+      border-color: rgba(215, 189, 142, 0.5);
+      color: var(--color-accent-light);
+    }
+
+    .vm-chapter .section-kicker-row {
+      margin: 0;
+    }
+
+    .vm-chapter--mission .section-kicker {
+      color: var(--color-accent-light);
+    }
+
+    .vm-chapter--mission .section-rule {
+      background: linear-gradient(90deg, rgba(215, 189, 142, 0.85), rgba(215, 189, 142, 0.12));
+    }
+
+    .vm-heading {
+      margin: 6px 0 0;
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      font-size: clamp(64px, 7.6vw, 128px);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      color: var(--color-navy);
+      overflow: hidden;
+      padding: 0.04em 0.1em 0.12em 0;
+    }
+
+    .vm-heading > span {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .vm-chapter--mission .vm-heading {
+      color: #f6f3ec;
+    }
+
+    .vm-quote {
+      position: relative;
+      max-width: 44ch;
+      margin: 22px 0 0;
+      padding-left: 24px;
+      border-left: 2px solid rgba(138, 109, 59, 0.38);
+      font-family: var(--font-about-editorial);
+      font-size: clamp(19px, 1.55vw, 24px);
+      font-weight: 400;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      color: var(--color-copy);
+      text-wrap: pretty;
+    }
+
+    .vm-chapter--mission .vm-quote {
+      border-left-color: rgba(215, 189, 142, 0.48);
+      color: rgba(246, 243, 236, 0.94);
+    }
+
+    .vm-word {
+      display: inline;
+      opacity: 0.24;
+      will-change: opacity;
+    }
+
+    .vm-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .vm-pillar {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 109, 59, 0.3);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--color-ink);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: transform 320ms var(--ease-premium), border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .vm-pillar::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      flex: 0 0 auto;
+    }
+
+    .vm-pillar:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-accent);
+      box-shadow: 0 10px 24px rgba(6, 38, 92, 0.1);
+    }
+
+    .vm-chapter--mission .vm-pillar {
+      border-color: rgba(215, 189, 142, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3efe6;
+    }
+
+    .vm-chapter--mission .vm-pillar::before {
+      background: var(--color-accent-light);
+    }
+
+    .vm-chapter--mission .vm-pillar:hover {
+      border-color: var(--color-accent-light);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .vm-compass-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 38px;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--color-accent);
+    }
+
+    .vm-chapter--mission .vm-compass-row {
+      color: var(--color-accent-light);
+    }
+
+    .vm-compass-icon {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      opacity: 0.88;
+      will-change: transform;
+    }
+
+    @media (max-width: 980px) {
+      .values-section.vm-showcase {
+        grid-template-columns: 1fr;
+        background: none;
+      }
+
+      .vm-sticky-col {
+        display: none;
+      }
+
+      .vm-mobile-arch {
+        display: block;
+      }
+
+      .vm-chapter {
+        min-height: auto;
+        padding: clamp(68px, 10vw, 96px) clamp(24px, 7vw, 68px);
+      }
+
+      .vm-quote {
+        padding-left: 18px;
+        font-size: clamp(17.5px, 3.8vw, 20.5px);
+      }
+
+      .vm-heading {
+        font-size: clamp(54px, 13vw, 88px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vm-word { opacity: 1 !important; }
+      .vm-arch-img--mission { clip-path: inset(0% 0% 0% 0%) !important; }
+    }
+
+    /* Keyframes */
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translate3d(0, 20px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes mask-rise {
+      from { opacity: 0; transform: translate3d(0, 105%, 0) skewY(2deg); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) skewY(0deg); }
+    }
+
+    @keyframes rule-expand {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes hero-bg-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(0, 14vh, 0) scale(1.08); }
+    }
+
+    @keyframes hero-copy-exit {
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      to { transform: translate3d(0, -14vh, 0) scale(0.94); opacity: 0; }
+    }
+
+    @keyframes hero-scroll-exit {
+      from { opacity: 1; transform: translate(-50%, 0); }
+      to { opacity: 0; transform: translate(-50%, 22px); }
+    }
+
+    @keyframes bamboo-scroll-left {
+      from { transform: translate3d(0, 2vh, 0) rotate(-1.2deg); }
+      to { transform: translate3d(0, -2.6vh, 0) rotate(1.4deg); }
+    }
+
+    @keyframes bamboo-scroll-right {
+      from { transform: translate3d(0, 2.4vh, 0) rotate(1.2deg); }
+      to { transform: translate3d(0, -2.2vh, 0) rotate(-1.4deg); }
+    }
+
+    @keyframes watermark-story {
+      from { transform: translate(-56%, -44%); }
+      to { transform: translate(-44%, -56%); }
+    }
+
+    @keyframes watermark-float-up {
+      from { transform: translate3d(0, 9vh, 0); }
+      to { transform: translate3d(0, -9vh, 0); }
+    }
+
+    @keyframes watermark-float-down {
+      from { transform: translate3d(0, -7vh, 0); }
+      to { transform: translate3d(0, 10vh, 0); }
+    }
+
+    @keyframes kicker-reveal {
+      from { opacity: 0; transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes rule-draw {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 0.55; }
+    }
+
+    @keyframes heading-mask-reveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 96%, 0);
+      }
+      30% {
+        opacity: 1;
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes story-exit-lift {
+      from { transform: translate3d(0, 0, 0); opacity: 1; }
+      to { transform: translate3d(0, -48px, 0); opacity: 0.42; }
+    }
+
+    @keyframes word-illuminate {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    @keyframes card-depth-left {
+      from { opacity: 0.4; transform: translate3d(-26px, 44px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes card-depth-right {
+      from { opacity: 0.4; transform: translate3d(26px, 56px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Native CSS Scroll-Driven Animations (compositor thread) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .scroll-progress {
+          animation: grow-progress auto linear both;
+          animation-timeline: scroll(root block);
+        }
+
+        .bamboo-side--left {
+          animation: bamboo-scroll-left auto linear both;
+          animation-timeline: scroll(root block);
+        }
+
+        .bamboo-side--right {
+          animation: bamboo-scroll-right auto linear both;
+          animation-timeline: scroll(root block);
+        }
+
+        /* Hero exit choreography */
+        .about-hero {
+          view-timeline: --hero block;
+        }
+
+        .hero-bg {
+          animation: hero-bg-drift auto linear both;
+          animation-timeline: --hero;
+          animation-range: exit 0% exit 100%;
+        }
+
+        .hero-copy {
+          animation: hero-copy-exit auto linear both;
+          animation-timeline: --hero;
+          animation-range: exit 0% exit 86%;
+        }
+
+        .hero-scroll {
+          animation: hero-scroll-exit auto linear both;
+          animation-timeline: --hero;
+          animation-range: exit 0% exit 32%;
+        }
+
+        /* Story section scroll choreography */
+        .story-section {
+          view-timeline: --story block;
+        }
+
+        .story-watermark {
+          animation: watermark-story auto linear both;
+          animation-timeline: --story;
+          animation-range: cover 0% cover 100%;
+        }
+
+        .story-inner {
+          animation: story-exit-lift auto linear both;
+          animation-timeline: --story;
+          animation-range: exit 15% exit 96%;
+        }
+
+        .story-section .section-kicker {
+          animation: kicker-reveal auto linear both;
+          animation-timeline: --story;
+          animation-range: entry 14% cover 36%;
+        }
+
+        .story-section .section-rule {
+          animation: rule-draw auto linear both;
+          animation-timeline: --story;
+          animation-range: entry 18% cover 42%;
+        }
+
+        .story-section .mask-line > span {
+          animation: heading-mask-reveal auto linear both;
+          animation-timeline: --story;
+          animation-range: entry 10% cover 38%;
+        }
+
+        .story-copy {
+          view-timeline: --story-copy block;
+        }
+
+        .story-copy .scroll-word {
+          transition: none;
+          animation: word-illuminate auto linear both;
+          animation-timeline: --story-copy;
+          animation-range: cover var(--w-start, 10%) cover var(--w-end, 48%);
+        }
+
+        /* Values section now driven exclusively by GSAP + ScrollTrigger (.vm-showcase) */
+      }
+    }
+
+    /* Fallback class applied by JS only when Scroll-Driven Animations are unsupported */
+    .is-scroll-fallback .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 900ms var(--ease-premium), transform 900ms var(--ease-premium);
+    }
+
+    .is-scroll-fallback .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (max-width: 960px) {
+      .bamboo-side {
+        width: clamp(185px, 26vw, 260px);
+        opacity: 0.92;
+      }
+
+      .bamboo-side--left {
+        left: -48px;
+      }
+
+      .bamboo-side--right {
+        right: -48px;
+      }
+
+      .values-section {
+        grid-template-columns: 1fr;
+      }
+
+      .value-card {
+        min-height: min(82svh, 760px);
+        padding: clamp(72px, 9vw, 108px) clamp(32px, 9vw, 110px);
+      }
+
+      .value-card--vision,
+      .value-card--mission {
+        padding-inline: clamp(32px, 9vw, 110px);
+      }
+
+      /* Tablet editorial scale */
+      .story-section h2 {
+        font-size: clamp(58px, 9vw, 98px);
+      }
+
+      .value-card h2 {
+        font-size: clamp(54px, 7.8vw, 90px);
+      }
+
+      .story-copy {
+        font-size: clamp(17.5px, 2vw, 20px);
+        line-height: 1.82;
+      }
+
+      .value-card p {
+        font-size: clamp(16.5px, 1.9vw, 19px);
+      }
+
+      .section-kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.31em;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about-header {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .brand {
+        align-self: flex-start;
+        gap: 8px;
+        padding-right: 16px;
+      }
+
+      .brand-logo-slot {
+        width: 90px;
+        height: 60px;
+      }
+
+      .brand-logo-slot img {
+        top: -16.40625px;
+        left: -23.90625px;
+        transform: scale(0.15625);
+      }
+
+      .brand-name {
+        font-size: 15px;
+        letter-spacing: 0.025em;
+      }
+
+      .section-nav {
+        justify-content: center;
+        gap: 4px;
+        padding: 9px 10px;
+      }
+
+      .section-nav a {
+        flex: 1;
+        text-align: center;
+        font-size: 9.5px;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .section-nav .return-link {
+        justify-content: center;
+        gap: 3px;
+        margin-right: 0;
+        padding-right: 0;
+        border-right: 0;
+      }
+
+      .return-full {
+        display: none;
+      }
+
+      .return-compact {
+        display: inline;
+      }
+
+      .motion-toggle {
+        flex: 0 0 26px;
+        width: 26px;
+        height: 26px;
+        margin-left: 0;
+      }
+
+      .bamboo-side {
+        width: clamp(165px, 44vw, 230px);
+        bottom: -14px;
+        opacity: 0.88;
+      }
+
+      .bamboo-side--left {
+        left: -46px;
+      }
+
+      .bamboo-side--right {
+        right: -46px;
+      }
+
+      .story-section {
+        min-height: 92svh;
+        padding: 120px 26px 108px;
+      }
+
+      .story-inner {
+        padding-inline: 0;
+      }
+
+      .story-section h2 {
+        font-size: clamp(50px, 13vw, 72px);
+        letter-spacing: -0.018em;
+      }
+
+      .value-card h2 {
+        font-size: clamp(48px, 12vw, 68px);
+        letter-spacing: -0.014em;
+      }
+
+      .story-copy {
+        gap: 18px;
+        font-size: clamp(16.5px, 4.2vw, 18px);
+        line-height: 1.8;
+      }
+
+      .story-copy p:first-of-type {
+        font-size: 1.04em;
+      }
+
+      .value-card p {
+        font-size: clamp(16px, 4.1vw, 17.5px);
+        line-height: 1.82;
+      }
+
+      .section-kicker-row {
+        gap: 12px;
+      }
+
+      .section-kicker {
+        font-size: 10px;
+        letter-spacing: 0.26em;
+      }
+
+      .story-watermark {
+        font-size: clamp(110px, 36vw, 190px);
+      }
+
+      .value-watermark {
+        font-size: clamp(104px, 34vw, 160px);
+      }
+
+      .value-card {
+        padding: 80px 26px 108px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .story-section h2,
+      .value-card h2 {
+        font-size: clamp(44px, 12.5vw, 56px);
+      }
+    }
+
+    /* Full-screen drifting clouds navigation transition */
+    .cloud-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 75% at 50% 45%, rgba(246, 243, 236, 0.96), rgba(233, 237, 243, 0.92) 55%, rgba(6, 38, 92, 0.88) 100%);
+      transition: opacity 950ms var(--ease-silk);
+    }
+
+    .cloud-transition.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cloud-transition video {
+      position: absolute;
+      inset: -12% -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 1300ms var(--ease-premium), opacity 800ms ease;
+    }
+
+    .cloud-transition .cloud-back {
+      transform: translate3d(-4%, 4%, 0) scale(1.06);
+      filter: brightness(1.06);
+    }
+
+    .cloud-transition .cloud-front {
+      transform: translate3d(5%, 10%, 0) scaleX(-1.12) scaleY(1.12);
+      filter: brightness(1.04);
+    }
+
+    .cloud-transition.is-active .cloud-back {
+      opacity: 0.95;
+      transform: translate3d(2%, -2%, 0) scale(1.14);
+    }
+
+    .cloud-transition.is-active .cloud-front {
+      opacity: 0.9;
+      transform: translate3d(-2%, -1%, 0) scaleX(-1.22) scaleY(1.22);
+    }
+
+    .cloud-transition-label {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--color-navy);
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 650ms ease 240ms, transform 750ms var(--ease-silk) 240ms;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+    }
+
+    .cloud-transition.is-active .cloud-transition-label {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cloud-transition-label small {
+      display: block;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .cloud-transition-label span {
+      display: block;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 1.05;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-entry,
+      .cloud-transition,
+      .cloud-transition video,
+      .cloud-transition-label {
+        transition: none;
+      }
+
+      .scroll-progress {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+</head>
+<body>
+  <div class="page-entry" id="page-entry" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Bamboo framing pinned to bottom-left and bottom-right of every scrolled view -->
+  <div class="bamboo-stage" aria-hidden="true">
+    <div class="bamboo-side bamboo-side--left" id="bamboo-left">
+      <video
+        class="bamboo-video"
+        src="assets/bamboo/two-bamboo-natural.webm"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+    <div class="bamboo-side bamboo-side--right" id="bamboo-right">
+      <video
+        class="bamboo-video"
+        src="assets/bamboo/two-bamboo-natural.webm"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+  </div>
+
+  <header class="about-header">
+    <a class="brand" href="#top" aria-label="Le Bay Beach Resort, beginning">
+      <span class="brand-logo-slot" aria-hidden="true">
+        <img src="assets/loader/figma-frame-transparent.png" alt="" />
+      </span>
+      <span class="brand-name">Le Bay Beach Resort</span>
+    </a>
+    <nav class="section-nav" aria-label="About the resort">
+      <a class="return-link" id="return-link" href="index.html#gate" aria-label="Return to the opening gate">
+        <span class="return-full" aria-hidden="true">&larr; BACK TO INTRO</span>
+        <span class="return-compact" aria-hidden="true">&larr; BACK</span>
+      </a>
+      <a href="#about">ABOUT</a>
+      <a href="#vision">VISION</a>
+      <a href="#mission">MISSION</a>
+      <a href="experiences.html" data-cloud-link aria-label="Pool and Playing Area">
+        <span class="return-full" aria-hidden="true">POOL &amp; PLAY</span>
+        <span class="return-compact" aria-hidden="true">POOL</span>
+      </a>
+      <button
+        type="button"
+        class="motion-toggle"
+        id="motion-toggle"
+        aria-label="Pause bamboo motion"
+        data-paused="false"
+      >
+        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true">
+          <rect x="2" y="1.5" width="2.8" height="9" rx="0.8" />
+          <rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 1.8l7.5 4.2-7.5 4.2z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-hero" id="top" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-copy-inner">
+          <p class="eyebrow hero-eyebrow-anim">LE BAY BEACH RESORT</p>
+          <h1 id="page-title">
+            <span class="mask-line"><span class="hero-title-anim">About Us</span></span>
+          </h1>
+          <span class="hero-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </section>
+
+    <section class="story-section" id="about" aria-labelledby="about-title">
+      <span class="bg-watermark story-watermark" aria-hidden="true">Pondicherry</span>
+      <div class="story-inner scroll-reveal">
+        <div class="section-kicker-row">
+          <p class="section-kicker">LE BAY BEACH RESORT</p>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <h2 id="about-title">
+          <span class="mask-line"><span>About Us</span></span>
+        </h2>
+        <div class="story-copy scroll-copy" data-scroll-words data-start="10" data-span="38">
+          <p>Le Bay Beach Resort is a tranquil oasis nestled along the pristine beaches of Pondicherry. Our resort is a harmonious blend of luxury, comfort and nature by providing the perfect getaway for couples, families, friends and travelers seeking serenity and recreation. Surrounded by the soothing sounds of the waves and breathtaking views of the sea. Le Bay Beach Resort ensures an unforgettable experience filled with relaxation, rejuvenation, adventure, party and cherished memories.</p>
+          <p>Our dedicated team focuses on delivering exceptional grand hospitality, making every guest's stay as comfortable and enjoyable as much as possible. Whether you're here for a peaceful retreat or a vibrant celebration/party, our resort offers the perfect setting to unwind and connect with nature/vibe.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section vm-showcase" id="values-showcase" aria-label="Our vision and mission">
+      <!-- Sticky Arched Coastal Window (Desktop) -->
+      <div class="vm-sticky-col" aria-hidden="true">
+        <div class="vm-sticky-frame">
+          <div class="vm-arch-shell" id="vm-arch-shell">
+            <div class="vm-arch-window">
+              <img class="vm-arch-img vm-arch-img--vision" id="vm-img-vision" src="assets/facilities/img/02.jpg" alt="" />
+              <img class="vm-arch-img vm-arch-img--mission" id="vm-img-mission" src="assets/facilities/img/01.jpg" alt="" />
+              <div class="vm-arch-scrim"></div>
+              <div class="vm-arch-caption">
+                <span class="vm-arch-badge" id="vm-stage-badge">CHAPTER 01</span>
+                <span id="vm-stage-label">OUR VISION</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vm-rail-controls">
+            <button type="button" class="vm-tab is-active" data-vm-jump="#vision">01 VISION</button>
+            <div class="vm-progress-track">
+              <div class="vm-progress-fill" id="vm-progress-fill"></div>
+            </div>
+            <button type="button" class="vm-tab" data-vm-jump="#mission">02 MISSION</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Chapters -->
+      <div class="vm-chapters-col">
+        <article class="vm-chapter vm-chapter--vision" id="vision">
+          <span class="bg-watermark vm-watermark" aria-hidden="true">01</span>
+          <div class="vm-chapter-inner">
+            <div class="vm-mobile-arch">
+              <img src="assets/facilities/img/02.jpg" alt="Serenity Beach shoreline near Le Bay Beach Resort" loading="lazy" />
+            </div>
+            <div class="vm-eyebrow">
+              <span class="vm-eyebrow-num">01</span>
+              <div class="section-kicker-row">
+                <p class="section-kicker">OUR VISION</p>
+                <span class="section-rule" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h2 class="vm-heading"><span>Vision</span></h2>
+            <p class="vm-quote" data-vm-words>To be recognized as a premier and top-rated beach resort destination in Pondicherry, celebrated for our commitment to quality, environmental stewardship and unparalleled guest satisfaction. We envision creating a haven where every guest feels at home and leaves with a renewed spirit and happiness.</p>
+            <ul class="vm-pillars" aria-label="Vision pillars">
+              <li class="vm-pillar">Quality</li>
+              <li class="vm-pillar">Environmental Stewardship</li>
+              <li class="vm-pillar">Guest Happiness</li>
+            </ul>
+            <div class="vm-compass-row">
+              <svg class="vm-compass-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <circle cx="16" cy="16" r="13" opacity="0.55" />
+                <polygon points="16,5 19,16 16,27 13,16" fill="currentColor" fill-opacity="0.18" />
+                <line x1="5" y1="16" x2="27" y2="16" opacity="0.4" />
+                <circle cx="16" cy="16" r="2" fill="currentColor" />
+              </svg>
+              <span>SERENITY BEACH &middot; PONDICHERRY</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="vm-chapter vm-chapter--mission" id="mission">
+          <span class="bg-watermark vm-watermark" aria-hidden="true">02</span>
+          <div class="vm-chapter-inner">
+            <div class="vm-mobile-arch">
+              <img src="assets/facilities/img/01.jpg" alt="Sea view hospitality at Le Bay Beach Resort" loading="lazy" />
+            </div>
+            <div class="vm-eyebrow">
+              <span class="vm-eyebrow-num">02</span>
+              <div class="section-kicker-row">
+                <p class="section-kicker">OUR MISSION</p>
+                <span class="section-rule" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h2 class="vm-heading"><span>Mission</span></h2>
+            <p class="vm-quote" data-vm-words>To provide our guests with an exceptional grand hospitality experience that blends the tranquility of nature with modern comforts. We aim to create a memorable stay through excellent service, sustainable practices and an environment that inspires relaxation and rejuvenation near to the beach with pleasant bay breeze.</p>
+            <ul class="vm-pillars" aria-label="Mission pillars">
+              <li class="vm-pillar">Grand Hospitality</li>
+              <li class="vm-pillar">Sustainable Practices</li>
+              <li class="vm-pillar">Bay Breeze &amp; Comfort</li>
+            </ul>
+            <div class="vm-compass-row">
+              <svg class="vm-compass-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <circle cx="16" cy="16" r="13" opacity="0.55" />
+                <polygon points="16,5 19,16 16,27 13,16" fill="currentColor" fill-opacity="0.22" />
+                <line x1="5" y1="16" x2="27" y2="16" opacity="0.4" />
+                <circle cx="16" cy="16" r="2" fill="currentColor" />
+              </svg>
+              <span>COASTAL SANCTUARY &middot; GRAND HOSPITALITY</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
+    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <div class="cloud-transition-label">
+      <div>
+        <small>NEXT CHAPTER</small>
+        <span>Pool &amp; Play</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const entry = document.getElementById('page-entry');
+    window.requestAnimationFrame(() => entry.classList.add('is-cleared'));
+
+    // Smooth back navigation to index.html
+    const returnLink = document.getElementById('return-link');
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const cameFromOpeningPage = referrer
+      && referrer.origin === window.location.origin
+      && /\/(?:index\.html)?$/.test(referrer.pathname);
+    if (cameFromOpeningPage && window.history.length > 1) {
+      returnLink.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.history.back();
+      });
+    }
+
+    // Bamboo ambient videos: offset phase for organic asymmetry + respect reduced motion
+    const bambooVideos = Array.from(document.querySelectorAll('.bamboo-video'));
+    const motionToggle = document.getElementById('motion-toggle');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let bambooPausedByUser = false;
+
+    function syncBambooPlayback() {
+      const shouldPause = bambooPausedByUser || prefersReducedMotion.matches;
+      bambooVideos.forEach((video, index) => {
+        if (shouldPause) {
+          video.pause();
+          if (video.readyState >= 1 && video.currentTime === 0) {
+            video.currentTime = index === 1 ? 2.4 : 0.6;
+          }
+        } else {
+          video.play().catch(() => {});
+        }
+      });
+      motionToggle.dataset.paused = String(shouldPause);
+      motionToggle.setAttribute(
+        'aria-label',
+        shouldPause ? 'Play bamboo motion' : 'Pause bamboo motion'
+      );
+    }
+
+    bambooVideos[1].addEventListener('loadedmetadata', () => {
+      if (bambooVideos[1].duration > 3.5) {
+        bambooVideos[1].currentTime = 3.2;
+      }
+    }, { once: true });
+
+    motionToggle.addEventListener('click', () => {
+      bambooPausedByUser = !bambooPausedByUser;
+      syncBambooPlayback();
+    });
+
+    prefersReducedMotion.addEventListener('change', syncBambooPlayback);
+    syncBambooPlayback();
+
+    // Smooth drifting-clouds transition into Pool & Playing Area page
+    const cloudOverlay = document.getElementById('cloud-transition');
+    const cloudVideos = Array.from(cloudOverlay.querySelectorAll('video'));
+    document.querySelectorAll('[data-cloud-link]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = event.currentTarget.href;
+        if (prefersReducedMotion.matches) {
+          window.location.assign(destination);
+          return;
+        }
+        cloudVideos.forEach((v, i) => {
+          if (i === 1 && v.readyState >= 1) v.currentTime = 8.5;
+          v.play().catch(() => {});
+        });
+        cloudOverlay.classList.add('is-active');
+        window.setTimeout(() => window.location.assign(destination), 1150);
+      });
+    });
+
+    function replayAboutEntry() {
+      if (entry) {
+        entry.classList.remove('is-cleared');
+        void entry.offsetWidth;
+        window.requestAnimationFrame(() => entry.classList.add('is-cleared'));
+      }
+      // Restart CSS hero/brand entrance keyframes on repeat visits (including Back/Forward bfcache)
+      if (!prefersReducedMotion.matches) {
+        document.querySelectorAll('.brand, .hero-eyebrow, .hero-title-anim, .hero-rule, .hero-scroll, .about-hero .hero-bg').forEach(el => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+    }
+
+    window.addEventListener('pageshow', event => {
+      cloudOverlay.classList.remove('is-active');
+      cloudVideos.forEach(v => v.pause());
+      if (event.persisted) replayAboutEntry();
+    });
+
+    // Split paragraphs marked [data-scroll-words] into staggered words for scroll illumination
+    const wordContainers = Array.from(document.querySelectorAll('[data-scroll-words]'));
+    const allWordGroups = [];
+
+    for (const container of wordContainers) {
+      const baseStart = Number(container.dataset.start || 16);
+      const totalSpan = Number(container.dataset.span || 50);
+      const paragraphs = container.tagName === 'P'
+        ? [container]
+        : Array.from(container.querySelectorAll('p'));
+      const spans = [];
+
+      for (const p of paragraphs) {
+        const text = p.textContent.trim();
+        if (!text) continue;
+        const fragment = document.createDocumentFragment();
+        const tokens = text.split(/(\s+)/);
+        for (const token of tokens) {
+          if (/^\s+$/.test(token)) {
+            fragment.appendChild(document.createTextNode(token));
+          } else if (token) {
+            const word = document.createElement('span');
+            word.className = 'scroll-word';
+            word.textContent = token;
+            fragment.appendChild(word);
+            spans.push(word);
+          }
+        }
+        p.textContent = '';
+        p.appendChild(fragment);
+      }
+
+      const count = spans.length;
+      const spread = 8;
+      spans.forEach((word, index) => {
+        const progress = count > 1 ? index / (count - 1) : 0;
+        const start = baseStart + progress * Math.max(8, totalSpan - spread);
+        const end = start + spread;
+        word.style.setProperty('--w-start', `${start.toFixed(2)}%`);
+        word.style.setProperty('--w-end', `${end.toFixed(2)}%`);
+      });
+
+      allWordGroups.push({ container, spans });
+    }
+
+    // Active section indicator in floating nav
+    const navLinks = new Map(
+      Array.from(document.querySelectorAll('.section-nav a[href^="#"]'))
+        .map(link => [link.getAttribute('href').slice(1), link])
+    );
+
+    if ('IntersectionObserver' in window && navLinks.size) {
+      const visibleSections = new Map();
+      const navObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          visibleSections.set(entry.target.id, entry.intersectionRatio);
+        }
+        let bestId = null;
+        let bestRatio = 0.2;
+        for (const [id, ratio] of visibleSections) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        for (const [id, link] of navLinks) {
+          if (id === bestId) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }, { threshold: [0.15, 0.35, 0.55, 0.75] });
+
+      for (const id of navLinks.keys()) {
+        const target = document.getElementById(id);
+        if (target) navObserver.observe(target);
+      }
+    }
+
+    // Fallback for browsers without CSS Scroll-Driven Animations
+    const supportsScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+    if (!supportsScrollTimeline && !prefersReducedMotion.matches) {
+      document.documentElement.classList.add('is-scroll-fallback');
+
+      const progressBar = document.getElementById('scroll-progress');
+      const heroCopy = document.querySelector('.hero-copy');
+      const heroBg = document.querySelector('.hero-bg');
+      const bambooLeft = document.getElementById('bamboo-left');
+      const bambooRight = document.getElementById('bamboo-right');
+      const revealEls = document.querySelectorAll('.scroll-reveal');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        }, { threshold: 0.14 });
+        revealEls.forEach(el => revealObserver.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      let rafId = 0;
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+
+      function updateFallback() {
+        rafId = 0;
+        if (window.LeBayPremium && window.LeBayPremium.active) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollY = window.scrollY;
+        const pct = clamp(scrollY / maxScroll);
+        const vh = window.innerHeight;
+
+        if (progressBar) progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+
+        const heroProgress = clamp(scrollY / vh);
+        if (heroCopy) {
+          heroCopy.style.transform = `translate3d(0, ${(-heroProgress * 14).toFixed(2)}vh, 0) scale(${(1 - heroProgress * 0.06).toFixed(3)})`;
+          heroCopy.style.opacity = (1 - clamp(heroProgress / 0.86)).toFixed(3);
+        }
+        if (heroBg) {
+          heroBg.style.transform = `translate3d(0, ${(heroProgress * 14).toFixed(2)}vh, 0) scale(${(1 + heroProgress * 0.08).toFixed(3)})`;
+        }
+        if (bambooLeft) {
+          bambooLeft.style.transform = `translate3d(0, ${(2 - pct * 4.6).toFixed(2)}vh, 0) rotate(${(-1.2 + pct * 2.6).toFixed(2)}deg)`;
+        }
+        if (bambooRight) {
+          bambooRight.style.transform = `translate3d(0, ${(2.4 - pct * 4.6).toFixed(2)}vh, 0) rotate(${(1.2 - pct * 2.6).toFixed(2)}deg)`;
+        }
+
+        for (const group of allWordGroups) {
+          const rect = group.container.getBoundingClientRect();
+          const startY = vh * 0.9;
+          const progress = clamp((startY - rect.top) / (vh * 0.45));
+          const len = group.spans.length;
+          group.spans.forEach((word, i) => {
+            const wPos = len > 1 ? i / (len - 1) : 0;
+            const local = clamp((progress - wPos * 0.78) / 0.22);
+            word.style.opacity = (0.2 + local * 0.8).toFixed(3);
+          });
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!rafId) rafId = window.requestAnimationFrame(updateFallback);
+      }, { passive: true });
+      window.addEventListener('resize', updateFallback);
+      updateFallback();
+    }
+  </script>
+</body>
+</html>

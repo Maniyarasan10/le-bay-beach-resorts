@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en" class="why-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06265c" />
+  <title>Why Choose Le Bay Beach Resort</title>
+  <meta name="description" content="Why choose Le Bay Beach Resort in Pondicherry — Serenity Beach, tailored rooms, modern amenities, and unforgettable coastal experiences." />
+  <link rel="stylesheet" href="assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="assets/theme/interactions.css" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+  <script src="assets/theme/night-theme.js"></script>
+  <script src="assets/theme/interactions.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/theme/motion-engine.js" defer></script>
+  <script src="assets/theme/scroll-motion.js" defer></script>
+  <script src="assets/theme/premium-motion.js" defer></script>
+  <style>
+    @font-face {
+      font-family: "Gate Script";
+      src: url("assets/gate/script.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Gate Caps";
+      src: url("assets/gate/caps.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f6f3ec;
+      --paper-alt: #e9edf3;
+      --ink: #06265c;
+      --deep: #041a3c;
+      --copy: #263b5a;
+      --accent: #8a6d3b;
+      --accent-light: #d7bd8e;
+      --line: rgba(138, 109, 59, 0.28);
+      --pad: clamp(20px, 4vw, 60px);
+      --ease-out: cubic-bezier(.19, 1, .22, 1);
+      --ease-silk: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--paper);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body.why-page {
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    /* Clean Unified Pill Header (Matches about.html & experiences.html) */
+    .wc-header {
+      position: fixed;
+      inset: 18px 18px auto 18px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+      transition: background-color 420ms var(--ease-silk), border-color 420ms ease;
+    }
+
+    .wc-header > * { pointer-events: auto; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 20px 4px 7px;
+      border: 1px solid rgba(6, 38, 92, 0.1);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 30px rgba(5, 18, 39, 0.14);
+      backdrop-filter: blur(12px);
+      transition: transform 320ms var(--ease-out);
+    }
+
+    .brand:hover { transform: translateY(-1px); }
+
+    .brand-logo-slot {
+      position: relative;
+      display: grid;
+      width: 96px;
+      height: 64px;
+      flex: 0 0 auto;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-slot img {
+      position: absolute;
+      top: -17.5px;
+      left: -25.5px;
+      width: 900px;
+      height: 600px;
+      max-width: none;
+      transform: scale(0.1667);
+      transform-origin: top left;
+    }
+
+    .brand-name {
+      font-family: "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .wc-back {
+      margin-right: 78px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(4, 26, 60, 0.72);
+      color: #f6f3ec;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(4, 18, 39, 0.18);
+      transition: background-color 280ms ease, color 280ms ease, transform 280ms var(--ease-out);
+    }
+
+    .wc-back:hover {
+      background: var(--accent-light);
+      color: var(--deep);
+      transform: translateY(-1px);
+    }
+
+    /* Ambient Bottom-Corner Bamboo */
+    .bamboo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bamboo-side {
+      position: absolute;
+      bottom: -18px;
+      width: clamp(140px, 14vw, 240px);
+      aspect-ratio: 880 / 1080;
+      opacity: 0.72;
+    }
+
+    .bamboo-side--left { left: clamp(-46px, -2.5vw, -16px); }
+    .bamboo-side--right { right: clamp(-46px, -2.5vw, -16px); }
+    .bamboo-side video { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+    .bamboo-side--right video { transform: scaleX(-1); }
+
+    /* Interactive Scroll-Film Stage */
+    #top {
+      height: 620vh;
+      height: 620svh;
+    }
+
+    .wc-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--paper-alt);
+      transition: background-color 620ms var(--ease-silk);
+    }
+
+    #film, .say {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .say {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .say a { pointer-events: auto; }
+    .say > div { position: absolute; }
+
+    .ln {
+      display: block;
+      overflow: hidden;
+      padding: 0.05em 0.14em 0.12em 0;
+      margin-bottom: -0.1em;
+    }
+
+    .ln > span { display: block; }
+
+    .kicker {
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: clamp(10.5px, 0.9vw, 12px);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .script-xl {
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      font-size: clamp(60px, 10.5vw, 168px);
+      line-height: 0.98;
+      color: var(--ink);
+    }
+
+    .script-lg {
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      font-size: clamp(54px, 8.2vw, 136px);
+      line-height: 1.0;
+      color: var(--ink);
+    }
+
+    .sub {
+      max-width: 28ch;
+      margin-top: 12px;
+      font-family: "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(18px, 1.5vw, 24px);
+      line-height: 1.52;
+      color: var(--copy);
+    }
+
+    .say-pill {
+      display: inline-block;
+      padding: 22px 28px;
+      border-radius: 22px;
+      background: rgba(246, 243, 236, 0.78);
+      border: 1px solid rgba(138, 109, 59, 0.24);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 44px rgba(4, 26, 60, 0.12);
+    }
+
+    html[data-theme="night"] .say-pill {
+      background: rgba(6, 13, 29, 0.76);
+      border-color: rgba(215, 189, 142, 0.3);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="night"] .script-xl,
+    html[data-theme="night"] .script-lg {
+      color: #f6eedc;
+    }
+
+    html[data-theme="night"] .sub {
+      color: #d6e0f0;
+    }
+
+    html[data-theme="night"] .kicker {
+      color: var(--accent-light);
+    }
+
+    #s0 > div { left: var(--pad); top: 18%; }
+    #s1 > div { right: var(--pad); top: 22%; }
+    #s2 > div { left: var(--pad); top: 18%; }
+    #s3 > div { right: var(--pad); top: 22%; }
+    #s4 > div.s4-head { left: var(--pad); top: 15%; }
+    #s4 > div.s4-foot {
+      left: var(--pad);
+      right: var(--pad);
+      bottom: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .wc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 38, 92, 0.2);
+      background: #06265c;
+      color: #f6f3ec;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      box-shadow: 0 12px 28px rgba(4, 26, 60, 0.22);
+      transition: transform 280ms var(--ease-out), background-color 280ms ease, color 280ms ease;
+    }
+
+    .wc-btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .wc-btn--alt {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(138, 109, 59, 0.45);
+      box-shadow: none;
+    }
+
+    html[data-theme="night"] .wc-btn--alt {
+      color: #f6eedc;
+      border-color: rgba(215, 189, 142, 0.48);
+    }
+
+    /* Scroll progress thread on right edge */
+    .rail {
+      position: fixed;
+      z-index: 20;
+      right: clamp(10px, 2vw, 24px);
+      top: 52%;
+      width: 24px;
+      height: 30vh;
+      transform: translateY(-50%);
+      pointer-events: none;
+      transition: opacity 420ms ease;
+    }
+
+    .rail::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      opacity: 0.65;
+    }
+
+    .rail i {
+      position: absolute;
+      left: 4px;
+      top: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 2px solid var(--ink);
+      box-shadow: 0 0 12px rgba(215, 189, 142, 0.55);
+    }
+
+    /* Editorial Lower Section */
+    .wc-section {
+      position: relative;
+      z-index: 10;
+      padding: clamp(92px, 12vh, 148px) var(--pad) clamp(84px, 10vh, 132px);
+      background:
+        radial-gradient(ellipse 68% 48% at 18% 20%, rgba(138, 109, 59, 0.12), transparent 62%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-alt) 100%);
+    }
+
+    .wc-section-head {
+      max-width: 1240px;
+      margin: 0 auto clamp(48px, 6vw, 84px);
+    }
+
+    .wc-section-head h2 {
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      font-size: clamp(58px, 8.2vw, 124px);
+      line-height: 0.98;
+      color: var(--ink);
+    }
+
+    .wc-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: clamp(42px, 6vw, 86px);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .wc-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      padding: clamp(24px, 3.6vw, 48px);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(4, 26, 60, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .wc-card.is-flip img { order: 2; }
+
+    .wc-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+    }
+
+    .wc-card h3 {
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      font-size: clamp(46px, 5.2vw, 78px);
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .wc-card p {
+      margin-top: 14px;
+      max-width: 44ch;
+      font-size: clamp(18px, 1.4vw, 21px);
+      line-height: 1.72;
+      color: var(--copy);
+    }
+
+    html[data-theme="night"] .wc-section-head h2,
+    html[data-theme="night"] .wc-card h3 {
+      color: #f6eedc;
+    }
+
+    html[data-theme="night"] .wc-card p {
+      color: #cbd8eb;
+    }
+
+    .wc-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* Footer */
+    .wc-footer {
+      position: relative;
+      z-index: 10;
+      padding: clamp(54px, 7vh, 84px) var(--pad);
+      text-align: center;
+      color: #f6f3ec;
+      background: linear-gradient(160deg, #06265c, #041a3c);
+      border-top: 1px solid rgba(215, 189, 142, 0.24);
+    }
+
+    html[data-theme="night"] .wc-footer {
+      background: linear-gradient(160deg, #061024, #02050c);
+    }
+
+    .wc-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .wc-footer-links a {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 189, 142, 0.5);
+      color: #f6f3ec;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .wc-footer-links a:hover {
+      background: #d7bd8e;
+      color: #041a3c;
+    }
+
+    /* Responsive: Tablet & Mobile */
+    @media (max-width: 960px) {
+      .wc-card { grid-template-columns: 1fr; }
+      .wc-card.is-flip img { order: 0; }
+      .wc-card img { max-height: 320px; }
+    }
+
+    @media (max-width: 720px) {
+      .wc-header { inset: 10px 10px auto 10px; }
+      .wc-back { margin-right: 48px; padding: 9px 14px; font-size: 10px; }
+      .brand-name { font-size: 13.5px; }
+      .brand-logo-slot { width: 68px; height: 46px; }
+      .brand-logo-slot img { transform: scale(0.118); top: -12.4px; left: -18.1px; }
+      .say-pill { padding: 14px 16px; border-radius: 16px; max-width: calc(100vw - 32px); }
+      .ln { margin-bottom: 0; padding: 0.05em 0.08em 0.1em 0; }
+      #s0 > div, #s1 > div, #s2 > div, #s3 > div {
+        left: 16px;
+        right: 16px;
+        top: 94px;
+      }
+      #s4 > div.s4-head { left: 16px; right: 16px; top: 92px; }
+      #s4 > div.s4-foot { left: 16px; right: 16px; bottom: 22px; }
+      .script-xl { font-size: clamp(38px, 11vw, 62px); line-height: 1.14; }
+      .script-lg { font-size: clamp(34px, 10vw, 56px); line-height: 1.14; }
+      .sub { font-size: 15px; line-height: 1.48; margin-top: 8px; }
+      .rail { right: 4px; height: 20vh; }
+      .bamboo-side { width: clamp(148px, 40vw, 200px); opacity: 0.65; }
+      .bamboo-side--left { left: -44px; }
+      .bamboo-side--right { right: -44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wc-btn, .wc-back, .brand { transition: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+</head>
+<body class="why-page">
+  <header class="wc-header" id="wc-header">
+    <a class="brand" href="index.html#gate" aria-label="Le Bay Beach Resort Gate">
+      <span class="brand-logo-slot" aria-hidden="true">
+        <img src="assets/loader/figma-frame-transparent.png" alt="" />
+      </span>
+      <span class="brand-name">Le Bay Beach Resort</span>
+    </a>
+    <a class="wc-back" href="index.html#gate">&larr; GATE</a>
+  </header>
+
+  <!-- Ambient Bamboo Corners (auto-lit at Night!) -->
+  <div class="bamboo-stage" aria-hidden="true">
+    <div class="bamboo-side bamboo-side--left">
+      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <div class="bamboo-side bamboo-side--right">
+      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <!-- Minimal Brass Progress Thread -->
+  <div class="rail" id="rail" aria-hidden="true"><i></i></div>
+
+  <main>
+    <div id="top">
+      <div class="wc-stage" id="stage">
+        <canvas id="film" role="img" aria-label="A serene coastal shore transitioning from dawn to sea view, resort rooms, bonfire evening, and sunset"></canvas>
+
+        <div class="say" id="s0">
+          <div class="say-pill">
+            <p class="kicker">PONDICHERRY &middot; SERENITY BEACH</p>
+            <h1 class="script-xl"><span class="ln"><span>Why choose</span></span><span class="ln"><span>Le Bay?</span></span></h1>
+            <p class="sub ln"><span>A calm coastal sanctuary designed for unhurried mornings, sea breezes, and warm gatherings.</span></p>
+          </div>
+        </div>
+
+        <div class="say" id="s1">
+          <div class="say-pill">
+            <p class="kicker">01 &middot; LOCATION</p>
+            <h2 class="script-lg ln"><span>By the sea.</span></h2>
+            <p class="sub ln"><span>Just two minutes from Serenity Beach, with serene views and effortless shoreline access.</span></p>
+          </div>
+        </div>
+
+        <div class="say" id="s2">
+          <div class="say-pill">
+            <p class="kicker">02 &middot; SUITES</p>
+            <h2 class="script-lg ln"><span>Tailored stays.</span></h2>
+            <p class="sub ln"><span>Seventeen thoughtfully crafted rooms for couples, families, and celebratory groups.</span></p>
+          </div>
+        </div>
+
+        <div class="say" id="s3">
+          <div class="say-pill">
+            <p class="kicker">03 &middot; HOSPITALITY</p>
+            <h2 class="script-lg ln"><span>Warm care.</span></h2>
+            <p class="sub ln"><span>Modern comforts, pool parties, beach bonfires, indoor games, and attentive service day and night.</span></p>
+          </div>
+        </div>
+
+        <div class="say" id="s4">
+          <div class="s4-head say-pill">
+            <p class="kicker">04 &middot; YOUR ESCAPE</p>
+            <h2 class="script-xl ln"><span>Escape here.</span></h2>
+          </div>
+          <div class="s4-foot">
+            <p class="sub say-pill ln" style="margin-top:0"><span>A seamless blend of coastal calm and spirited celebration.</span></p>
+            <a class="wc-btn" href="#experience">EXPLORE MORE &darr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="wc-section" id="experience">
+      <div class="wc-section-head">
+        <p class="kicker">THE LE BAY PROMISE</p>
+        <h2>Escape the ordinary.</h2>
+      </div>
+
+      <div class="wc-grid">
+        <article class="wc-card">
+          <img id="img-exp" alt="Pool, bonfire, and music under the coastal moon" width="800" height="800" loading="lazy" />
+          <div>
+            <p class="kicker">EXPERIENCES</p>
+            <h3>Unwind &amp; celebrate.</h3>
+            <p>Enjoy swimming under sunlit or starlit skies, beachside bonfires, billiards, foosball, music nights, and tranquil coastal walks steps from the surf.</p>
+            <div class="wc-card-actions">
+              <a class="wc-btn" href="experiences.html">POOL &amp; PLAYING ZONE &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="wc-card is-flip">
+          <img id="img-stay" alt="Serenity Beach horizon framed with palms" width="800" height="800" loading="lazy" />
+          <div>
+            <p class="kicker">RESERVATIONS</p>
+            <h3>Come stay with us.</h3>
+            <p>Whether it is a romantic getaway, a family retreat, or a milestone celebration, our team is ready on WhatsApp to craft your perfect Pondicherry stay.</p>
+            <div class="wc-card-actions">
+              <a class="wc-btn" href="https://wa.me/916379730950?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener">WHATSAPP 6379730950 &rarr;</a>
+              <a class="wc-btn wc-btn--alt" href="index.html#rooms-section">VIEW ROOMS</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wc-footer">
+    <p class="kicker" style="color:#d7bd8e">LE BAY BEACH RESORT &middot; PONDICHERRY</p>
+    <div class="wc-footer-links">
+      <a href="index.html#gate">HOME &amp; GATE</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="experiences.html">POOL &amp; PLAY</a>
+      <a href="https://wa.me/916379730950" target="_blank" rel="noopener">WHATSAPP 6379730950</a>
+    </div>
+  </footer>
+
+  <script>
+    const $ = q => document.querySelector(q);
+    const root = document.documentElement;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const seg = (s, a, b) => clamp((s - a) / (b - a));
+    const easeOut = k => 1 - Math.pow(1 - k, 3);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const tall = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)');
+
+    /* Ambient Bamboo Videos */
+    document.querySelectorAll('.bamboo-side video').forEach((v, i) => {
+      if (i === 1) v.addEventListener('loadedmetadata', () => { if (v.duration > 3.5) v.currentTime = 2.6; }, { once: true });
+      if (calm.matches) v.pause();
+      else v.play().catch(() => {});
+    });
+
+    const SAY = [
+      ['#s0', -1, -0.5, 0.35, 0.62],
+      ['#s1', 1.25, 1.52, 1.98, 2.24],
+      ['#s2', 2.68, 2.95, 3.38, 3.62],
+      ['#s3', 3.92, 4.16, 4.5, 4.74],
+      ['#s4', 4.98, 5.32, 9, 10]
+    ].map(([q, ...t]) => ({
+      el: $(q),
+      lines: [...$(q).querySelectorAll('.ln > span, .wc-btn')].filter(e => !e.classList.contains('ln')),
+      t
+    }));
+
+    const cv = $('#film');
+    const cx = cv.getContext('2d');
+    let W = 0, H = 0, D = 1, railH = 0, cur = -1, dirty = true;
+    let g = cx;
+    let K = 1;
+    let PAT = {};
+    const filmState = { s: 0 };
+    const skyGradCache = { key: '', grad: null };
+
+    const shade = (c, f) => 'rgb(' + [1, 3, 5].map(i => Math.round(clamp(parseInt(c.substr(i, 2), 16) * f, 0, 255))).join() + ')';
+    function isNight() { return root.getAttribute('data-theme') === 'night'; }
+
+    function weave(c) {
+      if (PAT[c]) return PAT[c];
+      const t = document.createElement('canvas');
+      t.width = 16; t.height = 14;
+      const x = t.getContext('2d');
+      x.fillStyle = shade(c, 0.88);
+      x.fillRect(0, 0, 16, 14);
+      for (const oy of [-14, 0, 14]) {
+        for (const [ex, a] of [[4, -0.35], [12, 0.35]]) {
+          x.fillStyle = c;
+          x.beginPath(); x.ellipse(ex, 7 + oy, 3.2, 7.6, a, 0, 7); x.fill();
+          x.fillStyle = shade(c, 1.09);
+          x.beginPath(); x.ellipse(ex - 0.6, 6 + oy, 1.0, 4.2, a, 0, 7); x.fill();
+        }
+      }
+      return (PAT[c] = g.createPattern(t, 'repeat'));
+    }
+
+    /* Fast shadow-free/layered shape renderer — eliminates costly per-frame CPU Gaussian shadowBlur! */
+    function shape(c, path, withShadow = true) {
+      g.beginPath();
+      path();
+      if (withShadow) {
+        g.save();
+        g.translate(0, 5 * K);
+        g.fillStyle = isNight() ? 'rgba(0,0,0,0.34)' : 'rgba(4,26,60,0.14)';
+        g.fill();
+        g.restore();
+      }
+      g.fillStyle = weave(c);
+      g.fill();
+    }
+
+    const box = (x, y, w, h, c, r = 10, sh = true) => shape(c, () => g.roundRect(x, y, w, h, r), sh);
+    const dot = (x, y, r, c, sh = false) => shape(c, () => g.arc(x, y, r, 0, 7), sh);
+
+    function strokeLine(c, w, path, dash = []) {
+      g.save();
+      g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round';
+      g.setLineDash(dash); g.beginPath(); path(); g.stroke();
+      g.restore();
+    }
+
+    function land(c, y, amp, len, ph, x0, x1) {
+      const Y = x => y + Math.sin(x / len + ph) * amp;
+      shape(c, () => {
+        g.moveTo(x0, 1100);
+        for (let x = x0; x <= x1 + 20; x += 20) g.lineTo(x, Y(x));
+        g.lineTo(x1 + 20, 1100);
+      });
+      strokeLine(isNight() ? 'rgba(215,189,142,0.5)' : 'rgba(246,243,236,0.72)', 3.5, () => {
+        for (let x = x0; x <= x1; x += 20) g.lineTo(x, Y(x) + 14);
+      }, [14, 12]);
+    }
+
+    function palm(x, y, z) {
+      strokeLine('#5b3a22', 26 * z, () => { g.moveTo(x, y); g.quadraticCurveTo(x + 35 * z, y - 140 * z, x - 10 * z, y - 290 * z); });
+      const leaf1 = isNight() ? '#174838' : '#1f6b4f';
+      const leaf2 = isNight() ? '#1f5e48' : '#2c8a62';
+      for (const [dx, dy, c] of [[-160, 40, leaf1], [-120, -60, leaf2], [0, -110, leaf1], [125, -55, leaf2], [155, 50, leaf1]]) {
+        const a = x - 10 * z, b = y - 290 * z;
+        shape(c, () => {
+          g.moveTo(a, b);
+          g.quadraticCurveTo(a + dx * z * 0.5, b + (dy - 70) * z, a + dx * z, b + dy * z);
+          g.quadraticCurveTo(a + dx * z * 0.5, b + (dy - 12) * z, a, b);
+        });
+      }
+      dot(x - 22 * z, y - 278 * z, 14 * z, '#6b4926');
+      dot(x + 4 * z, y - 274 * z, 14 * z, '#6b4926');
+    }
+
+    const PLACE = [
+      x => {
+        palm(x + 860, 850, 1.08); palm(x + 950, 880, 0.72);
+        box(x + 210, 690, 150, 30, '#06265c', 15);
+        shape('#f6f3ec', () => { g.moveTo(x + 285, 685); g.lineTo(x + 285, 560); g.lineTo(x + 360, 685); });
+      },
+      x => {
+        box(x + 380, 700, 190, 36, '#8a6d3b', 18);
+        shape('#f6f3ec', () => { g.moveTo(x + 470, 695); g.lineTo(x + 470, 530); g.lineTo(x + 570, 695); });
+        shape('#d7bd8e', () => { g.moveTo(x + 455, 695); g.lineTo(x + 455, 560); g.lineTo(x + 385, 695); });
+        palm(x + 115, 870, 1);
+      },
+      x => {
+        palm(x + 120, 850, 0.9);
+        box(x + 250, 560, 520, 280, '#f6f3ec');
+        shape('#8a6d3b', () => { g.moveTo(x + 220, 570); g.lineTo(x + 510, 450); g.lineTo(x + 800, 570); });
+        for (let i = 0; i < 8; i++) {
+          const a = x + 290 + (i % 4) * 120, b = 600 + Math.floor(i / 4) * 105;
+          box(a, b, 80, 70, '#0c3358', 24);
+          strokeLine('#d7bd8e', 4, () => { g.moveTo(a + 40, b); g.lineTo(a + 40, b + 70); });
+        }
+        box(x + 475, 775, 70, 70, '#6b4226', 24);
+        palm(x + 880, 880, 1.12);
+      },
+      x => {
+        palm(x + 90, 870, 1);
+        box(x + 160, 800, 330, 90, '#2a7da0', 45);
+        strokeLine('rgba(246,243,236,0.82)', 5, () => { for (let i = 190; i < 460; i += 10) g.lineTo(x + i, 845 + Math.sin(i / 18) * 7); });
+        strokeLine('#d7bd8e', 3, () => { g.moveTo(x + 100, 560); g.quadraticCurveTo(x + 450, 690, x + 800, 540); });
+        for (let i = 1; i < 10; i++) {
+          const t = i / 10;
+          dot(x + 100 + 700 * t, 560 * (1 - t) * (1 - t) + 2 * 690 * t * (1 - t) + 540 * t * t + 14, 13, ['#ffd670', '#ff944d', '#f6f3ec'][i % 3]);
+        }
+        box(x + 580, 850, 170, 26, '#5b3a22', 13);
+        for (const [r, c] of [[68, '#d95424'], [46, '#ff9a2e'], [24, '#ffe588']]) {
+          shape(c, () => {
+            const a = x + 665, b = 850;
+            g.moveTo(a - r, b);
+            g.quadraticCurveTo(a - r, b - r, a, b - r * 2.4);
+            g.quadraticCurveTo(a + r, b - r, a + r, b);
+            g.closePath();
+          });
+        }
+      },
+      x => {
+        box(x + 170, 780, 320, 100, '#2a7da0', 50);
+        dot(x + 270, 815, 28, '#d7bd8e'); dot(x + 270, 815, 10, '#2a7da0');
+        strokeLine('#5b3a22', 12, () => { g.moveTo(x + 640, 870); g.lineTo(x + 610, 640); });
+        for (let i = 0; i < 6; i++) shape(i % 2 ? '#f6f3ec' : '#06265c', () => { g.moveTo(x + 610, 610); g.arc(x + 610, 740, 132, Math.PI + i * Math.PI / 6, Math.PI + (i + 1) * Math.PI / 6); });
+        palm(x + 850, 860, 1.08);
+      }
+    ];
+
+    /* Unified Le Bay Day & Night Palettes (pre-parsed RGB for zero per-frame hex parsing) */
+    const hexToRgb = h => [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)];
+    const TONE_DAY = [
+      ['#e9edf3', '#f6e7cf', '#1c658a', '#dfd0b4'],
+      ['#dbe7f2', '#f3ead9', '#14587b', '#e5d4b7'],
+      ['#f3ece0', '#e9d8bc', '#165274', '#d8c29e'],
+      ['#081b3b', '#2b4776', '#0d2e56', '#8a7a68'],
+      ['#e9edf3', '#f0cfb0', '#165475', '#dfc9a4']
+    ];
+    const TONE_NIGHT = [
+      ['#040812', '#0b1832', '#08203f', '#1c2638'],
+      ['#050a16', '#0e2042', '#0a2648', '#222e42'],
+      ['#071022', '#17284a', '#0c294b', '#252f42'],
+      ['#02050c', '#0b1730', '#061936', '#1b2232'],
+      ['#040812', '#182442', '#0a2244', '#232c3d']
+    ];
+    const TONE_DAY_RGB = TONE_DAY.map(row => row.map(hexToRgb));
+    const TONE_NIGHT_RGB = TONE_NIGHT.map(row => row.map(hexToRgb));
+
+    function world(cam, X, Y, w, h) {
+      K = Math.min(h / 1000, w / 700);
+      const TONE_RGB = isNight() ? TONE_NIGHT_RGB : TONE_DAY_RGB;
+      const n = clamp(cam / 1000, 0, 4), i = Math.min(3, Math.floor(n)), f = n - i;
+      const col = j => {
+        const a = TONE_RGB[i][j], b = TONE_RGB[i + 1][j];
+        const r = (a[0] + (b[0] - a[0]) * f) | 0;
+        const gr = (a[1] + (b[1] - a[1]) * f) | 0;
+        const bl = (a[2] + (b[2] - a[2]) * f) | 0;
+        return `rgb(${r},${gr},${bl})`;
+      };
+
+      g.save();
+      g.beginPath(); g.rect(X, Y, w, h); g.clip();
+      const sky = g.createLinearGradient(0, Y, 0, Y + h);
+      sky.addColorStop(0, col(0)); sky.addColorStop(0.7, col(1));
+      g.fillStyle = sky; g.fillRect(X, Y, w, h);
+
+      g.translate(X + w / 2 - (cam + 500) * K, Y + h - 1000 * K);
+      g.scale(K, K);
+      const half = w / K / 2 + 100, x0 = Math.floor((cam + 500 - half) / 20) * 20, x1 = cam + 500 + half;
+
+      const starAlpha = isNight() ? 0.92 : clamp(1 - Math.abs(n - 3) * 1.6);
+      dot(cam + 500 + 310 - n * 65, 310 + Math.sin(n * 1.3) * 52, 58, (isNight() || starAlpha > 0.4) ? '#f6eedc' : '#e6be78', true);
+      if (starAlpha > 0.05) {
+        g.globalAlpha = starAlpha;
+        g.fillStyle = '#fff6d5';
+        g.beginPath();
+        for (let k = 0; k < 44; k++) {
+          const sx = cam - 200 + (k * 373) % 1400;
+          const sy = (k * 137) % 480;
+          const sr = k % 5 === 0 ? 4.5 : 3;
+          g.moveTo(sx + sr, sy);
+          g.arc(sx, sy, sr, 0, 7);
+        }
+        g.fill();
+        g.globalAlpha = 1;
+      }
+
+      if (!isNight()) {
+        g.fillStyle = '#faf6ee';
+        g.beginPath();
+        for (let k = Math.floor(x0 / 430); k * 430 < x1; k++) {
+          const a = k * 430 + 120, b = 150 + (k * 97 & 127);
+          for (const [dx, dy, r] of [[0, 0, 32], [42, -18, 42], [88, 0, 30]]) {
+            g.moveTo(a + dx + r, b + dy);
+            g.arc(a + dx, b + dy, r, 0, 7);
+          }
+        }
+        g.fill();
+      }
+
+      land(col(2), 650, 7, 70, 0, x0, x1);
+      land(col(2), 710, 11, 95, 2, x0, x1);
+      land(col(3), 790, 24, 260, 1, x0, x1);
+      for (let j = 0; j < 5; j++) if (Math.abs(j * 1000 - cam) < half + 700) PLACE[j](j * 1000);
+      land(col(3), 925, 14, 150, 4, x0, x1);
+      g.restore();
+    }
+
+    const ROAD = [[0, 0], [0.55, 0], [1.3, 1000], [2.05, 1060], [2.75, 2000], [3.45, 2050], [4.0, 3000], [4.55, 3040], [4.95, 4000], [9, 4000]];
+    function camAt(s) {
+      let i = 0;
+      while (i < ROAD.length - 2 && s > ROAD[i + 1][0]) i++;
+      const [a, p] = ROAD[i], [b, q] = ROAD[i + 1], t = seg(s, a, b);
+      return p + (q - p) * t * t * (3 - 2 * t);
+    }
+
+    function draw(s) {
+      g = cx;
+      const w = cv.width, h = cv.height;
+      const z = seg(s, 4.88, 5.5), e = z * z * (3 - 2 * z), cam = camAt(s);
+      g.fillStyle = isNight() ? '#050a16' : '#f6f3ec';
+      g.fillRect(0, 0, w, h);
+
+      const side = tall.matches ? Math.min(w * 0.82, h * 0.34) : Math.min(w * 0.44, h * 0.52);
+      const m = (a, b) => a + (b - a) * e;
+      const X = m(0, (w - side) / 2);
+      const Y = m(0, h * (tall.matches ? 0.66 : 0.54) - side / 2);
+      const A = m(w, side), B = m(h, side), u = side / 600;
+
+      if (e > 0) {
+        K = u;
+        g.save();
+        g.globalAlpha = e;
+        box(X - 20 * u, Y - 20 * u, A + 40 * u, B + 40 * u, isNight() ? '#d7bd8e' : '#06265c', 16 * u);
+        g.restore();
+      }
+      world(cam, X, Y, A, B);
+    }
+
+    function renderPicture(img, cam) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 800;
+      g = c.getContext('2d');
+      PAT = {};
+      g.beginPath(); g.arc(400, 400, 388, 0, 7); g.clip();
+      world(cam, 0, 0, 800, 800);
+      K = 1;
+      strokeLine('#d7bd8e', 12, () => g.arc(400, 400, 370, 0, 7), [28, 18]);
+      img.src = c.toDataURL();
+      g = cx;
+      PAT = {};
+    }
+
+    function refreshPictures() {
+      renderPicture($('#img-exp'), 3000);
+      renderPicture($('#img-stay'), 0);
+    }
+
+    function render(s) {
+      draw(calm.matches ? [0, 1.65, 3.05, 4.25, 5.4][s < 0.9 ? 0 : s < 2.4 ? 1 : s < 3.8 ? 2 : s < 4.8 ? 3 : 4] : s);
+      for (const { el, lines, t } of SAY) {
+        const on = s > t[0] && s < t[3];
+        el.style.visibility = on ? 'visible' : 'hidden';
+        if (!on) continue;
+        lines.forEach((e, n) => {
+          const gap = (t[1] - t[0]) * 0.16 * n;
+          const a = easeOut(seg(s, t[0] + gap, t[1] + gap));
+          const b = seg(s, t[2], t[3]);
+          if (e.classList.contains('wc-btn')) { e.style.opacity = (a * (1 - b)).toFixed(3); return; }
+          e.style.transform = `translate3d(0, ${(((1 - a) - b * b) * 112).toFixed(2)}%, 0)`;
+        });
+      }
+      const p = clamp(s / 5.4);
+      ball.style.transform = `translate3d(0, ${(p * railH).toFixed(1)}px, 0)`;
+      rail.style.opacity = s < 5.7 ? '1' : '0';
+    }
+
+    const rail = $('#rail'), ball = rail.firstElementChild;
+    let filmTrigger = null;
+
+    function layout() {
+      W = root.clientWidth;
+      H = $('#stage').clientHeight;
+      railH = rail.clientHeight || 160;
+      // Keep DPR optimal for ultra-fluid 60fps canvas rendering across desktop & mobile
+      D = Math.min(devicePixelRatio || 1, tall.matches ? 1.5 : 1.25);
+      cv.width = Math.round(W * D);
+      cv.height = Math.round(H * D);
+      PAT = {};
+      dirty = true;
+      render(Math.min(filmState.s, 5.6));
+      if (filmTrigger) filmTrigger.refresh();
+    }
+
+    /* Drive entire scroll-film on ONE unified loop: Lenis -> GSAP ScrollTrigger -> Canvas */
+    function initScrollFilmEngine() {
+      const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+      if (hasGSAP && !calm.matches) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        // Single scrubbed ScrollTrigger directly synchronized to Lenis scroll momentum!
+        const tween = window.gsap.to(filmState, {
+          s: 5.6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#top',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.42, // ultra-silky micro-cushion synchronized with Lenis
+            invalidateOnRefresh: true,
+            onLeave: () => { rail.style.opacity = '0'; },
+            onEnterBack: () => { rail.style.opacity = '1'; }
+          },
+          onUpdate() {
+            const next = filmState.s;
+            if (Math.abs(next - cur) > 0.0001 || dirty) {
+              cur = next;
+              dirty = false;
+              render(Math.min(cur, 5.6));
+            }
+          }
+        });
+        filmTrigger = tween.scrollTrigger;
+        // Render initial exact scroll position
+        filmState.s = clamp(scrollY / Math.max(1, ($('#top').offsetHeight - H)), 0, 1) * 5.6;
+        cur = filmState.s;
+        render(cur);
+      } else {
+        // Fallback loop if GSAP unavailable or reduced-motion active
+        const fallbackTick = () => {
+          const goal = clamp(scrollY / Math.max(1, ($('#top').offsetHeight - H)), 0, 1) * 5.6;
+          if (Math.abs(goal - cur) > 0.0002 || dirty) {
+            cur = goal;
+            filmState.s = goal;
+            dirty = false;
+            render(Math.min(cur, 5.6));
+          }
+          requestAnimationFrame(fallbackTick);
+        };
+        requestAnimationFrame(fallbackTick);
+      }
+    }
+
+    window.addEventListener('lebay:themechange', () => {
+      PAT = {};
+      dirty = true;
+      render(Math.min(filmState.s, 5.6));
+      refreshPictures();
+    });
+
+    addEventListener('resize', layout, { passive: true });
+    addEventListener('load', layout, { passive: true });
+    layout();
+    refreshPictures();
+
+    if (document.readyState === 'complete') {
+      initScrollFilmEngine();
+    } else {
+      window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(initScrollFilmEngine), { once: true });
+    }
+  </script>
+</body>
+</html>

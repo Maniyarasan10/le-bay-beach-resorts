@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Bay Beach Resort</title>
+  <link rel="stylesheet" href="assets/rooms/rooms.css" />
+  <link rel="stylesheet" href="assets/facilities/facilities.css" />
+  <link rel="stylesheet" href="assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="assets/theme/interactions.css" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+  <script src="assets/theme/night-theme.js"></script>
+  <script src="assets/theme/interactions.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/theme/motion-engine.js" defer></script>
+  <script src="assets/theme/scroll-motion.js" defer></script>
+  <script src="assets/theme/premium-motion.js" defer></script>
+  <style>
+    @font-face {
+      font-family: "Gate Script";
+      src: url("assets/gate/script.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Gate Caps";
+      src: url("assets/gate/caps.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    /* ── Reset ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #05070d; }
+
+    /* ── Full-screen overlay ────────────────────────────── */
+    #coastal-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #coastal-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /*
+      Outer frame: 900 × 600 px (exact Figma frame, node 2:2).
+      Illustration sits inside at 576 x 384, at (153, 105)
+      to match the exact Figma frame (node 2:2) placement.
+
+      We display the frame at 0.6× zoom → 540 × 360 px on screen.
+      CSS zoom scales the whole subtree without touching transform,
+      so every @keyframes animation works unmodified.
+    */
+    .loader-wrap {
+      zoom: 0.6;
+      width:  900px;
+      height: 600px;
+      position: relative;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    @media (max-width: 580px) {
+      .loader-wrap {
+        zoom: calc(96vw / 900);
+      }
+    }
+
+    /* Outer frame */
+    .frame {
+      position: relative;
+      width:  900px;
+      height: 600px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    /*
+      Inner illustration container: 576 × 384,
+      positioned at (153, 105) inside the 900 x 600 frame.
+      All layer positions are relative to this element.
+    */
+    .illus {
+      position: absolute;
+      left: 153px;
+      top:  105px;
+      width:  576px;
+      height: 384px;
+    }
+
+    /* Every layer child is absolutely positioned */
+    .illus > *,
+    .sun-group > img {
+      position: absolute;
+    }
+
+    /* Each .layer-* rule sets its own exact width/height */
+    .illus img,
+    .sun-group img {
+      display: block;
+      pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       EXACT LAYER POSITIONS
+       Source: Figma get_design_context, node 2:2
+       All px values are relative to the 576 × 384 illus box.
+    ═══════════════════════════════════════════════════════ */
+
+    /* Sun group  2:4  — 198.75 × 162.75  @ (48.75, 131.25) */
+    .sun-group {
+      left: 48.75px;  top: 131.25px;
+      width:  198.75px; height: 162.75px;
+    }
+    /* Halo       2:5  — 198.75 × 121.875 @ (0, 0) in group */
+    .layer-halo {
+      left: 0;        top: 0;
+      width: 198.75px; height: 121.875px;
+    }
+    /* Sun disk   2:6  — 184.5  × 152.25  @ (6.75, 10.5) in group */
+    .layer-sun-disk {
+      left: 6.75px;   top: 10.5px;
+      width: 184.5px;  height: 152.25px;
+    }
+    /* Warm light 2:7  — 182.625 × 108    @ (8.25, 11.25) in group */
+    .layer-warm-light {
+      left: 8.25px;   top: 11.25px;
+      width: 182.625px; height: 108px;
+    }
+
+    /* Bird high  2:8  — 54      × 17.625 @ (235.5, 97.5) */
+    .layer-bird-high  { left: 235.5px;  top:  97.5px;  width: 54px;      height: 17.625px; }
+    /* Bird left  2:9  — 48.375  × 16.5   @ (181.88, 125.25) */
+    .layer-bird-left  { left: 181.88px; top: 125.25px;  width: 48.375px;  height: 16.5px;   }
+    /* Bird low   2:10 — 36.375  × 12.75  @ (227.25, 155.25) */
+    .layer-bird-low   { left: 227.25px; top: 155.25px;  width: 36.375px;  height: 12.75px;  }
+
+    /* Palm trees 2:11 — 256.875 × 298.875 @ (318.75, 18.75) */
+    .layer-palm-trees { left: 318.75px; top:  18.75px;  width: 256.875px; height: 298.875px;}
+
+    /* House      2:12 — 334.5   × 104.25  @ (135.75, 195.38) */
+    .layer-house      { left: 135.75px; top: 195.38px;  width: 334.5px;   height: 104.25px; }
+
+    /* Long swell 2:13 — 480     × 24      @ (51.38, 335.63) */
+    .layer-long-swell { left:  51.38px; top: 335.63px;  width: 480px;     height: 24px;     }
+
+    /* Outer ripple 2:14 — 154.125 × 16.5  @ (293.63, 354.38) */
+    .layer-outer-ripple { left: 293.63px; top: 354.38px; width: 154.125px; height: 16.5px;  }
+
+    /* Island ground 2:15 — 138 × 43.5     @ (405.75, 297.75) */
+    .layer-island-ground { left: 405.75px; top: 297.75px; width: 138px;   height: 43.5px;   }
+
+    /* Wave crest 2:16 — 447.75 × 54.375   @ (19.5, 271.88) */
+    .layer-wave-crest   { left:  19.5px;   top: 271.88px;  width: 447.75px;  height: 54.375px; }
+
+    /* Left ripple 2:17 — 233.25 × 30      @ (33.75, 311.25) */
+    .layer-left-ripple  { left:  33.75px;  top: 311.25px;  width: 233.25px;  height: 30px;     }
+
+    /* Right ripple 2:18 — 125.25 × 13.125 @ (295.88, 323.25) */
+    .layer-right-ripple { left: 295.88px;  top: 323.25px;  width: 125.25px;  height: 13.125px; }
+
+
+    /* ═══════════════════════════════════════════════════════
+       PHASE 1 — ENTRANCE  (0 s → 2.2 s)
+       Each layer: entrance-once → idle-loop chained via comma.
+    ═══════════════════════════════════════════════════════ */
+
+    /* Waves 0.0 s */
+    .layer-wave-crest,
+    .layer-long-swell,
+    .layer-left-ripple,
+    .layer-right-ripple,
+    .layer-outer-ripple { opacity: 0; }
+
+    .layer-wave-crest   { animation: wave-enter-wc .5s cubic-bezier(.22,1,.36,1) .00s 1 forwards, kf-wc-idle 3s linear .50s infinite; }
+    .layer-long-swell   { animation: wave-enter-ls .5s cubic-bezier(.22,1,.36,1) .07s 1 forwards, kf-ls-idle 3s linear .57s infinite; }
+    .layer-left-ripple  { animation: wave-enter-lr .5s cubic-bezier(.22,1,.36,1) .12s 1 forwards, kf-lr-idle 3s linear .62s infinite; }
+    .layer-right-ripple { animation: wave-enter-rr .5s cubic-bezier(.22,1,.36,1) .17s 1 forwards, kf-rr-idle 3s linear .67s infinite; }
+    .layer-outer-ripple { animation: wave-enter-or .5s cubic-bezier(.22,1,.36,1) .22s 1 forwards, kf-or-idle 3s linear .72s infinite; }
+
+    @keyframes wave-enter-wc {
+      from { opacity: 0; transform: translate(-8px, 20px); }
+      to   { opacity: 1; transform: translate(0px, 0.469px); }
+    }
+    @keyframes wave-enter-ls {
+      from { opacity: 0; transform: translate(-8px, 20px); }
+      to   { opacity: 1; transform: translate(-2.619px, -0.244px); }
+    }
+    @keyframes wave-enter-lr {
+      from { opacity: 0; transform: translate(-8px, 20px); }
+      to   { opacity: 1; transform: translate(-1.937px, 0.606px); }
+    }
+    @keyframes wave-enter-rr {
+      from { opacity: 0; transform: translate(-8px, 20px); }
+      to   { opacity: 1; transform: translate(-2.68px, 0.116px); }
+    }
+    @keyframes wave-enter-or {
+      from { opacity: 0; transform: translate(-8px, 20px); }
+      to   { opacity: 1; transform: translate(-1.443px, -0.503px); }
+    }
+
+    /* House + island 0.4 s */
+    .layer-house, .layer-island-ground { opacity: 0; }
+    .layer-island-ground { animation: rise-enter .5s cubic-bezier(.22,1,.36,1) .38s 1 forwards; }
+    .layer-house         { animation: rise-enter .5s cubic-bezier(.22,1,.36,1) .44s 1 forwards; }
+
+    @keyframes rise-enter {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0px);  }
+    }
+
+    /* Sun 0.8 s */
+    .sun-group {
+      opacity: 0;
+      animation:
+        sun-enter   .6s cubic-bezier(.22,1,.36,1) .80s 1 forwards,
+        kf-sun-idle 3s linear                     1.40s infinite;
+    }
+    .layer-halo       { animation: kf-halo-idle 3s linear 1.40s infinite; }
+    .layer-warm-light { animation: kf-wl-idle   3s linear 1.40s infinite; }
+
+    @keyframes sun-enter {
+      from { opacity: 0; transform: translateY(24px) scale(.9); }
+      to   { opacity: 1; transform: translateY(0px)  scale(1);  }
+    }
+
+    /* Palm trees 1.2 s */
+    .layer-palm-trees {
+      opacity: 0;
+      transform-origin: 63.066% 98.996%;
+      animation:
+        palm-enter   .6s cubic-bezier(.22,1,.36,1) 1.20s 1 forwards,
+        kf-palm-idle 3s linear                     1.80s infinite;
+    }
+
+    @keyframes palm-enter {
+      from { opacity: 0; transform: scaleY(.88) rotate(-.02rad); }
+      to   { opacity: 1; transform: scaleY(1)   rotate(0rad);    }
+    }
+
+    /* Birds 1.6 s - staggered */
+    .layer-bird-high, .layer-bird-left, .layer-bird-low { opacity: 0; }
+
+    .layer-bird-high { animation: bird-enter-high .6s ease-out 1.60s 1 forwards, kf-bird-high-idle 3s linear 2.20s infinite; }
+    .layer-bird-left { animation: bird-enter-left .6s ease-out 1.75s 1 forwards, kf-bird-left-idle 3s linear 2.35s infinite; }
+    .layer-bird-low  { animation: bird-enter-low  .6s ease-out 1.90s 1 forwards, kf-bird-low-idle  3s linear 2.50s infinite; }
+
+    @keyframes bird-enter-high {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(-0.7px) rotate(-0.004788rad) scaleY(1.019867); }
+    }
+    @keyframes bird-enter-left {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0.834px) rotate(-0.012444rad) scaleY(1.081342); }
+    }
+    @keyframes bird-enter-low {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(1.1496px) rotate(-0.013213rad) scaleY(1.098399); }
+    }
+      to   { opacity: 1; transform: translateY(0px); }
+
+    /* ═══════════════════════════════════════════════════════
+       PHASE 2 — IDLE LOOPS
+       All values verbatim from Figma get_motion_context.
+    ═══════════════════════════════════════════════════════ */
+
+    /* Sun float - node 2:4 */
+    @keyframes kf-sun-idle {
+      0%      { animation-timing-function: ease-in-out; transform: translateY(0px)    scale(1); }
+      51.667% { animation-timing-function: ease-in-out; transform: translateY(-2.6px) scale(1); }
+      100%    {                                          transform: translateY(0px)    scale(1); }
+    }
+
+    /* Halo opacity — node 2:5 */
+    @keyframes kf-halo-idle {
+      0%   { animation-timing-function: ease-in-out; opacity: 0.17; }
+      50%  { animation-timing-function: ease-in-out; opacity: 0.72; }
+      100% {                                          opacity: 0.17; }
+    }
+
+    /* Warm-light opacity — node 2:7 */
+    @keyframes kf-wl-idle {
+      0%      { animation-timing-function: ease-in-out; opacity: 0.08; }
+      49.333% { animation-timing-function: ease-in-out; opacity: 0.54; }
+      100%    {                                          opacity: 0.08; }
+    }
+
+    /* Bird high — node 2:8 (translateY + rotate + scaleY) */
+    @keyframes kf-bird-high-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.524,.667,1);
+                transform: translateY(-0.7px) rotate(-0.004788rad) scaleY(1.019867); }
+      25%     { animation-timing-function: cubic-bezier(.333,0,.667,1);
+                transform: translateY(1.95px) rotate(-0.013963rad) scaleY(1.1); }
+      69.43%  { animation-timing-function: cubic-bezier(.333,0,.667,.552);
+                transform: translateY(1.95px) rotate(0.013963rad)  scaleY(1.1); }
+      75%     { animation-timing-function: cubic-bezier(.333,0,.667,.476);
+                transform: translateY(-3.35px) rotate(0.013963rad) scaleY(0.9); }
+      100%    { transform: translateY(-0.7px) rotate(-0.004788rad) scaleY(1.019867); }
+    }
+
+    /* Bird left — node 2:9 */
+    @keyframes kf-bird-left-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.629,.667,1);
+                transform: translateY(0.834px) rotate(-0.012444rad) scaleY(1.081342); }
+      13.063% { animation-timing-function: cubic-bezier(.333,0,.667,1);
+                transform: translateY(1.55px)  rotate(-0.013963rad) scaleY(1.1); }
+      57.493% { animation-timing-function: cubic-bezier(.333,0,.667,.786);
+                transform: translateY(1.55px)  rotate(0.013963rad)  scaleY(1.1); }
+      63.063% { animation-timing-function: cubic-bezier(.333,0,.667,.663);
+                transform: translateY(-2.95px) rotate(0.013963rad)  scaleY(0.9); }
+      100%    { transform: translateY(0.834px) rotate(-0.012444rad) scaleY(1.081342); }
+    }
+
+    /* Bird low — node 2:10 */
+    @keyframes kf-bird-low-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,0,.667,1);
+                transform: translateY(1.1496px) rotate(-0.013213rad) scaleY(1.098399); }
+      44.761% { animation-timing-function: cubic-bezier(.333,0,.667,1);
+                transform: translateY(1.1496px) rotate(0.013963rad)  scaleY(0.9); }
+      50.331% { animation-timing-function: cubic-bezier(.333,0,.667,.989);
+                transform: translateY(-2.55px)  rotate(0.013963rad)  scaleY(1.1); }
+      94.761% { animation-timing-function: cubic-bezier(.333,0,.667,.339);
+                transform: translateY(-2.55px)  rotate(-0.013963rad) scaleY(0.9); }
+      100%    { transform: translateY(1.1496px) rotate(-0.013213rad) scaleY(1.098399); }
+    }
+
+    /* Palm sway - node 2:11, transform-origin: 63.066% 98.996% */
+    @keyframes kf-palm-idle {
+      0%   { animation-timing-function: cubic-bezier(.333,.524,.667,1);   transform: rotate(0rad);         }
+      25%  { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: rotate(-0.011345rad); }
+      75%  { animation-timing-function: cubic-bezier(.333,0,  .667,.476); transform: rotate(0.011345rad);  }
+      100% {                                                                transform: rotate(0rad);         }
+    }
+
+    /* Long swell - node 2:13 */
+    @keyframes kf-ls-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.652,.667,1);   transform: translate(-2.619px, -0.244px); }
+      8.104%  { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-3px,     -0.244px); }
+      32.162% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-3px,      0.56px);  }
+      58.104% { animation-timing-function: cubic-bezier(.333,0,  .667,.772); transform: translate( 3px,      0.56px);  }
+      82.162% { animation-timing-function: cubic-bezier(.333,0,  .667,.405); transform: translate( 3px,     -0.56px);  }
+      100%    {                                                                transform: translate(-2.619px, -0.244px); }
+    }
+
+    /* Outer ripple - node 2:14 */
+    @keyframes kf-or-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.607,.667,1);   transform: translate(-1.443px, -0.503px); }
+      16.38%  { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-2.8px,   -0.503px); }
+      40.438% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-2.8px,    0.61px);  }
+      66.38%  { animation-timing-function: cubic-bezier(.333,0,  .667,.602); transform: translate( 2.8px,    0.61px);  }
+      90.438% { animation-timing-function: cubic-bezier(.333,0,  .667,.354); transform: translate( 2.8px,   -0.61px);  }
+      100%    {                                                                transform: translate(-1.443px, -0.503px); }
+    }
+
+    /* Wave crest - node 2:16 */
+    @keyframes kf-wc-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.524,.667,1);   transform: translate(0px,     0.469px); }
+      25%     { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(2.25px,  0.469px); }
+      49.058% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(2.25px, -0.47px);  }
+      75%     { animation-timing-function: cubic-bezier(.333,0,  .667,.476); transform: translate(-2.25px, -0.47px);  }
+      100%    {                                                                transform: translate(0px,     0.469px); }
+    }
+
+    /* Left ripple - node 2:17 */
+    @keyframes kf-lr-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.367,.667,1);   transform: translate(-1.937px,  0.606px); }
+      9.403%  { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-1.937px,  0.73px);  }
+      35.345% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate( 3.2px,    0.73px);  }
+      59.403% { animation-timing-function: cubic-bezier(.333,0,  .667,.741); transform: translate( 3.2px,   -0.73px);  }
+      85.345% { animation-timing-function: cubic-bezier(.333,0,  .667,.381); transform: translate(-3.2px,   -0.73px);  }
+      100%    {                                                                transform: translate(-1.937px,  0.606px); }
+    }
+
+    /* Right ripple - node 2:18 */
+    @keyframes kf-rr-idle {
+      0%      { animation-timing-function: cubic-bezier(.333,.061,.667,1);   transform: translate(-2.68px,  0.116px); }
+      22.135% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate(-2.68px,  0.65px);  }
+      48.077% { animation-timing-function: cubic-bezier(.333,0,  .667,1);   transform: translate( 2.7px,   0.65px);  }
+      72.135% { animation-timing-function: cubic-bezier(.333,0,  .667,.513); transform: translate( 2.7px,  -0.65px);  }
+      100%    {                                                                transform: translate(-2.68px,  0.116px); }
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100%;
+    }
+
+    #sunrise-track {
+      height: 800vh;
+      height: 800svh;
+      opacity: 0;
+      transition: opacity 900ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    #sunrise-track.is-visible {
+      opacity: 1;
+    }
+
+    #sunrise-hero {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #05070d;
+    }
+
+    #scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 820px;
+      overflow: hidden;
+      transform-origin: 0 0;
+    }
+
+    #scene img,
+    #scene video,
+    #scene .scene-layer,
+    #scene svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 1920px;
+      height: 820px;
+    }
+
+    #scene svg {
+      mix-blend-mode: screen;
+    }
+
+    #night-sky {
+      clip-path: inset(0 0 401px 0);
+    }
+
+    #dusk {
+      background: linear-gradient(transparent 418px, #343c52 420px, #2b3142);
+      mix-blend-mode: multiply;
+    }
+
+    #day {
+      background: linear-gradient(#24303c, #4a3c28 418px, #3a3024 420px, #1c1c20);
+      mix-blend-mode: screen;
+      opacity: 0;
+    }
+
+    #gate-canvas,
+    #gate-still {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #gate-still {
+      display: none;
+      object-fit: cover;
+    }
+
+    #gate-door-texture {
+      display: none;
+    }
+
+    #gate-title {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: #fff;
+      text-align: center;
+      font-weight: 400;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 60% 34% at 50% 50%, rgba(8, 16, 6, 0.66), rgba(8, 16, 6, 0.4) 55%, transparent 100%);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 28px rgba(0, 0, 0, 0.45);
+    }
+
+    #gate-title span {
+      display: block;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(72px, 13vw, 190px);
+      line-height: 1.1;
+    }
+
+    #gate-title small {
+      display: block;
+      margin-right: -0.32em;
+      font-family: "Gate Caps", serif;
+      font-size: clamp(20px, 3.6vw, 52px);
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      line-height: 1.5;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+      pointer-events: auto;
+    }
+
+    .gate-actions a {
+      padding: 11px 22px 11px 25px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      color: #fff;
+      font-family: "Gate Caps", serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      background: rgba(6, 38, 92, 0.34);
+      transition: background-color 320ms cubic-bezier(.22, 1, .36, 1), color 320ms cubic-bezier(.22, 1, .36, 1), transform 320ms cubic-bezier(.22, 1, .36, 1), border-color 320ms ease;
+    }
+
+    .gate-actions a:hover,
+    .gate-actions a:focus-visible {
+      background: #fff;
+      color: #06265c;
+      border-color: #fff;
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .gate-actions .gate-cta-primary {
+      background: rgba(246, 243, 236, 0.92);
+      color: #06265c;
+      border-color: rgba(246, 243, 236, 0.95);
+      box-shadow: 0 10px 30px rgba(4, 18, 39, 0.32);
+    }
+
+    .gate-actions .gate-cta-primary:hover,
+    .gate-actions .gate-cta-primary:focus-visible {
+      background: #06265c;
+      color: #f6f3ec;
+      border-color: #d7bd8e;
+    }
+
+    /* Drifting cloud portal transition to Pool & Playing Area */
+    .cloud-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 75% at 50% 45%, rgba(246, 243, 236, 0.96), rgba(233, 237, 243, 0.92) 55%, rgba(6, 38, 92, 0.88) 100%);
+      transition: opacity 950ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .cloud-transition.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cloud-transition video {
+      position: absolute;
+      inset: -12% -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 1300ms cubic-bezier(.19, 1, .22, 1), opacity 800ms ease;
+    }
+
+    .cloud-transition .cloud-back {
+      transform: translate3d(-4%, 4%, 0) scale(1.06);
+      filter: brightness(1.06) drop-shadow(0 12px 30px rgba(6, 38, 92, 0.12));
+    }
+
+    .cloud-transition .cloud-front {
+      transform: translate3d(5%, 10%, 0) scaleX(-1.12) scaleY(1.12);
+      filter: brightness(1.04) drop-shadow(0 8px 26px rgba(6, 38, 92, 0.14));
+    }
+
+    .cloud-transition.is-active .cloud-back {
+      opacity: 0.95;
+      transform: translate3d(2%, -2%, 0) scale(1.14);
+    }
+
+    .cloud-transition.is-active .cloud-front {
+      opacity: 0.9;
+      transform: translate3d(-2%, -1%, 0) scaleX(-1.22) scaleY(1.22);
+    }
+
+    .cloud-transition-label {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #06265c;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 650ms ease 260ms, transform 750ms cubic-bezier(.22, 1, .36, 1) 260ms;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+    }
+
+    .cloud-transition.is-active .cloud-transition-label {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cloud-transition-label small {
+      display: block;
+      font-family: "Gate Caps", serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: #8a6d3b;
+      margin-bottom: 6px;
+    }
+
+    .cloud-transition-label span {
+      display: block;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 1.05;
+    }
+
+    #page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5, 18, 38, 0.18), rgba(5, 18, 38, 0.42)),
+        url("assets/gate/front.jpg") center / cover no-repeat;
+      transition: opacity 850ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    #page-transition.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #scroll-cue {
+      position: absolute;
+      bottom: clamp(24px, 5vh, 48px);
+      left: 50%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    #scroll-cue i {
+      width: 8px;
+      height: 8px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+      animation: scroll-cue-bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes scroll-cue-bob {
+      0%, 100% { translate: 0 -2px; opacity: 0.55; }
+      50% { translate: 0 3px; opacity: 1; }
+    }
+
+    @media (orientation: portrait) {
+      #gate-title {
+        background: radial-gradient(ellipse 85% 15% at 50% 50%, rgba(6, 22, 48, 0.3), transparent 100%);
+      }
+    }
+
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 100;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 700ms cubic-bezier(.22, 1, .36, 1), visibility 700ms ease;
+    }
+
+    .site-header.is-visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 22px 4px 7px;
+      border: 1px solid rgba(6, 38, 92, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #06265c;
+      box-shadow: 0 10px 30px rgba(5, 18, 39, 0.16);
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-slot {
+      position: relative;
+      display: block;
+      width: 114px;
+      height: 76px;
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+
+    .logo-slot #loader-scene {
+      left: 0;
+      top: 0;
+      transform: scale(0.1979167);
+      transform-origin: 0 0;
+    }
+
+    .brand-name {
+      font-family: "Book Antiqua", "Palatino Linotype", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    #coastal-loader .loader-wrap {
+      z-index: 1;
+    }
+
+    @media (max-width: 580px) {
+      .site-header {
+        top: 12px;
+        left: 12px;
+      }
+
+      .brand {
+        gap: 8px;
+        padding-right: 16px;
+      }
+
+      .logo-slot {
+        width: 90px;
+        height: 60px;
+      }
+
+      .logo-slot #loader-scene {
+        transform: scale(0.15625);
+      }
+
+      .brand-name {
+        font-size: 15px;
+        letter-spacing: 0.025em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .layer-wave-crest,
+      .layer-long-swell,
+      .layer-left-ripple,
+      .layer-right-ripple,
+      .layer-outer-ripple,
+      .layer-house,
+      .layer-island-ground,
+      .sun-group,
+      .layer-palm-trees,
+      .layer-bird-high,
+      .layer-bird-left,
+      .layer-bird-low {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      #sunrise-track,
+      .site-header,
+      #coastal-loader {
+        transition: none;
+      }
+
+      #page-transition,
+      .cloud-transition,
+      .cloud-transition video,
+      .cloud-transition-label {
+        transition: none;
+      }
+
+      #scroll-cue i {
+        animation: none;
+      }
+    }
+
+  </style>
+  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#gate" aria-label="Le Bay Beach Resort Gate">
+      <span class="logo-slot" id="logo-slot" aria-hidden="true"></span>
+      <span class="brand-name">Le Bay Beach Resort</span>
+    </a>
+  </header>
+
+  <main id="sunrise-track">
+    <div id="gate" style="position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none" aria-hidden="true"></div>
+    <section id="sunrise-hero" aria-label="Sunrise over the sea">
+      <div id="scene">
+        <video
+          id="sea"
+          src="assets/sunrise/sea.mp4"
+          poster="assets/sunrise/beach.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
+        <img id="night-sky" src="assets/sunrise/night.jpg" alt="" />
+        <div id="dusk" class="scene-layer"></div>
+        <div id="day" class="scene-layer"></div>
+        <svg viewBox="0 0 1920 820" aria-hidden="true">
+          <defs>
+            <clipPath id="sky">
+              <rect width="1920" height="419" />
+            </clipPath>
+            <radialGradient id="glow">
+              <stop offset="0" stop-color="#ffe3a0" stop-opacity=".8" />
+              <stop offset=".16" stop-color="#ffd488" stop-opacity=".48" />
+              <stop offset=".4" stop-color="#ffc066" stop-opacity=".18" />
+              <stop offset=".7" stop-color="#ffb050" stop-opacity=".05" />
+              <stop offset="1" stop-color="#ffa840" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="disc">
+              <stop offset="0" stop-color="#fffef6" />
+              <stop offset=".7" stop-color="#fffbe6" />
+              <stop offset=".86" stop-color="#fff0bd" stop-opacity=".96" />
+              <stop offset="1" stop-color="#ffdf90" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="shine">
+              <stop offset="0" stop-color="#ffc25a" stop-opacity=".6" />
+              <stop offset="1" stop-color="#ff8a20" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g clip-path="url(#sky)">
+            <g id="sun" transform="translate(1036 466)">
+              <circle r="270" fill="url(#glow)" />
+              <circle r="47" fill="url(#disc)" />
+            </g>
+          </g>
+          <ellipse
+            id="shine-on-sea"
+            cx="1036"
+            cy="545"
+            rx="95"
+            ry="150"
+            fill="url(#shine)"
+            opacity="0"
+          />
+        </svg>
+      </div>
+      <!-- Purnami Moonrise Night Hero (uploaded purnami-moonrise-hero) -->
+      <div id="night-hero-scene" aria-hidden="true">
+        <video
+          id="night-sea"
+          src="assets/night/sea.mp4"
+          poster="assets/night/sky.jpg"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div id="night-dusk" class="night-layer"></div>
+        <div id="night-glow-layer" class="night-layer"></div>
+        <svg class="night-light" viewBox="0 0 1920 820" aria-hidden="true">
+          <defs>
+            <clipPath id="night-sky-clip"><rect width="1920" height="419" /></clipPath>
+            <radialGradient id="moon-glow">
+              <stop offset="0" stop-color="#e8efff" stop-opacity=".6" />
+              <stop offset=".18" stop-color="#b8caf0" stop-opacity=".3" />
+              <stop offset=".45" stop-color="#8098d0" stop-opacity=".12" />
+              <stop offset="1" stop-color="#6078b0" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moon-shine">
+              <stop offset="0" stop-color="#cfdcff" stop-opacity=".55" />
+              <stop offset="1" stop-color="#90a8e0" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g clip-path="url(#night-sky-clip)"><circle id="moon-halo" cx="1036" cy="466" r="300" fill="url(#moon-glow)" /></g>
+          <ellipse id="moon-shine-on-sea" cx="1036" cy="560" rx="80" ry="160" fill="url(#moon-shine)" opacity="0" />
+        </svg>
+        <svg viewBox="0 0 1920 820" aria-hidden="true">
+          <defs><clipPath id="night-above"><rect width="1920" height="419" /></clipPath></defs>
+          <g clip-path="url(#night-above)">
+            <g id="moon-disc" transform="translate(1036 466)">
+              <image href="assets/night/moon.png" x="-46" y="-46" width="92" height="92" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <canvas id="gate-canvas" aria-label="Resort gate opening onto a tree-lined path"></canvas>
+      <img id="gate-still" src="assets/gate/front.jpg" alt="Resort entrance" />
+      <img id="gate-still-night" src="assets/night/gate-front.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-lit-night" src="assets/night/gate-lit.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-door-night" src="assets/night/gate-doors.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-door-texture" src="assets/gate/doors.jpg" alt="" aria-hidden="true" />
+      <h1 id="gate-title">
+        <span>Le Bay</span>
+        <small>BEACH RESORT</small>
+        <div class="gate-actions">
+          <a id="about-link" href="about.html">ABOUT US</a>
+          <a id="rooms-link" href="#rooms-section">ROOMS &darr;</a>
+          <a id="facilities-link" href="#facilities-section">FACILITIES</a>
+          <a id="why-link" href="why-choose.html">WHY LE BAY</a>
+          <a id="experiences-link" class="gate-cta-primary" href="experiences.html">POOL &amp; PLAY</a>
+        </div>
+      </h1>
+      <div id="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </section>
+  </main>
+
+  <!-- Ambient Beach Waves Audio (Auto-plays softly on both Sunrise & Moonrise hero, no button) -->
+  <audio id="beach-audio" src="assets/audio/beach-waves.mp3" autoplay loop preload="auto" playsinline></audio>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ROOMS & SUITES (revealed seamlessly on scroll after gate)
+       Adapted from uploaded ombry 3D room template
+  ═══════════════════════════════════════════════════════ -->
+  <section id="rooms-section" data-theme="light" aria-label="Room Types and Descriptions">
+    <!-- Atmospheric misty transition band with rising bamboo & silk glow -->
+    <div class="rooms-bridge" aria-hidden="true">
+      <div class="rooms-bridge-glow"></div>
+      <div class="rooms-bridge-copy">
+        <span class="rooms-bridge-line"></span>
+        <span class="rooms-bridge-label">STEP INTO YOUR STAY</span>
+        <span class="rooms-bridge-line"></span>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Hanging Room Ring Stage -->
+    <div class="rooms-gallery-wrap" id="rooms-gallery-wrap">
+      <div class="lantern-ambient-wash" aria-hidden="true"></div>
+      <canvas id="rooms-stage" tabindex="0" aria-label="Explore five Le Bay Beach Resort room types. Drag or use arrow keys to rotate, and click a room card to inspect details."></canvas>
+      <div id="rooms-numbers" aria-hidden="true"></div>
+
+      <!-- Bamboo framing in bottom corners (scroll-linked transition asset) -->
+      <div class="rooms-bamboo-stage" aria-hidden="true">
+        <div class="rooms-bamboo rooms-bamboo--left">
+          <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+        <div class="rooms-bamboo rooms-bamboo--right">
+          <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+      </div>
+
+      <!-- Interactive Chinese Lanterns (tap / touch to glow & swing!) -->
+      <button type="button" class="lantern-fixture lantern-fixture--left" aria-pressed="false" aria-label="Touch lantern to glow">
+        <span class="lantern-cord" aria-hidden="true"></span>
+        <span class="lantern-body-wrap">
+          <span class="lantern-halo" aria-hidden="true"></span>
+          <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
+          <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </span>
+      </button>
+
+      <button type="button" class="lantern-fixture lantern-fixture--right" aria-pressed="false" aria-label="Touch lantern to glow">
+        <span class="lantern-cord" aria-hidden="true"></span>
+        <span class="lantern-body-wrap">
+          <span class="lantern-halo" aria-hidden="true"></span>
+          <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
+          <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="lantern-hint" aria-hidden="true">TAP TO GLOW</span>
+      </button>
+
+      <div class="rooms-stage-header">
+        <p class="rooms-stage-eyebrow">ACCOMMODATIONS &middot; PONDICHERRY</p>
+        <h2 class="rooms-stage-heading rm-ink">Our Rooms</h2>
+      </div>
+
+      <button type="button" class="ring-arrow ring-arrow--prev" id="ring-prev" aria-label="Previous room">&larr;</button>
+      <button type="button" class="ring-arrow ring-arrow--next" id="ring-next" aria-label="Next room">&rarr;</button>
+
+      <!-- Open Room Detail Overlay (ombry template layout) -->
+      <div id="rm-project" aria-label="Selected room details" inert>
+        <div class="rm-details">
+          <div class="rm-heading">
+            <span class="rm-line"><span class="rm-muted" data-project="number"></span></span>
+            <span class="rm-line"><span class="rm-ink" data-project="title"></span></span>
+          </div>
+          <div class="rm-facts">
+            <span class="rm-line"><span class="rm-muted">Occupancy</span></span><span class="rm-line"><span class="rm-ink" data-project="occupancy"></span></span>
+            <span class="rm-line"><span class="rm-muted">Rooms</span></span><span class="rm-line"><span class="rm-ink" data-project="rooms"></span></span>
+            <span class="rm-line"><span class="rm-muted">Max guests</span></span><span class="rm-line"><span class="rm-ink" data-project="guests"></span></span>
+            <span class="rm-line"><span class="rm-muted">Extra beds</span></span><span class="rm-line"><span class="rm-ink" data-project="beds"></span></span>
+          </div>
+          <p class="rm-note">
+            <span class="rm-line"><span class="rm-ink" data-project="a"></span></span>
+            <span class="rm-line"><span class="rm-ink" data-project="b"></span></span>
+            <span class="rm-line"><span class="rm-ink" data-project="c"></span></span>
+          </p>
+          <div class="rm-project-actions">
+            <button type="button" class="rm-btn-back" id="rm-back">&larr; Back to ring</button>
+            <button type="button" class="rm-btn-media" id="rm-open-media">Photos, Video &amp; Book &#8599;</button>
+          </div>
+        </div>
+      </div>
+      <div id="rm-thumbs" inert></div>
+
+      <div class="rooms-caption">
+        <span class="rm-count rm-ink" id="rm-count">01 / 05</span>
+        <span class="rm-mask rm-title" id="rm-title"><span class="rm-ink">Deluxe Room</span></span>
+      </div>
+      <button type="button" class="rooms-cta-btn" id="rm-view-details">
+        <span>INSPECT ROOM DETAILS</span>
+        <span aria-hidden="true">&#8599;</span>
+      </button>
+      <p class="rm-nogl" id="rm-nogl" hidden>Scroll below to explore all five Le Bay Beach Resort room categories.</p>
+    </div>
+
+    <!-- Alternating Light & Dark Editorial Room Descriptions -->
+    <div class="rooms-editorial" id="rooms-list">
+      <!-- Subtle bamboo transition framing along bottom corners while scrolling rooms -->
+      <div class="editorial-lantern-accent" aria-hidden="true">
+        <button type="button" class="lantern-fixture lantern-fixture--mini" aria-pressed="false" aria-label="Touch lantern to glow">
+          <span class="lantern-cord" aria-hidden="true"></span>
+          <span class="lantern-body-wrap">
+            <span class="lantern-halo" aria-hidden="true"></span>
+            <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
+            <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </span>
+        </button>
+      </div>
+      <!-- 01: Deluxe Room (Light) -->
+      <article class="room-band room-band--light">
+        <span class="room-band-watermark" aria-hidden="true">01</span>
+        <div class="room-band-grid">
+          <div class="room-band-media" data-open-room="0" role="button" tabindex="0" aria-label="View Deluxe Room photos and video">
+            <img src="assets/rooms/deluxe/3.jpg" data-day="assets/rooms/deluxe/3.jpg" data-night="assets/rooms/deluxe/1.jpg" alt="Deluxe Room at Le Bay Beach Resort" loading="lazy" />
+          </div>
+          <div>
+            <p class="room-kicker">ROOM 01 / 05</p>
+            <h3>Deluxe Room</h3>
+            <p class="room-desc">A cozy, elegant retreat for couples or solo travellers, with modern amenities, a comfortable bed and tasteful decor.</p>
+            <div class="room-specs-row">
+              <div class="room-spec"><small>Occupancy</small><strong>Double occupancy</strong></div>
+              <div class="room-spec"><small>Rooms</small><strong>3 rooms</strong></div>
+              <div class="room-spec"><small>Max guests</small><strong>2 / up to 4</strong></div>
+              <div class="room-spec"><small>Extra beds</small><strong>2 extra mattresses</strong></div>
+            </div>
+            <button type="button" class="room-band-btn" data-open-room="0">VIEW PHOTOS, VIDEO &amp; BOOK &#8599;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02: Superior Family Sea View Room (Dark) -->
+      <article class="room-band room-band--dark">
+        <span class="room-band-watermark" aria-hidden="true">02</span>
+        <div class="room-band-grid">
+          <div class="room-band-media" data-open-room="1" role="button" tabindex="0" aria-label="View Superior Family Sea View Room photos and video">
+            <img src="assets/rooms/superior-sea/3.jpg" data-day="assets/rooms/superior-sea/3.jpg" data-night="assets/rooms/superior-sea/1.jpg" alt="Superior Family Sea View Room at Le Bay Beach Resort" loading="lazy" />
+          </div>
+          <div>
+            <p class="room-kicker">ROOM 02 / 05</p>
+            <h3>Superior Family Sea View Room</h3>
+            <p class="room-desc">Enjoy stunning sea views and spacious interiors, with essential amenities for a relaxing family stay. Maximum 6 guests with 2 extra mattresses.</p>
+            <div class="room-specs-row">
+              <div class="room-spec"><small>Occupancy</small><strong>4 guests</strong></div>
+              <div class="room-spec"><small>Rooms</small><strong>10 rooms</strong></div>
+              <div class="room-spec"><small>Max guests</small><strong>4 / up to 6</strong></div>
+              <div class="room-spec"><small>Extra beds</small><strong>2 extra mattresses</strong></div>
+            </div>
+            <button type="button" class="room-band-btn" data-open-room="1">VIEW PHOTOS, VIDEO &amp; BOOK &#8599;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03: Superior Family Room (Light) -->
+      <article class="room-band room-band--light">
+        <span class="room-band-watermark" aria-hidden="true">03</span>
+        <div class="room-band-grid">
+          <div class="room-band-media" data-open-room="2" role="button" tabindex="0" aria-label="View Superior Family Room photos and video">
+            <img src="assets/rooms/superior/2.jpg" data-day="assets/rooms/superior/2.jpg" data-night="assets/rooms/superior/1.jpg" alt="Superior Family Room heritage brick interiors and seating at Le Bay Beach Resort" loading="lazy" />
+          </div>
+          <div>
+            <p class="room-kicker">ROOM 03 / 05</p>
+            <h3>Superior Family Room</h3>
+            <p class="room-desc">An expansive room for larger families or friends, with ample seating and heritage-style interiors. Maximum 10 guests with 2 extra mattresses.</p>
+            <div class="room-specs-row">
+              <div class="room-spec"><small>Occupancy</small><strong>8 guests</strong></div>
+              <div class="room-spec"><small>Rooms</small><strong>1 room</strong></div>
+              <div class="room-spec"><small>Max guests</small><strong>8 / up to 10</strong></div>
+              <div class="room-spec"><small>Extra beds</small><strong>2 extra mattresses</strong></div>
+            </div>
+            <button type="button" class="room-band-btn" data-open-room="2">VIEW PHOTOS, VIDEO &amp; BOOK &#8599;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04: VIP Family Sea View Room (Dark) -->
+      <article class="room-band room-band--dark">
+        <span class="room-band-watermark" aria-hidden="true">04</span>
+        <div class="room-band-grid">
+          <div class="room-band-media" data-open-room="3" role="button" tabindex="0" aria-label="View VIP Family Sea View Room photos and video">
+            <img src="assets/rooms/vip-sea/1.jpg" data-day="assets/rooms/vip-sea/1.jpg" data-night="assets/rooms/vip-sea/2.jpg" alt="VIP Family Sea View Room overlooking the ocean" loading="lazy" />
+          </div>
+          <div>
+            <p class="room-kicker">ROOM 04 / 05</p>
+            <h3>VIP Family Sea View Room</h3>
+            <p class="room-desc">Breathtaking ocean views, generous seating and modern conveniences for larger families or friends. Maximum 10 guests with 2 extra mattresses.</p>
+            <div class="room-specs-row">
+              <div class="room-spec"><small>Occupancy</small><strong>8 guests</strong></div>
+              <div class="room-spec"><small>Rooms</small><strong>2 rooms</strong></div>
+              <div class="room-spec"><small>Max guests</small><strong>8 / up to 10</strong></div>
+              <div class="room-spec"><small>Extra beds</small><strong>2 extra mattresses</strong></div>
+            </div>
+            <button type="button" class="room-band-btn" data-open-room="3">VIEW PHOTOS, VIDEO &amp; BOOK &#8599;</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05: Party Room (Light) -->
+      <article class="room-band room-band--light">
+        <span class="room-band-watermark" aria-hidden="true">05</span>
+        <div class="room-band-grid">
+          <div class="room-band-media" data-open-room="4" role="button" tabindex="0" aria-label="View Party Room photos and video">
+            <img src="assets/rooms/party/1.jpg" data-day="assets/rooms/party/1.jpg" data-night="assets/rooms/party/2.jpg" alt="Party Room celebration layout at Le Bay Beach Resort" loading="lazy" />
+          </div>
+          <div>
+            <p class="room-kicker">ROOM 05 / 05</p>
+            <h3>Party Room</h3>
+            <p class="room-desc">A spacious venue for celebrations and gatherings, with party-friendly features and comfortable seating. Maximum 15 guests with 5 extra mattresses.</p>
+            <div class="room-specs-row">
+              <div class="room-spec"><small>Occupancy</small><strong>10 guests</strong></div>
+              <div class="room-spec"><small>Rooms</small><strong>1 room</strong></div>
+              <div class="room-spec"><small>Max guests</small><strong>10 / up to 15</strong></div>
+              <div class="room-spec"><small>Extra beds</small><strong>5 extra mattresses</strong></div>
+            </div>
+            <button type="button" class="room-band-btn" data-open-room="4">VIEW PHOTOS, VIDEO &amp; BOOK &#8599;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FACILITIES — Adapted from print-gallery (1).html
+       Dark coastal navy wall + 20 ivory framed poster prints
+  ═══════════════════════════════════════════════════════ -->
+  <section id="facilities-section" aria-labelledby="fac-heading">
+    <div class="fac-transition-mist" aria-hidden="true"></div>
+
+    <!-- Bamboo framing in bottom corners -->
+    <div class="fac-bamboo-stage" aria-hidden="true">
+      <div class="fac-bamboo fac-bamboo--left">
+        <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="fac-bamboo fac-bamboo--right">
+        <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+    </div>
+
+    <!-- Interactive Chinese Lanterns (tap / touch to swing & glow!) -->
+    <button type="button" class="lantern-fixture lantern-fixture--left fac-lantern-left" aria-pressed="false" aria-label="Touch lantern to glow">
+      <span class="lantern-cord" aria-hidden="true"></span>
+      <span class="lantern-body-wrap">
+        <span class="lantern-halo" aria-hidden="true"></span>
+        <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
+        <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </span>
+    </button>
+    <button type="button" class="lantern-fixture lantern-fixture--right fac-lantern-right" aria-pressed="false" aria-label="Touch lantern to glow">
+      <span class="lantern-cord" aria-hidden="true"></span>
+      <span class="lantern-body-wrap">
+        <span class="lantern-halo" aria-hidden="true"></span>
+        <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
+        <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </span>
+    </button>
+
+    <div class="fac-header">
+      <div>
+        <p class="fac-kicker">LE BAY BEACH RESORT &middot; 20 HIGHLIGHTS</p>
+        <h2 class="fac-title" id="fac-heading">Facilities</h2>
+        <p class="fac-sub">Scroll or drag through our curated gallery of resort facilities—from Serenity Beach access and pool parties to 24/7 security and travel rentals.</p>
+      </div>
+      <div class="fac-toolbar">
+        <div class="fac-toggle" role="group" aria-label="Facilities view mode">
+          <button type="button" class="is-on" data-fac-view="gallery">GALLERY</button>
+          <button type="button" data-fac-view="list">LIST</button>
+        </div>
+        <button type="button" class="fac-bag-btn" id="fac-bag-btn" aria-label="Open facility enquiry list">
+          <span>ENQUIRY</span>
+          <span class="fac-bag-count" id="fac-bag-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="fac-gallery-controls">
+      <div class="fac-arrows">
+        <button type="button" class="fac-rbtn" id="fac-prev" aria-label="Scroll facilities left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="fac-rbtn" id="fac-next" aria-label="Scroll facilities right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="fac-hint">DRAG OR SCROLL SIDEWAYS &middot; CLICK ANY CARD TO FLIP</p>
+    </div>
+
+    <div class="fac-rail-wrap" id="fac-rail-wrap">
+      <div class="fac-rail" id="fac-rail"></div>
+    </div>
+  </section>
+
+  <!-- Sliding Facility Enquiry Drawer -->
+  <aside class="fac-drawer" id="fac-drawer" data-lenis-prevent aria-label="Selected facilities enquiry">
+    <div class="fac-drawer-head">
+      <h3>Your Enquiry</h3>
+      <button type="button" class="fac-drawer-close" id="fac-drawer-close" aria-label="Close enquiry drawer">&times;</button>
+    </div>
+    <div class="fac-drawer-items" id="fac-drawer-items" data-lenis-prevent></div>
+    <div class="fac-drawer-foot">
+      <a class="fac-drawer-cta" id="fac-drawer-wa" href="https://wa.me/916379730950" target="_blank" rel="noopener">SEND ON WHATSAPP &rarr;</a>
+      <a class="fac-drawer-cta fac-drawer-cta--alt" href="tel:+916379730950">CALL 6379730950</a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ROOM AMENITIES — Reconstructed 3D Book Library Template
+  ═══════════════════════════════════════════════════════ -->
+  <section id="amenities-section" aria-label="Room Amenities">
+    <iframe
+      class="amenities-iframe"
+      src="amenities-library.html"
+      title="Le Bay Beach Resort — Room Amenities"
+      loading="lazy"
+    ></iframe>
+  </section>
+
+  <!-- Closing Footer with Official Resort Details -->
+  <footer class="rooms-footer">
+    <h3>Continue Exploring</h3>
+  <div class="rooms-footer-links">
+      <a href="about.html">ABOUT US &amp; VISION</a>
+      <a href="why-choose.html">WHY CHOOSE LE BAY</a>
+      <a class="is-primary" href="experiences.html">POOL &amp; PLAYING ZONE &rarr;</a>
+      <a href="#gate">&uarr; BACK TO GATE</a>
+    </div>
+    <div class="resort-info-grid">
+      <div class="resort-info-item">
+        <small>LOCATION</small>
+        <p>24, Mullai Street, Indira Nagar,<br />near Serenity Beach, Kottakuppam,<br />Tamil Nadu &ndash; 605104</p>
+      </div>
+      <div class="resort-info-item">
+        <small>RESERVATIONS</small>
+        <p>WhatsApp Enquiry: 6379730950<br />Alt: 7397773705 &middot; 7397773435<br />Email: levillamd@gmail.com</p>
+      </div>
+      <div class="resort-info-item">
+        <small>CHECK-IN &amp; OUT</small>
+        <p>Check-in: 1:00 PM<br />Check-out: 12:00 Noon<br />2 mins walk to Serenity Beach</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Room Detail, Real Photos/Video & WhatsApp Booking Dialog -->
+  <dialog class="room-detail-dialog" id="room-detail-dialog" data-lenis-prevent aria-label="Room photos, video and booking enquiry">
+    <div class="room-detail-inner">
+      <div class="room-detail-top">
+        <span class="room-detail-brand">LE BAY BEACH RESORT</span>
+        <button type="button" class="room-detail-close" id="room-detail-close">&larr; CLOSE</button>
+      </div>
+      <div class="room-detail-intro">
+        <div>
+          <p class="room-detail-eyebrow" id="rd-eyebrow"></p>
+          <h2 id="rd-title"></h2>
+        </div>
+        <p id="rd-desc"></p>
+      </div>
+      <div class="room-detail-facts">
+        <div class="room-detail-fact"><small>Occupancy</small><strong id="rd-occupancy"></strong></div>
+        <div class="room-detail-fact"><small>Rooms</small><strong id="rd-rooms"></strong></div>
+        <div class="room-detail-fact"><small>Max guests</small><strong id="rd-guests"></strong></div>
+        <div class="room-detail-fact"><small>Extra beds</small><strong id="rd-beds"></strong></div>
+      </div>
+      <div class="room-detail-gallery" id="rd-gallery"></div>
+
+      <div class="room-book-box">
+        <h3>Ready to book your room?</h3>
+        <p>Share your stay details below — our team will confirm availability and rates on WhatsApp. (Pets are not permitted.)</p>
+        <form id="room-booking-form">
+          <div class="room-book-grid">
+            <div class="room-book-field"><label for="bk-name">Full Name</label><input id="bk-name" name="name" required placeholder="Your name" /></div>
+            <div class="room-book-field"><label for="bk-phone">WhatsApp Number</label><input id="bk-phone" name="phone" type="tel" required placeholder="+91 ..." /></div>
+            <div class="room-book-field"><label for="bk-in">Check-in Date</label><input id="bk-in" name="checkin" type="date" required /></div>
+            <div class="room-book-field"><label for="bk-out">Check-out Date</label><input id="bk-out" name="checkout" type="date" required /></div>
+            <div class="room-book-field"><label for="bk-members">Total Members</label><input id="bk-members" name="members" type="number" min="1" max="30" required placeholder="4" /></div>
+            <div class="room-book-field"><label for="bk-rooms">Rooms Required</label><input id="bk-rooms" name="rooms" type="number" min="1" max="15" required placeholder="1" /></div>
+            <div class="room-book-field"><label for="bk-adults">Adults</label><input id="bk-adults" name="adults" type="number" min="1" placeholder="Optional" /></div>
+            <div class="room-book-field"><label for="bk-children">Children</label><input id="bk-children" name="children" type="number" min="0" placeholder="0" /></div>
+            <div class="room-book-field is-full"><label for="bk-req">Special Requests / Arrival Time</label><textarea id="bk-req" name="requests" rows="2" placeholder="Sea view preference, celebration setup, arrival time..."></textarea></div>
+          </div>
+          <button type="submit" class="room-book-submit">SEND ENQUIRY ON WHATSAPP &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="coastal-loader" aria-label="Le Bay Beach Resort introduction">
+    <div class="loader-wrap">
+      <div class="frame">
+
+        <!-- Illustration: 576x384 at left:153 top:105 -->
+        <div class="illus" id="loader-scene">
+
+          <!--
+            DOM order = Figma layer stack order (bottom → top).
+            Sun is below everything. Waves are on top in front.
+          -->
+
+          <!-- SUN (enters 3rd @ 0.8 s) -->
+          <div class="sun-group">
+            <img class="layer-halo"       src="assets/loader/halo.png"       alt="" />
+            <img class="layer-sun-disk"   src="assets/loader/sun-disk.png"   alt="" />
+            <img class="layer-warm-light" src="assets/loader/warm-light.png" alt="" />
+          </div>
+
+          <!-- BIRDS (enter last @ 1.6 s, 150 ms stagger) -->
+          <img class="layer-bird-high" src="assets/loader/bird-high.png" alt="" />
+          <img class="layer-bird-left" src="assets/loader/bird-left.png" alt="" />
+          <img class="layer-bird-low"  src="assets/loader/bird-low.png"  alt="" />
+
+          <!-- PALM TREES (enter 4th @ 1.2 s) -->
+          <img class="layer-palm-trees" src="assets/loader/palm-trees.png" alt="" />
+
+          <!-- ISLAND GROUND + HOUSE (enter 2nd @ 0.4 s) -->
+          <img class="layer-island-ground" src="assets/loader/island-ground.png" alt="" />
+          <img class="layer-house"         src="assets/loader/house.png"         alt="" />
+
+          <!-- WAVES (enter 1st @ 0.0 s) — rendered on top -->
+          <img class="layer-wave-crest"   src="assets/loader/wave-crest.png"   alt="" />
+          <img class="layer-long-swell"   src="assets/loader/long-swell.png"   alt="" />
+          <img class="layer-left-ripple"  src="assets/loader/left-ripple.png"  alt="" />
+          <img class="layer-right-ripple" src="assets/loader/right-ripple.png" alt="" />
+          <img class="layer-outer-ripple" src="assets/loader/outer-ripple.png" alt="" />
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-transition" aria-hidden="true"></div>
+  <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
+    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <div class="cloud-transition-label">
+      <div>
+        <small>ENTERING THE GROUNDS</small>
+        <span>Pool &amp; Play</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loader = document.getElementById('coastal-loader');
+    const logo = document.getElementById('loader-scene');
+    const logoSlot = document.getElementById('logo-slot');
+    const header = document.getElementById('site-header');
+    const track = document.getElementById('sunrise-track');
+    const hero = document.getElementById('sunrise-hero');
+    const scene = document.getElementById('scene');
+    const nightScene = document.getElementById('night-hero-scene');
+    const nightSea = document.getElementById('night-sea');
+    const nightDusk = document.getElementById('night-dusk');
+    const nightGlowLayer = document.getElementById('night-glow-layer');
+    const moonDisc = document.getElementById('moon-disc');
+    const moonHalo = document.getElementById('moon-halo');
+    const moonShine = document.getElementById('moon-shine-on-sea');
+    const sun = document.getElementById('sun');
+    const night = document.getElementById('night-sky');
+    const dusk = document.getElementById('dusk');
+    const day = document.getElementById('day');
+    const shine = document.getElementById('shine-on-sea');
+    const gateCanvas = document.getElementById('gate-canvas');
+    const gateStill = document.getElementById('gate-still');
+    const gateStillNight = document.getElementById('gate-still-night');
+    const gateLitNight = document.getElementById('gate-lit-night');
+    const gateDoorNight = document.getElementById('gate-door-night');
+    const gateDoorTexture = document.getElementById('gate-door-texture');
+    const gateTitle = document.getElementById('gate-title');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gateStartProgress = 0.25;
+    const sunriseEndProgress = 0.5;
+    const scrollCue = document.getElementById('scroll-cue');
+    let gateFallback = false;
+
+    const gateVertexSource = 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+    const gateFragmentSource = `
+      precision highp float;
+      uniform sampler2D front,door,frontNight,litNight,doorNight;
+      uniform vec2 res,anchor;
+      uniform float scale,open,zoom,nightMode,lamps;
+      const vec2 FS_=vec2(1672.,941.);
+      const vec2 VP=vec2(822.,706.);
+      const float X0=521.,X1=1121.,TOP=642.,BOT=873.,F=1100.,ZW=6.5;
+
+      vec3 nightPhoto(vec2 p){
+        return mix(texture2D(frontNight,p).rgb,texture2D(litNight,p).rgb,lamps);
+      }
+
+      vec4 leaf(vec2 q,float hinge,float dir){
+        float half_=(X1-X0)*.5*ZW/F, hx=(hinge-VP.x)*ZW/F, rx=(q.x-VP.x)/F;
+        float a=open*1.72, co=cos(a), si=sin(a);
+        float den=dir*co-rx*si;
+        if(abs(den)<1e-4) return vec4(0);
+        float u=(rx*ZW-hx)/(half_*den);
+        if(u<0.||u>1.) return vec4(0);
+        float t=ZW+u*half_*si;
+        float y=VP.y+(q.y-VP.y)*t/ZW;
+        if(y<TOP||y>BOT-3.) return vec4(0);
+        float v=(y-TOP)/(BOT-3.-TOP);
+        float tu=dir>0.? u*.5 : 1.-u*.5;
+        vec3 colDay=texture2D(door,vec2(tu,v)).rgb;
+        colDay*=1.-.45*sin(min(a,1.5708));
+        colDay*=1.-.35*step(.975,u)*(1.-open);
+        colDay+=.05*step(v,.02);
+        vec3 colNight=texture2D(doorNight,vec2(tu,v)).rgb;
+        colNight*=1.-.45*sin(min(a,1.5708));
+        colNight*=1.-.35*step(.975,u)*(1.-open);
+        colNight+=.05*step(v,.02);
+        vec3 warm=vec3(1.,.66,.28)*(.95*exp(-u*u*5.)*(1.-.5*v)+.12);
+        colNight=colNight*(vec3(.11,.13,.2)+warm);
+        return vec4(mix(colDay,colNight,nightMode),1.);
+      }
+
+      vec3 frontScene(vec2 q){
+        vec2 uv=q/FS_;
+        vec3 colDay=texture2D(front,clamp(uv,vec2(.001),vec2(.999))).rgb;
+        if(q.y>940.) colDay=texture2D(front,vec2(uv.x,(890.+abs(mod(q.y-940.,96.)-48.))/FS_.y)).rgb;
+        if(uv.y<0.) colDay=texture2D(front,vec2(clamp(uv.x,.001,.999),.004)).rgb;
+        colDay=mix(colDay,vec3(.07,.45,.88),smoothstep(.05,-.04,uv.y));
+
+        vec3 colNight=nightPhoto(clamp(uv,vec2(.001),vec2(.999)));
+        if(q.y>940.) colNight=nightPhoto(vec2(uv.x,(890.+abs(mod(q.y-940.,96.)-48.))/FS_.y));
+        if(uv.y<0.) colNight=vec3(.02,.05,.11);
+        colNight=mix(colNight,vec3(.02,.05,.11),smoothstep(.05,-.04,uv.y));
+        if(uv.y<0.){
+          vec2 g=floor(q/3.);
+          float n=fract(sin(dot(g,vec2(12.9898,78.233)))*43758.5453);
+          colNight+=step(.9975,n)*(.25+.5*fract(n*91.))*smoothstep(0.,-.05,uv.y);
+        }
+
+        vec3 col=mix(colDay,colNight,nightMode);
+        vec4 d=leaf(q,X0,1.);
+        if(d.a<.5) d=leaf(q,X1,-1.);
+        float sh=(1.-open)*smoothstep(BOT+14.,BOT-2.,q.y)*step(BOT-3.,q.y)*step(X0,q.x)*step(q.x,X1);
+        col*=1.-.3*sh;
+        return mix(col,d.rgb,d.a);
+      }
+
+      void main(){
+        vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+        vec2 off=(px-anchor)/scale;
+        vec3 col=frontScene(VP+off/zoom);
+        gl_FragColor=vec4(col,1.);
+      }`;
+
+    function clamp01(value) {
+      return Math.min(1, Math.max(0, value));
+    }
+
+    function smoothStep(from, to, value) {
+      const t = clamp01((value - from) / (to - from));
+      return t * t * (3 - 2 * t);
+    }
+
+    function readScrollProgress() {
+      const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+      return clamp01(window.scrollY / distance);
+    }
+
+    function gateStageProgress(progress) {
+      return clamp01((progress - gateStartProgress) / (1 - gateStartProgress));
+    }
+
+    function updateGatePresentation(progress) {
+      const gateProgress = gateStageProgress(progress);
+      const reveal = smoothStep(0, 0.18, gateProgress);
+      const titleProgress = smoothStep(0.52, 0.86, gateProgress);
+      gateStill.style.opacity = reveal.toFixed(3);
+      gateTitle.style.opacity = titleProgress.toFixed(3);
+      gateTitle.style.transform = `translateY(${((1 - titleProgress) * 24).toFixed(1)}px)`;
+    }
+
+    function showGateFallback(error) {
+      console.error('The gate animation could not start; showing its supplied entrance image instead.', error);
+      gateFallback = true;
+      gateCanvas.style.display = 'none';
+      gateStill.style.display = 'block';
+      updateGatePresentation(readScrollProgress());
+    }
+
+    async function startGateAnimation() {
+      const gl = gateCanvas.getContext('webgl');
+      if (!gl) throw new Error('WebGL is unavailable.');
+
+      const program = gl.createProgram();
+      if (!program) throw new Error('Could not create the gate shader program.');
+
+      for (const [type, source] of [
+        [gl.VERTEX_SHADER, gateVertexSource],
+        [gl.FRAGMENT_SHADER, gateFragmentSource]
+      ]) {
+        const shader = gl.createShader(type);
+        if (!shader) throw new Error('Could not create a gate shader.');
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(shader) || 'Gate shader compilation failed.');
+        }
+        gl.attachShader(program, shader);
+      }
+
+      gl.bindAttribLocation(program, 0, 'a');
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program) || 'Gate shader linking failed.');
+      }
+      gl.useProgram(program);
+
+      const texList = [
+        ['front', gateStill],
+        ['door', gateDoorTexture],
+        ['frontNight', gateStillNight],
+        ['litNight', gateLitNight],
+        ['doorNight', gateDoorNight]
+      ];
+      for (let i = 0; i < texList.length; i++) {
+        const [name, image] = texList[i];
+        await image.decode();
+        const texture = gl.createTexture();
+        if (!texture) throw new Error(`Could not create the ${name} gate texture.`);
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.uniform1i(gl.getUniformLocation(program, name), i);
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {};
+      for (const name of ['res', 'anchor', 'scale', 'open', 'zoom', 'nightMode', 'lamps']) {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      }
+
+      let progress = 0;
+      let lastFrame = null;
+      let previousFrame = '';
+
+      function renderGate(now) {
+        const delta = lastFrame === null ? 0.016 : Math.min(now - lastFrame, 100) / 1000;
+        lastFrame = now;
+        const target = gateStageProgress(readScrollProgress());
+        progress += (target - progress) * (1 - Math.exp(-delta * 8));
+        if (Math.abs(target - progress) < 0.0004) progress = target;
+
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.round(gateCanvas.clientWidth * pixelRatio);
+        const height = Math.round(gateCanvas.clientHeight * pixelRatio);
+        const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+        const frameKey = `${width}x${height}:${progress.toFixed(4)}:${isNight ? 1 : 0}`;
+
+        if (frameKey !== previousFrame) {
+          previousFrame = frameKey;
+          if (gateCanvas.width !== width || gateCanvas.height !== height) {
+            gateCanvas.width = width;
+            gateCanvas.height = height;
+            gl.viewport(0, 0, width, height);
+          }
+
+          const scale = Math.min(Math.max(width / 1672, height / 941), width / 760);
+          const anchorX = width / 2 + (822 - 836) * scale;
+          const anchorY = height > 941 * scale
+            ? height * 0.72 + (706 - 640) * scale
+            : height - (941 - 706) * scale;
+          const anchorBlend = smoothStep(0.22, 0.86, progress);
+          const reveal = smoothStep(0, 0.18, progress);
+          const titleProgress = smoothStep(0.52, 0.86, progress);
+          const zoom = Math.pow(
+            3.1 * Math.max(1, height / (941 * scale) * 0.6),
+            smoothStep(0.2, 0.9, progress)
+          );
+
+          gl.uniform2f(uniforms.res, width, height);
+          gl.uniform2f(
+            uniforms.anchor,
+            anchorX + (width / 2 - anchorX) * anchorBlend,
+            anchorY + (height * 0.52 - anchorY) * anchorBlend
+          );
+          gl.uniform1f(uniforms.scale, scale);
+          gl.uniform1f(uniforms.open, smoothStep(0.02, 0.36, progress));
+          gl.uniform1f(uniforms.zoom, zoom);
+          gl.uniform1f(uniforms.nightMode, isNight ? 1 : 0);
+          gl.uniform1f(uniforms.lamps, smoothStep(0.04, 0.4, progress));
+          gateCanvas.style.opacity = reveal.toFixed(3);
+          gateTitle.style.opacity = titleProgress.toFixed(3);
+          gateTitle.style.transform = `translateY(${((1 - titleProgress) * 24).toFixed(1)}px)`;
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+
+        window.requestAnimationFrame(renderGate);
+      }
+
+      window.requestAnimationFrame(renderGate);
+    }
+
+    function fitScene() {
+      const width = hero.clientWidth;
+      const height = hero.clientHeight;
+      const scale = Math.max(width / 1920, height / 820);
+      const x = Math.min(0, Math.max(width - 1920 * scale, width / 2 - 1036 * scale));
+      const y = (height - 820 * scale) / 2;
+      const t = `translate(${x}px, ${y}px) scale(${scale})`;
+      sun.lastElementChild.setAttribute('r', width < height ? '36' : '47');
+      scene.style.transform = t;
+      if (nightScene) {
+        nightScene.style.transform = t;
+        const r = width < height ? 36 : 46;
+        const img = moonDisc?.firstElementChild;
+        if (img) {
+          img.setAttribute('x', String(-r));
+          img.setAttribute('y', String(-r));
+          img.setAttribute('width', String(2 * r));
+          img.setAttribute('height', String(2 * r));
+        }
+      }
+    }
+
+    const sunStops = [466, 362, 235, 150, 52];
+    const moonStops = [466, 362, 235, 150, 86];
+
+    function placeMoonrise(progress) {
+      if (!moonDisc || !moonHalo) return;
+      const segment = Math.min(3, Math.floor(progress * 4));
+      const amount = progress * 4 - segment;
+      const p0 = moonStops[Math.max(0, segment - 1)];
+      const p1 = moonStops[segment];
+      const p2 = moonStops[segment + 1];
+      const p3 = moonStops[Math.min(4, segment + 2)];
+      const y = 0.5 * (
+        2 * p1 +
+        (p2 - p0) * amount +
+        (2 * p0 - 5 * p1 + 4 * p2 - p3) * amount * amount +
+        (3 * p1 - p0 - 3 * p2 + p3) * amount * amount * amount
+      );
+      moonDisc.setAttribute('transform', `translate(1036 ${y.toFixed(2)})`);
+      moonHalo.setAttribute('cy', y.toFixed(2));
+      const d = Math.min(1, progress / 0.5);
+      const light = 1 - (1 - d) * (1 - d);
+      if (nightDusk) nightDusk.style.opacity = (1 - light).toFixed(3);
+      moonHalo.style.opacity = Math.min(1, 0.4 + progress * 2).toFixed(3);
+      const b = Math.min(1, Math.max(0, (progress - 0.08) / 0.92));
+      if (nightGlowLayer) nightGlowLayer.style.opacity = b.toFixed(3);
+      if (moonShine) moonShine.setAttribute('opacity', b.toFixed(3));
+    }
+
+    function syncHeroVideos(theme) {
+      const seaDay = document.getElementById('sea');
+      if (gateFallback && gateStill) {
+        gateStill.src = theme === 'night' ? 'assets/night/gate-lit.jpg' : 'assets/gate/front.jpg';
+      }
+      if (theme === 'night') {
+        if (nightSea) nightSea.play().catch(() => {});
+        if (seaDay) seaDay.pause();
+      } else {
+        if (seaDay) seaDay.play().catch(() => {});
+        if (nightSea) nightSea.pause();
+      }
+    }
+
+    window.addEventListener('lebay:themechange', e => {
+      syncHeroVideos(e.detail?.theme || 'day');
+    });
+
+    function placeSunrise(progress) {
+      const segment = Math.min(3, Math.floor(progress * 4));
+      const amount = progress * 4 - segment;
+      const p0 = sunStops[Math.max(0, segment - 1)];
+      const p1 = sunStops[segment];
+      const p2 = sunStops[segment + 1];
+      const p3 = sunStops[Math.min(4, segment + 2)];
+      const y = 0.5 * (
+        2 * p1 +
+        (p2 - p0) * amount +
+        (2 * p0 - 5 * p1 + 4 * p2 - p3) * amount * amount +
+        (3 * p1 - p0 - 3 * p2 + p3) * amount * amount * amount
+      );
+
+      sun.setAttribute('transform', `translate(1036 ${y.toFixed(2)})`);
+
+      const daylight = Math.min(1, progress / 0.5);
+      const light = 1 - (1 - daylight) * (1 - daylight);
+      night.style.opacity = dusk.style.opacity = (1 - light).toFixed(3);
+
+      const brightness = Math.min(1, Math.max(0, (progress - 0.08) / 0.92));
+      day.style.opacity = brightness.toFixed(3);
+      shine.setAttribute('opacity', brightness.toFixed(3));
+      sun.style.opacity = Math.min(1, 0.55 + progress * 2).toFixed(3);
+    }
+
+    const roomsSectionEl = document.getElementById('rooms-section');
+    let scrollTarget = 0;
+    let smoothScrollProgress = 0;
+    let lastHeroFrame = null;
+
+    function updateScrollProgress() {
+      scrollTarget = readScrollProgress();
+    }
+
+    function animateHeroScroll(now) {
+      const delta = lastHeroFrame === null ? 0.016 : Math.min(now - lastHeroFrame, 100) / 1000;
+      lastHeroFrame = now;
+      scrollTarget = readScrollProgress();
+      if (reducedMotion) {
+        smoothScrollProgress = scrollTarget;
+      } else {
+        const heroRate = document.documentElement.classList.contains('lenis') ? 16 : 6.8;
+        smoothScrollProgress += (scrollTarget - smoothScrollProgress) * (1 - Math.exp(-delta * heroRate));
+        if (Math.abs(scrollTarget - smoothScrollProgress) < 0.0002) smoothScrollProgress = scrollTarget;
+      }
+      const sunriseProgress = clamp01(smoothScrollProgress / sunriseEndProgress);
+      placeSunrise(sunriseProgress);
+      placeMoonrise(sunriseProgress);
+      scrollCue.style.opacity = (
+        1 - smoothStep(gateStartProgress - 0.04, gateStartProgress, smoothScrollProgress)
+      ).toFixed(3);
+      if (roomsSectionEl && header) {
+        const pastGate = roomsSectionEl.getBoundingClientRect().top <= window.innerHeight * 0.92;
+        header.classList.toggle('is-past-gate', pastGate);
+      }
+      if (gateFallback) updateGatePresentation(smoothScrollProgress);
+      window.requestAnimationFrame(animateHeroScroll);
+    }
+
+    function finishLogoTransition() {
+      if (logo.parentElement === logoSlot) return;
+      logo.removeEventListener('transitionend', onLogoTransitionEnd);
+      logoSlot.appendChild(logo);
+      logo.removeAttribute('style');
+      header.classList.add('is-visible');
+      track.classList.add('is-visible');
+      loader.classList.add('hidden');
+      window.setTimeout(() => loader.remove(), 750);
+    }
+
+    function onLogoTransitionEnd(event) {
+      if (event.target === logo && event.propertyName === 'left') {
+        finishLogoTransition();
+      }
+    }
+
+    function transitionLogo() {
+      const start = logo.getBoundingClientRect();
+      const end = logoSlot.getBoundingClientRect();
+      const duration = reducedMotion ? 500 : 1250;
+      const startScale = start.width / 576;
+      const endScale = end.width / 576;
+
+      logo.style.position = 'fixed';
+      logo.style.left = `${start.left}px`;
+      logo.style.top = `${start.top}px`;
+      logo.style.transformOrigin = '0 0';
+      logo.style.transform = `scale(${startScale})`;
+      logo.style.zIndex = '10001';
+      logo.style.transition = [
+        `left ${duration}ms cubic-bezier(.16,1,.3,1)`,
+        `top ${duration}ms cubic-bezier(.16,1,.3,1)`,
+        `transform ${duration}ms cubic-bezier(.16,1,.3,1)`
+      ].join(', ');
+      logo.addEventListener('transitionend', onLogoTransitionEnd);
+      document.body.appendChild(logo);
+      header.classList.add('is-visible');
+
+      window.requestAnimationFrame(() => {
+        logo.style.left = `${end.left}px`;
+        logo.style.top = `${end.top}px`;
+        logo.style.transform = `scale(${endScale})`;
+      });
+
+      window.setTimeout(finishLogoTransition, duration + 150);
+    }
+
+    function scrollToOpenGate(smooth = true) {
+      const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+      const y = Math.round(distance * 0.96);
+      if (window.lebayLenis && !reducedMotion) {
+        window.lebayLenis.scrollTo(y, { immediate: !smooth, duration: 1.35 });
+      } else {
+        window.scrollTo({ top: y, behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
+      }
+    }
+
+    document.querySelectorAll('a[href="#gate"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        scrollToOpenGate(true);
+        history.replaceState(null, '', '#gate');
+      });
+    });
+
+    function beginIntroduction() {
+      if (window.location.hash === '#gate') {
+        finishLogoTransition();
+        scrollToOpenGate(false);
+        return;
+      }
+      const introDuration = reducedMotion ? 600 : 2650;
+      window.setTimeout(transitionLogo, introDuration);
+    }
+
+    Promise.all(
+      Array.from(logo.querySelectorAll('img'), image => image.decode())
+    ).then(beginIntroduction);
+    startGateAnimation().catch(showGateFallback);
+    document.getElementById('about-link').addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = event.currentTarget.href;
+      document.getElementById('page-transition').classList.add('is-active');
+      window.setTimeout(
+        () => window.location.assign(destination),
+        reducedMotion ? 0 : 850
+      );
+    });
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', () => {
+      fitScene();
+      updateScrollProgress();
+    });
+    const cloudOverlay = document.getElementById('cloud-transition');
+    const cloudVideos = Array.from(cloudOverlay.querySelectorAll('video'));
+    document.getElementById('experiences-link').addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = event.currentTarget.href;
+      if (reducedMotion) {
+        window.location.assign(destination);
+        return;
+      }
+      cloudVideos.forEach((v, i) => {
+        if (i === 1 && v.readyState >= 1) v.currentTime = 8.5;
+        v.play().catch(() => {});
+      });
+      cloudOverlay.classList.add('is-active');
+      window.setTimeout(() => window.location.assign(destination), 1150);
+    });
+    window.addEventListener('pageshow', () => {
+      document.getElementById('page-transition').classList.remove('is-active');
+      cloudOverlay.classList.remove('is-active');
+      cloudVideos.forEach(v => v.pause());
+    });
+
+    /* ── Automatic Ambient Beach Waves Audio (Both Sun & Moon Hero, No Button) ── */
+    (function initBeachAudio() {
+      const audio = document.getElementById('beach-audio');
+      const trackEl = document.getElementById('sunrise-track');
+      if (!audio || !trackEl) return;
+
+      const MAX_VOL = 0.46;
+      let unlockArmed = false;
+
+      function computeTargetVolume() {
+        const maxDist = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, window.scrollY / maxDist));
+        // Stop the ocean waves right as the door/gate page starts (both Day & Night!)
+        const fadeStart = Math.max(0, gateStartProgress - 0.05);
+        if (p <= fadeStart) return MAX_VOL;
+        if (p >= gateStartProgress) return 0;
+        return MAX_VOL * (1 - (p - fadeStart) / (gateStartProgress - fadeStart));
+      }
+
+      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'wheel'];
+      function onFirstInteract() {
+        tryStart();
+      }
+      function armUnlock() {
+        if (unlockArmed) return;
+        unlockArmed = true;
+        unlockEvents.forEach(ev => window.addEventListener(ev, onFirstInteract, { passive: true }));
+      }
+      function disarmUnlock() {
+        if (!unlockArmed) return;
+        unlockArmed = false;
+        unlockEvents.forEach(ev => window.removeEventListener(ev, onFirstInteract));
+      }
+
+      function tryStart() {
+        const target = computeTargetVolume();
+        if (target <= 0.004 || document.hidden) return;
+        audio.volume = target;
+        audio.play().then(disarmUnlock).catch(armUnlock);
+      }
+
+      function syncVolume() {
+        const target = computeTargetVolume();
+        if (target <= 0.004 || document.hidden) {
+          audio.volume = 0;
+          if (!audio.paused) audio.pause();
+          return;
+        }
+        audio.volume = target;
+        if (audio.paused) {
+          audio.play().then(disarmUnlock).catch(armUnlock);
+        }
+      }
+
+      window.addEventListener('scroll', syncVolume, { passive: true });
+      window.addEventListener('lebay:themechange', syncVolume);
+      document.addEventListener('visibilitychange', syncVolume);
+      window.addEventListener('pagehide', () => audio.pause());
+      window.addEventListener('pageshow', tryStart);
+
+      audio.load();
+      tryStart();
+    })();
+
+    fitScene();
+    placeSunrise(0);
+    placeMoonrise(0);
+    syncHeroVideos(document.documentElement.getAttribute('data-theme') || 'day');
+    window.requestAnimationFrame(animateHeroScroll);
+  </script>
+  <script src="assets/rooms/rooms.js" defer></script>
+  <script src="assets/facilities/facilities.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06265c" />
+  <title>Pool &amp; Playing Zone — Le Bay Beach Resort</title>
+  <link rel="stylesheet" href="assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="assets/theme/interactions.css" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+  <script src="assets/theme/night-theme.js"></script>
+  <script src="assets/theme/interactions.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/theme/motion-engine.js" defer></script>
+  <script src="assets/theme/scroll-motion.js" defer></script>
+  <script src="assets/theme/premium-motion.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --color-ink: #082553;
+      --color-navy: #06265c;
+      --color-deep: #041a3c;
+      --color-paper: #f6f3ec;
+      --color-paper-cool: #e9edf3;
+      --color-copy: #263b5a;
+      --color-accent: #8a6d3b;
+      --color-accent-light: #d7bd8e;
+      --ease-premium: cubic-bezier(.19, 1, .22, 1);
+      --ease-silk: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @font-face {
+      font-family: "Gate Script";
+      src: url("assets/gate/script.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Gate Caps";
+      src: url("assets/gate/caps.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: clip;
+      scroll-padding-top: 100px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      min-height: 100%;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      letter-spacing: 0.005em;
+    }
+
+    /* Cloud-parting entry curtain */
+    .cloud-entry {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 75% at 50% 45%, rgba(246, 243, 236, 0.98), rgba(233, 237, 243, 0.94) 55%, rgba(6, 38, 92, 0.88) 100%);
+      opacity: 1;
+      transition: opacity 1250ms var(--ease-silk);
+    }
+
+    .cloud-entry video {
+      position: absolute;
+      inset: -14% -14%;
+      width: 128%;
+      height: 128%;
+      object-fit: cover;
+      opacity: 0.94;
+      transition: transform 1650ms var(--ease-premium), opacity 1150ms ease;
+    }
+
+    .cloud-entry .cloud-back { transform: translate3d(0, 0, 0) scale(1.12); }
+    .cloud-entry .cloud-front { transform: translate3d(0, 0, 0) scaleX(-1.2) scaleY(1.2); }
+    .cloud-entry.is-cleared { opacity: 0; }
+    .cloud-entry.is-cleared .cloud-back { opacity: 0; transform: translate3d(-10%, -4%, 0) scale(1.26); }
+    .cloud-entry.is-cleared .cloud-front { opacity: 0; transform: translate3d(10%, -6%, 0) scaleX(-1.32) scaleY(1.32); }
+
+    /* Outgoing cloud portal transition */
+    .cloud-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 75% at 50% 45%, rgba(246, 243, 236, 0.96), rgba(233, 237, 243, 0.92) 55%, rgba(6, 38, 92, 0.88) 100%);
+      transition: opacity 950ms var(--ease-silk);
+    }
+
+    .cloud-transition.is-active { opacity: 1; pointer-events: auto; }
+    .cloud-transition video {
+      position: absolute;
+      inset: -12% -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      opacity: 0;
+      transition: transform 1300ms var(--ease-premium), opacity 800ms ease;
+    }
+    .cloud-transition .cloud-back { transform: translate3d(-4%, 4%, 0) scale(1.06); }
+    .cloud-transition .cloud-front { transform: translate3d(5%, 10%, 0) scaleX(-1.12) scaleY(1.12); }
+    .cloud-transition.is-active .cloud-back { opacity: 0.95; transform: translate3d(2%, -2%, 0) scale(1.14); }
+    .cloud-transition.is-active .cloud-front { opacity: 0.9; transform: translate3d(-2%, -1%, 0) scaleX(-1.22) scaleY(1.22); }
+
+    .cloud-transition-label {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--color-navy);
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 650ms ease 240ms, transform 750ms var(--ease-silk) 240ms;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+    }
+    .cloud-transition.is-active .cloud-transition-label { opacity: 1; transform: translate3d(0, 0, 0); }
+    .cloud-transition-label small {
+      display: block;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+    .cloud-transition-label span {
+      display: block;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 1.05;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      height: 2.5px;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--color-navy), var(--color-accent), var(--color-accent-light));
+    }
+
+    /* Floating header */
+    .site-header {
+      position: fixed;
+      z-index: 30;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .site-header > * { pointer-events: auto; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 2px 6px 2px 0;
+      border: 0;
+      border-radius: 0;
+      color: #fff;
+      background: transparent;
+      box-shadow: none;
+      text-decoration: none;
+      backdrop-filter: none;
+      max-width: min(100%, 380px);
+      transition: transform 420ms var(--ease-premium);
+    }
+    .brand:hover, .brand:focus-visible { transform: translate3d(0, -1px, 0); background: transparent; box-shadow: none; }
+
+    .brand-logo-slot {
+      position: relative;
+      display: grid;
+      width: 114px;
+      height: 76px;
+      flex: 0 0 auto;
+      place-items: center;
+      overflow: hidden;
+    }
+    .brand-logo-slot img {
+      display: block;
+      position: absolute;
+      top: -20.78125px;
+      left: -30.28125px;
+      width: 900px;
+      height: 600px;
+      max-width: none;
+      transform: scale(0.1979167);
+      transform-origin: top left;
+    }
+    .brand-name { font-size: 18px; font-weight: 600; letter-spacing: 0.045em; line-height: 1.2; white-space: nowrap; }
+
+    .section-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      background: rgba(4, 26, 60, 0.68);
+      box-shadow: 0 10px 28px rgba(4, 18, 39, 0.16);
+      backdrop-filter: blur(14px);
+    }
+    .section-nav a {
+      position: relative;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 280ms ease;
+    }
+    .section-nav a:not(.return-link)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--color-accent-light);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 380ms var(--ease-premium);
+    }
+    .section-nav a[aria-current="location"] { color: #fff; }
+    .section-nav a[aria-current="location"]::after,
+    .section-nav a:not(.return-link):hover::after,
+    .section-nav a:not(.return-link):focus-visible::after { transform: scaleX(1); }
+    .section-nav a:hover, .section-nav a:focus-visible { color: #fff; }
+    .section-nav .return-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: clamp(10px, 1.5vw, 18px);
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .return-compact { display: none; }
+
+    .motion-toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-left: -4px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: background-color 240ms ease, border-color 240ms ease;
+    }
+    .motion-toggle:hover, .motion-toggle:focus-visible { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.65); }
+    .motion-toggle:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 2px; }
+    .motion-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+    .motion-toggle .icon-play { display: none; }
+    .motion-toggle[data-paused="true"] .icon-pause { display: none; }
+    .motion-toggle[data-paused="true"] .icon-play { display: block; }
+
+    /* Side bamboo framing */
+    .bamboo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bamboo-side {
+      position: absolute;
+      bottom: clamp(-24px, -1.6vw, -10px);
+      width: clamp(160px, 16vw, 290px);
+      aspect-ratio: 880 / 1080;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 12px 24px rgba(4, 18, 39, 0.14));
+      will-change: transform;
+    }
+    .bamboo-side--left { left: clamp(-52px, -2.6vw, -18px); }
+    .bamboo-side--right { right: clamp(-52px, -2.6vw, -18px); }
+    .bamboo-video { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; background: transparent; }
+    .bamboo-side--right .bamboo-video { transform: scaleX(-1); }
+
+    /* Typography helpers */
+    .section-kicker-row { display: flex; align-items: center; gap: 18px; }
+    .section-kicker {
+      color: var(--color-accent);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      white-space: nowrap;
+    }
+    .section-rule {
+      display: block;
+      width: clamp(44px, 7vw, 108px);
+      height: 1px;
+      background: currentColor;
+      opacity: 0.45;
+      color: var(--color-accent);
+      transform-origin: left center;
+    }
+    .is-dark .section-kicker, .is-dark .section-rule { color: var(--color-accent-light); }
+    .mask-line { display: block; overflow: hidden; padding: 0.06em 0.14em 0.12em; }
+    .mask-line > span { display: block; }
+    .bg-watermark {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Gate Script", cursive;
+      font-weight: 400;
+      line-height: 0.9;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .scroll-word { display: inline; transition: opacity 260ms var(--ease-silk); }
+
+    /* ── HERO (REAL DAYLIGHT POOL) ───────────────────────── */
+    .exp-hero {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      background: var(--color-deep);
+    }
+    .exp-hero-bg {
+      position: absolute;
+      inset: -8% 0;
+      background:
+        linear-gradient(180deg, rgba(4, 18, 39, 0.46) 0%, rgba(4, 18, 39, 0.28) 44%, rgba(4, 18, 39, 0.62) 100%),
+        url("assets/experiences/pool/pool-3.jpg") center / cover no-repeat;
+      will-change: transform;
+    }
+    .exp-hero-clouds {
+      position: absolute;
+      inset: -18% -10% auto;
+      height: 68%;
+      width: 120%;
+      object-fit: cover;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+      filter: brightness(1.08);
+    }
+    .exp-hero::after {
+      position: absolute;
+      z-index: 2;
+      inset: auto -8% -1px;
+      height: clamp(140px, 24vh, 260px);
+      background:
+        radial-gradient(ellipse 30% 66% at 18% 76%, rgba(255, 255, 255, 0.72), transparent 75%),
+        radial-gradient(ellipse 30% 74% at 52% 84%, rgba(255, 255, 255, 0.6), transparent 76%),
+        radial-gradient(ellipse 32% 64% at 86% 74%, rgba(255, 255, 255, 0.66), transparent 75%),
+        linear-gradient(180deg, transparent 0%, rgba(246, 243, 236, 0.44) 56%, var(--color-paper) 100%);
+      filter: blur(12px);
+      pointer-events: none;
+      content: "";
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      padding: 130px 24px 110px;
+      text-shadow: 0 3px 18px rgba(4, 18, 39, 0.56);
+      will-change: transform, opacity;
+    }
+    .hero-eyebrow { font-family: "Gate Caps", Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.34em; }
+    .exp-hero h1 { margin-top: 6px; font-family: "Gate Script", cursive; font-size: clamp(78px, 14vw, 184px); font-weight: 400; line-height: 1.04; }
+    .hero-sub {
+      max-width: 46ch;
+      margin: 14px auto 0;
+      font-family: "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(16px, 1.35vw, 20px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .hero-chips a {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      background: rgba(4, 26, 60, 0.42);
+      color: #fff;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background-color 280ms ease, color 280ms ease, transform 280ms var(--ease-premium);
+    }
+    .hero-chips a:hover, .hero-chips a:focus-visible { background: var(--color-paper); color: var(--color-navy); transform: translate3d(0, -2px, 0); }
+
+    .hero-scroll {
+      position: absolute;
+      z-index: 4;
+      bottom: clamp(24px, 5vh, 48px);
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-navy);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      transform: translateX(-50%);
+      text-shadow: 0 1px 7px rgba(255, 255, 255, 0.85);
+    }
+    .hero-scroll i { width: 8px; height: 8px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-eyebrow { animation: hero-rise 1050ms var(--ease-premium) 380ms both; }
+      .hero-title-anim { animation: mask-rise 1350ms var(--ease-premium) 520ms both; }
+      .hero-sub { animation: hero-rise 1100ms var(--ease-premium) 740ms both; }
+      .hero-chips { animation: hero-rise 1100ms var(--ease-premium) 900ms both; }
+      .hero-scroll i { animation: scroll-prompt 1.8s ease-in-out infinite; }
+    }
+
+    /* ── SECTION 1: POOL OVERVIEW (LIGHT) ────────────────── */
+    .pool-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(104px, 14vh, 168px) clamp(28px, 8vw, 130px);
+      background:
+        radial-gradient(ellipse at 14% 82%, rgba(138, 109, 59, 0.12), transparent 40%),
+        radial-gradient(ellipse at 86% 20%, rgba(6, 38, 92, 0.05), transparent 45%),
+        var(--color-paper);
+    }
+    .pool-watermark { top: 16%; left: 50%; transform: translateX(-50%); font-size: clamp(130px, 22vw, 310px); color: rgba(6, 38, 92, 0.042); }
+    .pool-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: clamp(40px, 6vw, 96px);
+      width: min(100%, 1240px);
+      margin: 0 auto;
+    }
+    .pool-copy h2, .twilight-header h2, .play-header h2 {
+      margin-top: 8px;
+      font-family: "Gate Script", cursive;
+      font-size: clamp(60px, 7.6vw, 106px);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+    .editorial-lead {
+      max-width: 52ch;
+      margin-top: 22px;
+      color: var(--color-copy);
+      font-family: "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(18px, 1.4vw, 21px);
+      line-height: 1.82;
+    }
+    .amenity-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .amenity-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 109, 59, 0.34);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--color-navy);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+    .pool-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      color: var(--color-accent);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+    }
+    .pool-stamp::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+
+    .pool-visuals { position: relative; padding: 0 0 64px 28px; }
+    .arch-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 260px 260px 18px 18px;
+      box-shadow: 0 28px 64px rgba(4, 26, 60, 0.18);
+      border: 1px solid rgba(138, 109, 59, 0.22);
+      aspect-ratio: 4 / 3.8;
+      background: var(--color-paper-cool);
+      cursor: zoom-in;
+    }
+    .arch-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-premium); }
+    .arch-frame:hover img { transform: scale(1.04); }
+
+    .pool-inset {
+      position: absolute;
+      left: -12px;
+      bottom: 0;
+      width: clamp(160px, 42%, 260px);
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 6px solid var(--color-paper);
+      box-shadow: 0 22px 48px rgba(4, 26, 60, 0.26);
+      will-change: transform;
+      cursor: zoom-in;
+    }
+    .pool-inset img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .pool-inset-badge {
+      position: absolute;
+      top: 10%;
+      right: -12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--color-navy);
+      color: var(--color-paper);
+      border: 1px solid rgba(215, 189, 142, 0.45);
+      box-shadow: 0 18px 40px rgba(4, 26, 60, 0.26);
+      text-align: center;
+    }
+    .pool-inset-badge strong { display: block; font-family: "Gate Script", cursive; font-size: 34px; font-weight: 400; line-height: 1; color: var(--color-accent-light); }
+    .pool-inset-badge span { display: block; margin-top: 2px; font-family: "Gate Caps", Georgia, serif; font-size: 10px; letter-spacing: 0.2em; }
+
+    /* ── SECTION 2: POOL VIDEO & GALLERY (DARK) ──────────── */
+    .twilight-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(100px, 13vh, 156px) clamp(28px, 8vw, 130px);
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 20% 24%, rgba(215, 189, 142, 0.14), transparent 44%),
+        radial-gradient(ellipse at 82% 76%, rgba(88, 134, 196, 0.16), transparent 46%),
+        linear-gradient(160deg, var(--color-navy) 0%, var(--color-deep) 100%);
+    }
+    .twilight-inner { position: relative; z-index: 2; width: min(100%, 1240px); margin: 0 auto; }
+    .twilight-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    .twilight-header p.editorial-lead { color: rgba(246, 243, 236, 0.88); }
+
+    .mood-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 189, 142, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+    }
+    .mood-btn {
+      padding: 9px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background-color 320ms var(--ease-premium), color 320ms ease;
+    }
+    .mood-btn[aria-pressed="true"] { background: var(--color-accent-light); color: var(--color-deep); }
+
+    .mood-stage {
+      position: relative;
+      margin-top: 38px;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(215, 189, 142, 0.28);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.4);
+      background: #031126;
+    }
+    .mood-stage .stage-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 700ms var(--ease-silk);
+    }
+    .mood-stage .stage-media.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
+    .mood-stage video.stage-media { background: #031126; }
+
+    .pool-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .strip-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(215, 189, 142, 0.24);
+      aspect-ratio: 3 / 2;
+      background: #031126;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 380ms var(--ease-premium), border-color 320ms ease;
+    }
+    .strip-card:hover, .strip-card:focus-visible { transform: translate3d(0, -3px, 0); border-color: var(--color-accent-light); }
+    .strip-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-premium); }
+    .strip-card:hover img { transform: scale(1.05); }
+    .strip-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(180deg, transparent, rgba(4, 18, 39, 0.86));
+      color: #fff;
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+    }
+
+    .pool-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 48px);
+      margin-top: 52px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(215, 189, 142, 0.26);
+    }
+    .pillar-num { font-family: "Baskerville Old Face", Georgia, serif; font-style: italic; font-size: 28px; color: var(--color-accent-light); }
+    .pillar h3 { margin-top: 8px; font-family: "Gate Caps", Georgia, serif; font-size: 13px; letter-spacing: 0.22em; color: #fff; }
+    .pillar p { margin-top: 10px; font-family: "Baskerville Old Face", Georgia, serif; font-size: 16.5px; line-height: 1.7; color: rgba(246, 243, 236, 0.8); }
+
+    /* ── SECTION 3: PLAYING ZONE (LIGHT + DARK) ──────────── */
+    .play-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(104px, 13vh, 160px) clamp(24px, 6vw, 84px) clamp(84px, 10vh, 120px);
+      background:
+        radial-gradient(ellipse at 86% 18%, rgba(138, 109, 59, 0.1), transparent 40%),
+        var(--color-paper);
+    }
+    .play-watermark { top: 4%; left: 50%; transform: translateX(-50%); font-size: clamp(110px, 19vw, 270px); color: rgba(6, 38, 92, 0.038); }
+    .play-header { position: relative; z-index: 2; max-width: 780px; margin: 0 auto clamp(42px, 6vh, 64px); text-align: center; }
+    .play-header .section-kicker-row { justify-content: center; }
+    .play-header .section-rule { transform-origin: center; }
+    .play-header .editorial-lead { margin-inline: auto; }
+
+    /* Featured Playing Zone Video Tour */
+    .play-video-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 1140px);
+      margin: 0 auto clamp(44px, 6vh, 68px);
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--color-deep);
+      border: 1px solid rgba(138, 109, 59, 0.3);
+      box-shadow: 0 30px 72px rgba(4, 26, 60, 0.22);
+    }
+    .play-video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--color-deep);
+    }
+    .video-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 26px;
+      color: var(--color-paper);
+      background: linear-gradient(90deg, var(--color-deep), var(--color-navy));
+    }
+    .video-meta-bar strong { font-family: "Gate Script", cursive; font-size: 32px; font-weight: 400; color: var(--color-accent-light); line-height: 1; }
+    .video-meta-bar span { font-family: "Gate Caps", Georgia, serif; font-size: 10.5px; letter-spacing: 0.24em; color: rgba(246, 243, 236, 0.86); }
+
+    /* Light + Dark Dual Arena Split */
+    .arenas-split {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(4, 26, 60, 0.16);
+      border: 1px solid rgba(138, 109, 59, 0.2);
+    }
+    .arena-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: clamp(34px, 4.4vw, 60px); }
+    .arena-card--outdoor { color: var(--color-ink); background: linear-gradient(155deg, #f8f6f0, var(--color-paper-cool)); }
+    .arena-card--indoor { color: #fff; background: linear-gradient(155deg, var(--color-navy), var(--color-deep)); }
+    .arena-num {
+      position: absolute;
+      top: 16px;
+      right: 28px;
+      font-family: "Baskerville Old Face", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(72px, 9vw, 130px);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .arena-card--outdoor .arena-num { color: rgba(138, 109, 59, 0.12); }
+    .arena-card--indoor .arena-num { color: rgba(215, 189, 142, 0.12); }
+    .arena-photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      aspect-ratio: 3 / 2;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 42px rgba(4, 18, 39, 0.18);
+      cursor: zoom-in;
+    }
+    .arena-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-premium); }
+    .arena-card:hover .arena-photo img { transform: scale(1.05); }
+    .arena-card h3 { margin-top: 8px; font-family: "Gate Script", cursive; font-size: clamp(46px, 5vw, 68px); font-weight: 400; line-height: 1.06; }
+    .arena-card p { margin-top: 14px; font-family: "Baskerville Old Face", Georgia, serif; font-size: clamp(16.5px, 1.2vw, 18.5px); line-height: 1.78; color: var(--color-copy); }
+    .arena-card--indoor p { color: rgba(246, 243, 236, 0.9); }
+    .arena-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; padding: 0; }
+    .arena-tags li { padding: 7px 14px; border-radius: 999px; font-family: "Gate Caps", Georgia, serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; }
+    .arena-card--outdoor .arena-tags li { border: 1px solid rgba(138, 109, 59, 0.34); color: var(--color-navy); background: rgba(255, 255, 255, 0.68); }
+    .arena-card--indoor .arena-tags li { border: 1px solid rgba(215, 189, 142, 0.34); color: var(--color-accent-light); background: rgba(255, 255, 255, 0.06); }
+
+    /* Interactive Real Playing Zone Photo Gallery (All 6 Photos) */
+    .gallery-board {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 1280px);
+      margin: clamp(64px, 9vh, 96px) auto 0;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 30px; }
+    .filter-bar h3 { font-family: "Gate Script", cursive; font-size: clamp(42px, 4.8vw, 60px); font-weight: 400; color: var(--color-navy); }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 38, 92, 0.22);
+      background: transparent;
+      color: var(--color-navy);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+    }
+    .filter-btn:hover, .filter-btn:focus-visible { border-color: var(--color-navy); }
+    .filter-btn[aria-pressed="true"] { background: var(--color-navy); color: var(--color-paper); border-color: var(--color-navy); }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .photo-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(6, 38, 92, 0.09);
+      box-shadow: 0 14px 36px rgba(4, 26, 60, 0.08);
+      transition: transform 420ms var(--ease-premium), box-shadow 420ms var(--ease-premium), border-color 320ms ease;
+    }
+    .photo-tile:hover { transform: translate3d(0, -4px, 0); box-shadow: 0 24px 52px rgba(4, 26, 60, 0.14); border-color: rgba(138, 109, 59, 0.45); }
+    .photo-tile.is-hidden { display: none; }
+    .photo-tile--dark { background: linear-gradient(155deg, var(--color-navy), var(--color-deep)); color: #fff; border-color: rgba(215, 189, 142, 0.22); }
+    .photo-tile-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      color: inherit;
+      cursor: zoom-in;
+    }
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      transition: transform 800ms var(--ease-premium);
+    }
+    .photo-tile:hover img { transform: scale(1.05); }
+    .photo-tile-body { padding: 20px 22px 24px; }
+    .photo-meta { font-family: "Gate Caps", Georgia, serif; font-size: 10px; letter-spacing: 0.24em; color: var(--color-accent); }
+    .photo-tile--dark .photo-meta { color: var(--color-accent-light); }
+    .photo-tile h4 { margin-top: 6px; font-family: "Gate Script", cursive; font-size: 36px; font-weight: 400; line-height: 1.08; }
+    .photo-tile p { margin-top: 6px; font-family: "Baskerville Old Face", Georgia, serif; font-size: 15.5px; line-height: 1.6; color: var(--color-copy); }
+    .photo-tile--dark p { color: rgba(246, 243, 236, 0.85); }
+
+    /* Lightbox dialog */
+    .lightbox {
+      width: min(94vw, 1120px);
+      max-height: 92vh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(215, 189, 142, 0.35);
+      border-radius: 20px;
+      background: var(--color-deep);
+      color: var(--color-paper);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .lightbox::backdrop { background: rgba(4, 18, 39, 0.84); backdrop-filter: blur(8px); }
+    .lightbox-inner { position: relative; }
+    .lightbox img { display: block; width: 100%; max-height: 76vh; object-fit: contain; background: #020c1c; }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      background: var(--color-deep);
+    }
+    .lightbox-caption strong { display: block; font-family: "Gate Script", cursive; font-size: 30px; font-weight: 400; color: var(--color-accent-light); line-height: 1.05; }
+    .lightbox-caption span { font-family: "Gate Caps", Georgia, serif; font-size: 10px; letter-spacing: 0.22em; color: rgba(246, 243, 236, 0.78); }
+    .lightbox-close {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 189, 142, 0.45);
+      background: transparent;
+      color: var(--color-paper);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+    }
+    .lightbox-close:hover, .lightbox-close:focus-visible { background: var(--color-accent-light); color: var(--color-deep); }
+
+    /* Closing cloud horizon */
+    .closing-horizon {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: min(64svh, 540px);
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+      padding: clamp(92px, 12vh, 136px) clamp(24px, 6vw, 72px);
+      background: linear-gradient(180deg, var(--color-paper) 0%, #c9d5e4 46%, var(--color-navy) 100%);
+      color: #fff;
+    }
+    .closing-clouds { position: absolute; inset: -14% -8%; width: 116%; height: 128%; object-fit: cover; opacity: 0.68; pointer-events: none; z-index: 1; }
+    .closing-inner { position: relative; z-index: 2; max-width: 680px; }
+    .closing-inner .section-kicker { color: var(--color-navy); text-shadow: 0 1px 14px rgba(255, 255, 255, 0.9); }
+    .closing-inner h2 { margin-top: 8px; font-family: "Gate Script", cursive; font-size: clamp(54px, 8vw, 108px); font-weight: 400; line-height: 1.05; color: var(--color-navy); text-shadow: 0 2px 22px rgba(255, 255, 255, 0.95); }
+    .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+    .closing-actions a {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: rgba(4, 26, 60, 0.86);
+      color: var(--color-paper);
+      font-family: "Gate Caps", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-decoration: none;
+      transition: background-color 300ms ease, color 300ms ease, transform 300ms var(--ease-premium);
+    }
+    .closing-actions a.closing-secondary { background: rgba(246, 243, 236, 0.92); color: var(--color-navy); border-color: rgba(6, 38, 92, 0.2); }
+    .closing-actions a:hover, .closing-actions a:focus-visible { background: #fff; color: var(--color-navy); transform: translate3d(0, -2px, 0); }
+
+    /* Keyframes */
+    @keyframes hero-rise { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes mask-rise { from { opacity: 0; transform: translate3d(0, 105%, 0) skewY(2deg); } to { opacity: 1; transform: translate3d(0, 0, 0) skewY(0deg); } }
+    @keyframes scroll-prompt { 0%, 100% { translate: 0 -2px; opacity: 0.5; } 50% { translate: 0 4px; opacity: 1; } }
+    @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes hero-bg-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(0, 14vh, 0) scale(1.08); } }
+    @keyframes hero-copy-exit { from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } to { transform: translate3d(0, -14vh, 0) scale(0.94); opacity: 0; } }
+    @keyframes hero-scroll-exit { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 22px); } }
+    @keyframes bamboo-scroll-left { from { transform: translate3d(0, 2vh, 0) rotate(-1.2deg); } to { transform: translate3d(0, -2.6vh, 0) rotate(1.4deg); } }
+    @keyframes bamboo-scroll-right { from { transform: translate3d(0, 2.4vh, 0) rotate(1.2deg); } to { transform: translate3d(0, -2.2vh, 0) rotate(-1.4deg); } }
+    @keyframes watermark-drift { from { transform: translateX(-56%); } to { transform: translateX(-44%); } }
+    @keyframes kicker-reveal { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes rule-draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 0.55; } }
+    @keyframes heading-mask-reveal { from { opacity: 0; transform: translate3d(0, 96%, 0); } 30% { opacity: 1; } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes word-illuminate { from { opacity: 0.22; } to { opacity: 1; } }
+    @keyframes inset-parallax { from { transform: translate3d(0, 36px, 0); } to { transform: translate3d(0, -28px, 0); } }
+    @keyframes arch-reveal { from { opacity: 0.5; transform: translate3d(0, 44px, 0) scale(0.97); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .scroll-progress { animation: grow-progress auto linear both; animation-timeline: scroll(root block); }
+        .bamboo-side--left { animation: bamboo-scroll-left auto linear both; animation-timeline: scroll(root block); }
+        .bamboo-side--right { animation: bamboo-scroll-right auto linear both; animation-timeline: scroll(root block); }
+        .exp-hero { view-timeline: --hero block; }
+        .exp-hero-bg { animation: hero-bg-drift auto linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+        .hero-copy { animation: hero-copy-exit auto linear both; animation-timeline: --hero; animation-range: exit 0% exit 86%; }
+        .hero-scroll { animation: hero-scroll-exit auto linear both; animation-timeline: --hero; animation-range: exit 0% exit 32%; }
+
+        .pool-section { view-timeline: --pool block; }
+        .pool-watermark { animation: watermark-drift auto linear both; animation-timeline: --pool; animation-range: cover 0% cover 100%; }
+        .pool-section .section-kicker { animation: kicker-reveal auto linear both; animation-timeline: --pool; animation-range: entry 12% cover 32%; }
+        .pool-section .section-rule { animation: rule-draw auto linear both; animation-timeline: --pool; animation-range: entry 16% cover 36%; }
+        .pool-section .mask-line > span { animation: heading-mask-reveal auto linear both; animation-timeline: --pool; animation-range: entry 10% cover 34%; }
+        .pool-visuals .arch-frame { animation: arch-reveal auto linear both; animation-timeline: --pool; animation-range: entry 8% cover 38%; }
+        .pool-inset { animation: inset-parallax auto linear both; animation-timeline: --pool; animation-range: cover 0% cover 100%; }
+        .pool-copy .scroll-copy { view-timeline: --pool-copy block; }
+        .pool-copy .scroll-word { transition: none; animation: word-illuminate auto linear both; animation-timeline: --pool-copy; animation-range: cover var(--w-start, 8%) cover var(--w-end, 44%); }
+
+        .twilight-section { view-timeline: --twilight block; }
+        .twilight-section .mask-line > span { animation: heading-mask-reveal auto linear both; animation-timeline: --twilight; animation-range: entry 10% cover 34%; }
+        .twilight-section .mood-stage { animation: arch-reveal auto linear both; animation-timeline: --twilight; animation-range: entry 14% cover 42%; }
+
+        .play-section { view-timeline: --play block; }
+        .play-watermark { animation: watermark-drift auto linear both; animation-timeline: --play; animation-range: cover 0% cover 100%; }
+        .play-section .mask-line > span { animation: heading-mask-reveal auto linear both; animation-timeline: --play; animation-range: entry 8% cover 30%; }
+        .arena-card--outdoor .scroll-copy { view-timeline: --arena-out-copy block; }
+        .arena-card--indoor .scroll-copy { view-timeline: --arena-in-copy block; }
+        .arena-card--outdoor .scroll-word { transition: none; animation: word-illuminate auto linear both; animation-timeline: --arena-out-copy; animation-range: cover var(--w-start, 8%) cover var(--w-end, 42%); }
+        .arena-card--indoor .scroll-word { transition: none; animation: word-illuminate auto linear both; animation-timeline: --arena-in-copy; animation-range: cover var(--w-start, 10%) cover var(--w-end, 44%); }
+      }
+    }
+
+    .is-scroll-fallback .scroll-reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 900ms var(--ease-premium), transform 900ms var(--ease-premium); }
+    .is-scroll-fallback .scroll-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    @media (max-width: 960px) {
+      .bamboo-side { width: clamp(185px, 26vw, 260px); opacity: 0.92; }
+      .bamboo-side--left { left: -48px; }
+      .bamboo-side--right { right: -48px; }
+      .pool-grid, .arenas-split { grid-template-columns: 1fr; }
+      .pool-visuals { padding-left: 14px; }
+      .pool-pillars, .pool-strip, .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .site-header { top: 10px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 8px; }
+      .brand { align-self: flex-start; gap: 8px; padding-right: 16px; }
+      .brand-logo-slot { width: 90px; height: 60px; }
+      .brand-logo-slot img { top: -16.40625px; left: -23.90625px; transform: scale(0.15625); }
+      .brand-name { font-size: 15px; letter-spacing: 0.025em; }
+      .section-nav { justify-content: center; gap: 6px; padding: 9px 10px; }
+      .section-nav a { flex: 1; text-align: center; font-size: 10px; letter-spacing: 0.08em; }
+      .section-nav .return-link { justify-content: center; padding-right: 0; border-right: 0; }
+      .return-full { display: none; }
+      .return-compact { display: inline; }
+      .motion-toggle { flex: 0 0 26px; width: 26px; height: 26px; margin-left: 0; }
+      .bamboo-side { width: clamp(165px, 44vw, 230px); bottom: -14px; opacity: 0.88; }
+      .bamboo-side--left { left: -46px; }
+      .bamboo-side--right { right: -46px; }
+      .pool-pillars, .pool-strip, .photo-grid { grid-template-columns: 1fr; }
+      .pool-inset-badge { right: 8px; top: 6%; padding: 10px 14px; }
+      .pool-section, .twilight-section, .play-section { padding-inline: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-entry, .cloud-entry video, .cloud-transition, .cloud-transition video, .cloud-transition-label { transition: none; }
+      .scroll-progress { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+</head>
+<body>
+  <!-- Cloud-parting entry curtain -->
+  <div class="cloud-entry" id="cloud-entry" aria-hidden="true">
+    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
+  </div>
+
+  <!-- Outgoing cloud transition -->
+  <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
+    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <div class="cloud-transition-label">
+      <div>
+        <small>RETURNING</small>
+        <span id="transition-title">Le Bay</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Bamboo framing pinned to bottom-left and bottom-right -->
+  <div class="bamboo-stage" aria-hidden="true">
+    <div class="bamboo-side bamboo-side--left" id="bamboo-left">
+      <video class="bamboo-video ambient-media" src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <div class="bamboo-side bamboo-side--right" id="bamboo-right">
+      <video class="bamboo-video ambient-media" src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Le Bay Beach Resort, Pool and Playing Zone">
+      <span class="brand-logo-slot" aria-hidden="true">
+        <img src="assets/loader/figma-frame-transparent.png" alt="" />
+      </span>
+      <span class="brand-name">Le Bay Beach Resort</span>
+    </a>
+    <nav class="section-nav" aria-label="Pool and Playing Zone">
+      <a class="return-link" href="index.html#gate" data-cloud-link data-cloud-title="Le Bay Gate" aria-label="Return to the opening gate">
+        <span class="return-full" aria-hidden="true">&larr; GATE</span>
+        <span class="return-compact" aria-hidden="true">&larr;</span>
+      </a>
+      <a href="about.html" data-cloud-link data-cloud-title="About Us">ABOUT</a>
+      <a href="#pool">POOL</a>
+      <a href="#play">PLAY</a>
+      <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause ambient motion" data-paused="false">
+        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true">
+          <rect x="2" y="1.5" width="2.8" height="9" rx="0.8" />
+          <rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 1.8l7.5 4.2-7.5 4.2z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero featuring real daylight Le Bay swimming pool -->
+    <section class="exp-hero" id="top" aria-labelledby="page-title">
+      <div class="exp-hero-bg" aria-hidden="true"></div>
+      <video class="exp-hero-clouds ambient-media" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">LE BAY BEACH RESORT</p>
+        <h1 id="page-title">
+          <span class="mask-line"><span class="hero-title-anim">Pool &amp; Play</span></span>
+        </h1>
+        <p class="hero-sub">Our signature bamboo-lined swimming pool with stone waterfall cascade, paired with a warm lantern-lit brick games pavilion for billiards, foosball, and carrom.</p>
+        <div class="hero-chips">
+          <a href="#pool">SWIMMING POOL</a>
+          <a href="#play">PLAYING ZONE</a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </section>
+
+    <!-- Section 1: Swimming Pool Overview (Light) -->
+    <section class="pool-section" id="pool" aria-labelledby="pool-title">
+      <span class="bg-watermark pool-watermark" aria-hidden="true">Serenity</span>
+      <div class="pool-grid">
+        <div class="pool-copy scroll-reveal">
+          <div class="section-kicker-row">
+            <p class="section-kicker">SWIMMING POOL</p>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <h2 id="pool-title">
+            <span class="mask-line"><span>The Pool</span></span>
+          </h2>
+          <p class="editorial-lead scroll-copy" data-scroll-words data-start="8" data-span="36">Framed by tall green bamboo groves and cooling tropical palms, the signature Le Bay swimming pool pairs cobalt mosaic tiling with a soothing stone cascade waterfall. Enjoy bright sunlit swims all day, then watch the basin come alive in glowing midnight blue after dusk.</p>
+          <div class="amenity-pills">
+            <span class="amenity-pill">Signature Le Bay Pool</span>
+            <span class="amenity-pill">Stone Waterfall</span>
+            <span class="amenity-pill">Bamboo Privacy</span>
+            <span class="amenity-pill">Night Lighting</span>
+          </div>
+          <p class="pool-stamp">DAYLIGHT &amp; ILLUMINATED NIGHT SWIMS</p>
+        </div>
+
+        <div class="pool-visuals scroll-reveal">
+          <div class="arch-frame" data-lightbox-src="assets/experiences/pool/pool-3.jpg" data-lightbox-title="Daylight Le Bay Pool" data-lightbox-meta="SWIMMING POOL · DAY VIEW">
+            <img src="assets/experiences/pool/pool-3.jpg" alt="Daylight view of the Le Bay tiled swimming pool surrounded by lush green bamboo" />
+          </div>
+          <div class="pool-inset" data-lightbox-src="assets/experiences/pool/pool-1.jpg" data-lightbox-title="Stone Cascade Waterfall" data-lightbox-meta="SWIMMING POOL · NIGHT VIEW">
+            <img src="assets/experiences/pool/pool-1.jpg" alt="Stone waterfall pouring into the illuminated blue Le Bay swimming pool at night" />
+          </div>
+          <div class="pool-inset-badge" aria-hidden="true">
+            <strong>Le Bay</strong>
+            <span>SIGNATURE POOL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real Pool Video & Interactive Gallery (Dark) -->
+    <section class="twilight-section is-dark" id="pool-tour" aria-labelledby="pool-tour-title">
+      <div class="twilight-inner">
+        <div class="twilight-top">
+          <div class="twilight-header scroll-reveal">
+            <div class="section-kicker-row">
+              <p class="section-kicker">VIDEO &amp; GALLERY</p>
+              <span class="section-rule" aria-hidden="true"></span>
+            </div>
+            <h2 id="pool-tour-title">
+              <span class="mask-line"><span>Pool Tour</span></span>
+            </h2>
+            <p class="editorial-lead">Watch the evening walkthrough of our illuminated swimming pool, or switch between every real photograph below.</p>
+          </div>
+          <div class="mood-switch" role="group" aria-label="Swimming pool media switcher">
+            <button type="button" class="mood-btn" data-stage="video" aria-pressed="true">VIDEO</button>
+            <button type="button" class="mood-btn" data-stage="night" aria-pressed="false">NIGHT</button>
+            <button type="button" class="mood-btn" data-stage="waterfall" aria-pressed="false">WATERFALL</button>
+            <button type="button" class="mood-btn" data-stage="day" aria-pressed="false">DAY</button>
+          </div>
+        </div>
+
+        <div class="mood-stage scroll-reveal" id="pool-stage">
+          <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="assets/experiences/pool/pool-video.mp4" poster="assets/experiences/pool/pool-2.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+          <img class="stage-media" data-stage-item="night" src="assets/experiences/pool/pool-2.jpg" alt="Night view of the glowing blue Le Bay tiled swimming pool" />
+          <img class="stage-media" data-stage-item="waterfall" src="assets/experiences/pool/pool-1.jpg" alt="Illuminated stone waterfall flowing into the pool at night" />
+          <img class="stage-media" data-stage-item="day" src="assets/experiences/pool/pool-3.jpg" alt="Sunlit daytime view of the Le Bay swimming pool lined with bamboo" />
+        </div>
+
+        <div class="pool-strip scroll-reveal">
+          <button type="button" class="strip-card" data-jump-stage="day">
+            <img src="assets/experiences/pool/pool-3.jpg" alt="Daylight bamboo-lined pool" />
+            <span class="strip-caption">DAYLIGHT POOL</span>
+          </button>
+          <button type="button" class="strip-card" data-jump-stage="night">
+            <img src="assets/experiences/pool/pool-2.jpg" alt="Night illuminated Le Bay pool" />
+            <span class="strip-caption">NIGHT ILLUMINATION</span>
+          </button>
+          <button type="button" class="strip-card" data-jump-stage="waterfall">
+            <img src="assets/experiences/pool/pool-1.jpg" alt="Stone cascade waterfall at night" />
+            <span class="strip-caption">WATERFALL CASCADE</span>
+          </button>
+        </div>
+
+        <div class="pool-pillars">
+          <div class="pillar scroll-reveal">
+            <span class="pillar-num">01</span>
+            <h3>Signature Tiled Basin</h3>
+            <p>Crisp cobalt mosaic tiles inlaid with Le Bay lettering, nestled between towering natural bamboo walls and palms.</p>
+          </div>
+          <div class="pillar scroll-reveal">
+            <span class="pillar-num">02</span>
+            <h3>Stone Cascade Waterfall</h3>
+            <p>A textured stone fountain gently spills across the poolside, adding calm water sound and refreshing movement.</p>
+          </div>
+          <div class="pillar scroll-reveal">
+            <span class="pillar-num">03</span>
+            <h3>Lit Evening Sanctuary</h3>
+            <p>Underwater blue lighting and glowing palm wraps turn the courtyard into a vibrant evening retreat after sunset.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Playing Zone (Video + Split + All 6 Real Photos) -->
+    <section class="play-section" id="play" aria-labelledby="play-title">
+      <span class="bg-watermark play-watermark" aria-hidden="true">Recreation</span>
+      <div class="play-header scroll-reveal">
+        <div class="section-kicker-row">
+          <span class="section-rule" aria-hidden="true"></span>
+          <p class="section-kicker">PLAYING ZONE</p>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <h2 id="play-title">
+          <span class="mask-line"><span>Play &amp; Unwind</span></span>
+        </h2>
+        <p class="editorial-lead">Set inside our open brick-pillared pavilion overlooking the lit garden and pool, the playing zone brings together billiards, foosball, carrom, and relaxed evening seating.</p>
+      </div>
+
+      <!-- Real Playing Zone Video Tour -->
+      <div class="play-video-card scroll-reveal">
+        <video src="assets/experiences/play/play-video.mp4" poster="assets/experiences/play/play-3.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+        <div class="video-meta-bar">
+          <strong>Playing Zone Walkthrough</strong>
+          <span>BILLIARDS &middot; FOOSBALL &middot; CARROM &middot; LANTERN PAVILION</span>
+        </div>
+      </div>
+
+      <!-- Light + Dark Split Arena Highlights -->
+      <div class="arenas-split">
+        <article class="arena-card arena-card--outdoor scroll-reveal">
+          <span class="arena-num" aria-hidden="true">01</span>
+          <div class="arena-photo" data-lightbox-src="assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · DAY VIEW">
+            <img src="assets/experiences/play/play-1.jpg" alt="Daylight billiards table with racked balls looking out to tropical greenery" />
+          </div>
+          <div class="section-kicker-row">
+            <p class="section-kicker">DAYTIME PAVILION</p>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <h3>Breezy Matches</h3>
+          <p class="scroll-copy" data-scroll-words data-start="8" data-span="34">Spend unhurried afternoons rallying over billiards and foosball between exposed-brick pillars open to the sea breeze and lush garden greenery right beside the pool.</p>
+          <ul class="arena-tags">
+            <li>Billiards Table</li>
+            <li>Foosball</li>
+            <li>Open Brick Arches</li>
+            <li>Garden Breeze</li>
+          </ul>
+        </article>
+
+        <article class="arena-card arena-card--indoor is-dark scroll-reveal">
+          <span class="arena-num" aria-hidden="true">02</span>
+          <div class="arena-photo" data-lightbox-src="assets/experiences/play/play-3.jpg" data-lightbox-title="Lantern-Lit Games Lounge" data-lightbox-meta="PLAYING ZONE · EVENING VIEW">
+            <img src="assets/experiences/play/play-3.jpg" alt="Warm evening games pavilion with red lanterns, foosball, billiards, and blue pool lights outside" />
+          </div>
+          <div class="section-kicker-row">
+            <p class="section-kicker">EVENING LOUNGE</p>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <h3>Lantern Nights</h3>
+          <p class="scroll-copy" data-scroll-words data-start="10" data-span="34">After sunset, warm red lanterns and hanging bulbs glow across the carrom board, billiards, foosball, and dining tables with the shimmering blue pool just outside.</p>
+          <ul class="arena-tags">
+            <li>Carrom Board</li>
+            <li>Evening Lighting</li>
+            <li>Dining Tables</li>
+            <li>Poolside View</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Full 6-Photo Real Playing Zone Gallery -->
+      <div class="gallery-board scroll-reveal">
+        <div class="filter-bar">
+          <h3>Playing Zone Gallery</h3>
+          <div class="filter-tabs" role="group" aria-label="Filter playing zone photos">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">ALL (6)</button>
+            <button type="button" class="filter-btn" data-filter="billiards" aria-pressed="false">BILLIARDS</button>
+            <button type="button" class="filter-btn" data-filter="foosball" aria-pressed="false">FOOSBALL</button>
+            <button type="button" class="filter-btn" data-filter="lounge" aria-pressed="false">CARROM &amp; LOUNGE</button>
+          </div>
+        </div>
+
+        <div class="photo-grid" id="photo-grid">
+          <article class="photo-tile" data-category="billiards">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
+              <img src="assets/experiences/play/play-1.jpg" alt="Racked billiards table in daylight looking toward foosball and garden plants" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">BILLIARDS &middot; DAYLIGHT</p>
+                <h4>Classic Pool Table</h4>
+                <p>Green felt billiards framed by brick columns opening onto lush coastal foliage.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-tile" data-category="foosball">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-2.jpg" data-lightbox-title="Pavilion Foosball" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
+              <img src="assets/experiences/play/play-2.jpg" alt="Foosball table aligned with the billiards table in the daytime pavilion" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">FOOSBALL &middot; DAYLIGHT</p>
+                <h4>Foosball Arena</h4>
+                <p>Ready for quick group tournaments beside the main billiards floor and lounge.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-tile photo-tile--dark" data-category="lounge">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-3.jpg" data-lightbox-title="Evening Games Pavilion" data-lightbox-meta="PLAYING ZONE · LOUNGE">
+              <img src="assets/experiences/play/play-3.jpg" alt="Wide evening view of the brick games pavilion lit with warm glowing lanterns" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">LOUNGE &middot; EVENING</p>
+                <h4>Lantern Pavilion</h4>
+                <p>Warm hanging bulbs and red lanterns overlooking the blue-lit swimming pool.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-tile photo-tile--dark" data-category="lounge">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-4.jpg" data-lightbox-title="Carrom Board Corner" data-lightbox-meta="PLAYING ZONE · CARROM">
+              <img src="assets/experiences/play/play-4.jpg" alt="Carrom board arranged in the foreground of the warmly lit playing lounge" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">CARROM &middot; EVENING</p>
+                <h4>Carrom Corner</h4>
+                <p>Relaxed family carrom matches beside the foosball and billiards zone.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-tile photo-tile--dark" data-category="billiards">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-5.jpg" data-lightbox-title="Twilight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
+              <img src="assets/experiences/play/play-5.jpg" alt="Billiards table with crossed cues in warm evening light" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">BILLIARDS &middot; EVENING</p>
+                <h4>Night Cue Sessions</h4>
+                <p>Gather with friends for late-evening pool games under warm golden pendants.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-tile photo-tile--dark" data-category="foosball">
+            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-6.jpg" data-lightbox-title="Night Foosball Match" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
+              <img src="assets/experiences/play/play-6.jpg" alt="Close view of the foosball table inside the glowing brick evening lounge" />
+              <div class="photo-tile-body">
+                <p class="photo-meta">FOOSBALL &middot; EVENING</p>
+                <h4>Evening Foosball</h4>
+                <p>High-energy matches bathed in the pavilion's signature warm evening glow.</p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Cloud Horizon -->
+    <section class="closing-horizon" aria-labelledby="closing-title">
+      <video class="closing-clouds ambient-media" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="closing-inner scroll-reveal">
+        <p class="section-kicker">LE BAY BEACH RESORT</p>
+        <h2 id="closing-title">See You by the Bay</h2>
+        <div class="closing-actions">
+          <a href="about.html" data-cloud-link data-cloud-title="About Us">OUR STORY &amp; VISION</a>
+          <a class="closing-secondary" href="index.html#gate" data-cloud-link data-cloud-title="Le Bay Gate">&larr; RETURN TO GATE</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen photo lightbox -->
+  <dialog class="lightbox" id="lightbox" data-lenis-prevent aria-label="Image preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <div class="lightbox-caption">
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-meta"></span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close">CLOSE</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cloudEntry = document.getElementById('cloud-entry');
+    const cloudEntryVideos = Array.from(cloudEntry.querySelectorAll('video'));
+    if (cloudEntryVideos[1]) {
+      cloudEntryVideos[1].addEventListener('loadedmetadata', () => {
+        if (cloudEntryVideos[1].duration > 8) cloudEntryVideos[1].currentTime = 7.5;
+      }, { once: true });
+    }
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        cloudEntry.classList.add('is-cleared');
+        window.setTimeout(() => cloudEntry.remove(), prefersReducedMotion.matches ? 50 : 1400);
+      }, prefersReducedMotion.matches ? 0 : 280);
+    });
+
+    // Outgoing cloud transition
+    const cloudOverlay = document.getElementById('cloud-transition');
+    const cloudVideos = Array.from(cloudOverlay.querySelectorAll('video'));
+    const transitionTitle = document.getElementById('transition-title');
+    document.querySelectorAll('[data-cloud-link]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = event.currentTarget.href;
+        if (prefersReducedMotion.matches) { window.location.assign(destination); return; }
+        transitionTitle.textContent = event.currentTarget.dataset.cloudTitle || 'Le Bay';
+        cloudVideos.forEach((v, i) => {
+          if (i === 1 && v.readyState >= 1) v.currentTime = 8.5;
+          v.play().catch(() => {});
+        });
+        cloudOverlay.classList.add('is-active');
+        window.setTimeout(() => window.location.assign(destination), 1150);
+      });
+    });
+    function replayExperiencesEntry() {
+      if (prefersReducedMotion.matches) return;
+      document.querySelectorAll('.brand, .hero-eyebrow, .hero-title-anim, .hero-sub, .hero-rule, .hero-scroll, .exp-hero .exp-hero-bg').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+
+    window.addEventListener('pageshow', event => {
+      cloudOverlay.classList.remove('is-active');
+      cloudVideos.forEach(v => v.pause());
+      if (event.persisted) replayExperiencesEntry();
+    });
+
+    // Ambient bamboo & cloud motion toggle
+    const ambientVideos = Array.from(document.querySelectorAll('.ambient-media'));
+    const motionToggle = document.getElementById('motion-toggle');
+    let pausedByUser = false;
+    function syncAmbientPlayback() {
+      const shouldPause = pausedByUser || prefersReducedMotion.matches;
+      ambientVideos.forEach((video, i) => {
+        if (shouldPause) {
+          video.pause();
+          if (video.readyState >= 1 && video.currentTime === 0) video.currentTime = i === 1 ? 2.4 : 0.6;
+        } else {
+          video.play().catch(() => {});
+        }
+      });
+      motionToggle.dataset.paused = String(shouldPause);
+      motionToggle.setAttribute('aria-label', shouldPause ? 'Play ambient motion' : 'Pause ambient motion');
+    }
+    const rightBamboo = document.querySelector('#bamboo-right video');
+    if (rightBamboo) {
+      rightBamboo.addEventListener('loadedmetadata', () => {
+        if (rightBamboo.duration > 3.5) rightBamboo.currentTime = 3.2;
+      }, { once: true });
+    }
+    motionToggle.addEventListener('click', () => { pausedByUser = !pausedByUser; syncAmbientPlayback(); });
+    prefersReducedMotion.addEventListener('change', syncAmbientPlayback);
+    syncAmbientPlayback();
+
+    // Pool Video / Photo Stage Switcher
+    const stageButtons = Array.from(document.querySelectorAll('[data-stage]'));
+    const stageItems = Array.from(document.querySelectorAll('[data-stage-item]'));
+    const poolVideoEl = document.getElementById('pool-video-el');
+    function selectPoolStage(key) {
+      stageButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stage === key)));
+      stageItems.forEach(item => item.classList.toggle('is-active', item.dataset.stageItem === key));
+      if (key !== 'video' && poolVideoEl) poolVideoEl.pause();
+    }
+    stageButtons.forEach(btn => btn.addEventListener('click', () => selectPoolStage(btn.dataset.stage)));
+    document.querySelectorAll('[data-jump-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectPoolStage(btn.dataset.jumpStage);
+        document.getElementById('pool-stage').scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+
+    // Playing Zone Gallery Filter
+    const photoTiles = Array.from(document.querySelectorAll('#photo-grid .photo-tile'));
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        photoTiles.forEach(tile => tile.classList.toggle('is-hidden', filter !== 'all' && tile.dataset.category !== filter));
+      });
+    });
+
+    // Native <dialog> Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbMeta = document.getElementById('lightbox-meta');
+    document.querySelectorAll('[data-lightbox-src]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        lbImg.src = trigger.dataset.lightboxSrc;
+        lbImg.alt = trigger.dataset.lightboxTitle || '';
+        lbTitle.textContent = trigger.dataset.lightboxTitle || '';
+        lbMeta.textContent = trigger.dataset.lightboxMeta || '';
+        lightbox.showModal();
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    // Word-by-word scroll illumination
+    const wordContainers = Array.from(document.querySelectorAll('[data-scroll-words]'));
+    const allWordGroups = [];
+    for (const container of wordContainers) {
+      const baseStart = Number(container.dataset.start || 8);
+      const totalSpan = Number(container.dataset.span || 34);
+      const text = container.textContent.trim();
+      const fragment = document.createDocumentFragment();
+      const spans = [];
+      for (const token of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(token)) fragment.appendChild(document.createTextNode(token));
+        else if (token) {
+          const span = document.createElement('span');
+          span.className = 'scroll-word';
+          span.textContent = token;
+          fragment.appendChild(span);
+          spans.push(span);
+        }
+      }
+      container.textContent = '';
+      container.appendChild(fragment);
+      const count = spans.length;
+      const spread = 8;
+      spans.forEach((word, idx) => {
+        const p = count > 1 ? idx / (count - 1) : 0;
+        const start = baseStart + p * Math.max(8, totalSpan - spread);
+        word.style.setProperty('--w-start', `${start.toFixed(2)}%`);
+        word.style.setProperty('--w-end', `${(start + spread).toFixed(2)}%`);
+      });
+      allWordGroups.push({ container, spans });
+    }
+
+    // Active nav highlight
+    const navLinks = new Map(Array.from(document.querySelectorAll('.section-nav a[href^="#"]')).map(l => [l.getAttribute('href').slice(1), l]));
+    if ('IntersectionObserver' in window && navLinks.size) {
+      const ratios = new Map();
+      const navObs = new IntersectionObserver(entries => {
+        for (const e of entries) ratios.set(e.target.id, e.intersectionRatio);
+        let bestId = null; let bestRatio = 0.15;
+        for (const [id, r] of ratios) { if (r > bestRatio) { bestRatio = r; bestId = id; } }
+        for (const [id, link] of navLinks) {
+          if (id === bestId) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }, { threshold: [0.1, 0.3, 0.55] });
+      for (const id of navLinks.keys()) { const el = document.getElementById(id); if (el) navObs.observe(el); }
+    }
+
+    // Fallback for browsers without native Scroll-Driven Animations
+    const supportsScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+    if (!supportsScrollTimeline && !prefersReducedMotion.matches) {
+      document.documentElement.classList.add('is-scroll-fallback');
+      const progressBar = document.getElementById('scroll-progress');
+      const revealEls = document.querySelectorAll('.scroll-reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          for (const e of entries) { if (!e.isIntersecting) continue; e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+      let rafId = 0;
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      function updateFallback() {
+        rafId = 0;
+        if (window.LeBayPremium && window.LeBayPremium.active) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.transform = `scaleX(${clamp(window.scrollY / maxScroll).toFixed(4)})`;
+        const vh = window.innerHeight;
+        for (const group of allWordGroups) {
+          const rect = group.container.getBoundingClientRect();
+          const progress = clamp((vh * 0.9 - rect.top) / (vh * 0.45));
+          const len = group.spans.length;
+          group.spans.forEach((w, i) => {
+            const p = len > 1 ? i / (len - 1) : 0;
+            w.style.opacity = (0.22 + clamp((progress - p * 0.78) / 0.22) * 0.78).toFixed(3);
+          });
+        }
+      }
+      window.addEventListener('scroll', () => { if (!rafId) rafId = window.requestAnimationFrame(updateFallback); }, { passive: true });
+      updateFallback();
+    }
+  </script>
+</body>
+</html>

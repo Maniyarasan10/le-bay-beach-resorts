@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en" class="amen-page">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06265c" />
+<title>Room Amenities — Le Bay Beach Resort</title>
+<link rel="stylesheet" href="assets/theme/night-theme.css" />
+<link rel="stylesheet" href="assets/theme/interactions.css" />
+<link rel="stylesheet" href="assets/vendor/lenis.css" />
+<link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+<script src="assets/theme/night-theme.js"></script>
+<script src="assets/theme/interactions.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/theme/motion-engine.js" defer></script>
+<script src="assets/theme/scroll-motion.js" defer></script>
+<script src="assets/theme/premium-motion.js" defer></script>
+<style>
+  @font-face {
+    font-family: "Gate Script";
+    src: url("assets/gate/script.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Gate Caps";
+    src: url("assets/gate/caps.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f6f3ec;
+    --mist: #e9edf3;
+    --surface: rgba(255, 255, 255, 0.92);
+    --ink: #06265c;
+    --deep: #041a3c;
+    --copy: #263b5a;
+    --mute: #536582;
+    --accent: #8a6d3b;
+    --accent-light: #d7bd8e;
+    --line: rgba(138, 109, 59, 0.3);
+    --card-shadow: 0 26px 56px rgba(4, 26, 60, 0.22);
+    --ease: cubic-bezier(.19, 1, .22, 1);
+    --silk: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  html[data-theme="night"] {
+    --paper: #050a16;
+    --mist: #02050c;
+    --surface: rgba(10, 21, 44, 0.92);
+    --ink: #f3efe6;
+    --deep: #02050c;
+    --copy: #cbd8eb;
+    --mute: #93a7c6;
+    --accent: #d7bd8e;
+    --accent-light: #ffe0a8;
+    --line: rgba(215, 189, 142, 0.34);
+    --card-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 72% 52% at 50% 42%, rgba(255, 255, 255, 0.72), transparent 72%),
+      radial-gradient(ellipse 56% 48% at 16% 84%, rgba(138, 109, 59, 0.14), transparent 64%),
+      linear-gradient(180deg, var(--paper) 0%, #f1ece1 54%, var(--mist) 100%);
+    font-family: "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 600ms var(--silk), color 480ms ease;
+  }
+
+  html[data-theme="night"] body.amen-page {
+    background:
+      radial-gradient(ellipse 72% 54% at 50% 44%, rgba(108, 148, 224, 0.18), transparent 72%),
+      radial-gradient(ellipse 52% 48% at 84% 18%, rgba(255, 194, 96, 0.1), transparent 66%),
+      linear-gradient(180deg, #060e20 0%, #040916 55%, #02050c 100%) !important;
+  }
+
+  /* Ambient bottom-corner bamboo framing */
+  .amen-bamboo-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .amen-bamboo {
+    position: absolute;
+    bottom: -24px;
+    width: clamp(235px, 26vw, 415px);
+    aspect-ratio: 880 / 1080;
+    opacity: 0.92;
+  }
+  .amen-bamboo--left { left: clamp(-68px, -3.4vw, -20px); }
+  .amen-bamboo--right { right: clamp(-68px, -3.4vw, -20px); }
+  .amen-bamboo video { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+  .amen-bamboo--right video { transform: scaleX(-1); }
+
+  /* Standalone Return Pill (hidden when inside index.html iframe) */
+  .amen-home-btn {
+    position: fixed;
+    left: 22px;
+    top: 20px;
+    z-index: 40;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px -14px rgba(4, 26, 60, 0.28);
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+  .amen-home-btn:hover { background: var(--ink); color: var(--paper); }
+  html.is-in-iframe .amen-home-btn { display: none; }
+
+  /* Layout Shell */
+  .amen-shell {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(18px, 3vh, 34px) clamp(16px, 4vw, 48px) clamp(20px, 3.2vh, 34px);
+  }
+
+  /* Header */
+  .amen-header {
+    text-align: center;
+    max-width: 720px;
+  }
+  .amen-kicker {
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: clamp(10px, 0.85vw, 12px);
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    color: var(--accent);
+  }
+  .amen-title {
+    margin-top: 2px;
+    font-family: "Gate Script", cursive;
+    font-weight: 400;
+    font-size: clamp(50px, 6.2vw, 90px);
+    line-height: 0.98;
+    color: var(--ink);
+  }
+
+  /* Segmented Category Filter Tabs with Sliding Active Indicator */
+  .amen-tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 26px -14px rgba(4, 26, 60, 0.24);
+    backdrop-filter: blur(10px);
+  }
+  .amen-tab-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: 64px;
+    border-radius: 999px;
+    background: #06265c;
+    transition: transform 380ms var(--ease), width 380ms var(--ease);
+    z-index: 0;
+  }
+  html[data-theme="night"] .amen-tab-indicator { background: #d7bd8e; }
+
+  .amen-tab {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--copy);
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 260ms ease;
+  }
+  .amen-tab.is-active { color: #f6f3ec; }
+  html[data-theme="night"] .amen-tab.is-active { color: #050a16; }
+
+  /* ── 3D SCROLLING CYLINDER RING STAGE ──────────────────── */
+  .ring-viewport {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    perspective: 1450px;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ring-viewport.is-dragging { cursor: grabbing; }
+
+  /* Delicate brass ring track halo behind cards */
+  .ring-halo {
+    position: absolute;
+    width: min(86vw, 760px);
+    height: min(44vh, 260px);
+    border-radius: 50%;
+    border: 1px dashed rgba(138, 109, 59, 0.32);
+    transform: rotateX(74deg);
+    pointer-events: none;
+  }
+  html[data-theme="night"] .ring-halo {
+    border-color: rgba(215, 189, 142, 0.38);
+    box-shadow: 0 0 44px rgba(215, 189, 142, 0.12);
+  }
+
+  .ring-track {
+    position: relative;
+    width: var(--card-w, 224px);
+    height: var(--card-h, 296px);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .amen-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    background: var(--card-bg, #06265c);
+    color: var(--card-ink, #f6f3ec);
+    border: 1.5px solid rgba(215, 189, 142, 0.52);
+    box-shadow: var(--card-shadow);
+    backface-visibility: visible;
+    cursor: pointer;
+    transition: opacity 420ms ease, filter 420ms ease, border-color 280ms ease;
+    overflow: hidden;
+  }
+
+  .amen-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(215, 189, 142, 0.28);
+    pointer-events: none;
+  }
+
+  .amen-card.is-front {
+    border-color: #d7bd8e;
+    box-shadow: 0 28px 66px rgba(4, 26, 60, 0.36), 0 0 28px rgba(215, 189, 142, 0.26);
+  }
+
+  .amen-card-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    opacity: 0.84;
+  }
+
+  .amen-card-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(246, 243, 236, 0.14);
+    border: 1px solid rgba(215, 189, 142, 0.38);
+  }
+  .amen-card[data-light="true"] .amen-card-icon {
+    background: rgba(6, 38, 92, 0.06);
+    border-color: rgba(138, 109, 59, 0.36);
+  }
+  .amen-card-icon svg {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .amen-card-title {
+    font-family: "Gate Script", cursive;
+    font-weight: 400;
+    font-size: clamp(28px, 2.5vw, 38px);
+    line-height: 1.02;
+  }
+
+  .amen-card-sub {
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.86;
+    margin-top: 2px;
+  }
+
+  .amen-card-desc {
+    font-size: 13px;
+    line-height: 1.44;
+    opacity: 0.9;
+    max-width: 24ch;
+  }
+
+  /* Left / Right Ring Controls */
+  .ring-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 12;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 26px rgba(4, 26, 60, 0.16);
+    transition: transform 240ms var(--ease), background-color 240ms ease, color 240ms ease;
+  }
+  .ring-nav-btn:hover { background: #06265c; color: #f6f3ec; transform: translateY(-50%) scale(1.06); }
+  html[data-theme="night"] .ring-nav-btn:hover { background: #d7bd8e; color: #050a16; }
+  .ring-nav-btn--prev { left: clamp(8px, 3vw, 48px); }
+  .ring-nav-btn--next { right: clamp(8px, 3vw, 48px); }
+
+  /* Bottom Active Amenity Readout & Controls */
+  .amen-footer {
+    width: min(100%, 820px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .amen-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+  }
+  .amen-count {
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+  }
+  .amen-active-name {
+    font-family: "Gate Script", cursive;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .amen-active-note {
+    width: 100%;
+    font-size: clamp(14.5px, 1.15vw, 17px);
+    color: var(--copy);
+    max-width: 52ch;
+    line-height: 1.5;
+  }
+
+  .amen-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .amen-pill-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: "Gate Caps", Georgia, serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+  .amen-pill-btn:hover { background: #06265c; color: #f6f3ec; }
+  html[data-theme="night"] .amen-pill-btn:hover { background: #d7bd8e; color: #050a16; }
+
+  /* Responsive: Tablet & Mobile */
+  @media (max-width: 768px) {
+    .amen-shell { padding: 16px 12px 18px; }
+    html:not(.is-in-iframe) .amen-shell { padding-top: 58px; }
+    .amen-title { font-size: clamp(36px, 10.5vw, 56px); line-height: 1.14; }
+    .amen-kicker { font-size: 9px; letter-spacing: 0.2em; }
+    .amen-tabs { gap: 2px; padding: 3px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
+    .amen-tabs::-webkit-scrollbar { display: none; }
+    .amen-tab { padding: 7px 11px; font-size: 9px; letter-spacing: 0.12em; white-space: nowrap; flex: 0 0 auto; }
+    .ring-viewport { perspective: 1080px; }
+    .ring-nav-btn { width: 40px; height: 40px; font-size: 16px; }
+    .ring-nav-btn--prev { left: 4px; }
+    .ring-nav-btn--next { right: 4px; }
+    .amen-card { padding: 16px 14px; }
+    .amen-card-icon { width: 64px; height: 64px; }
+    .amen-card-icon svg { width: 34px; height: 34px; }
+    .amen-card-desc { display: none; }
+    .amen-bamboo { width: clamp(195px, 50vw, 265px); bottom: -18px; opacity: 0.8; }
+    .amen-bamboo--left { left: -48px; }
+    .amen-bamboo--right { right: -48px; }
+    .amen-home-btn { left: 10px; top: 12px; height: 34px; padding: 0 12px; font-size: 9px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amen-tab-indicator, .amen-card, .ring-nav-btn, .amen-pill-btn { transition: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="assets/theme/premium-motion.css" />
+</head>
+<body class="amen-page">
+  <!-- Ambient Bottom-Corner Bamboo (auto-lit at Night!) -->
+  <div class="amen-bamboo-stage" aria-hidden="true">
+    <div class="amen-bamboo amen-bamboo--left">
+      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <div class="amen-bamboo amen-bamboo--right">
+      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <a class="amen-home-btn" href="index.html#gate">&larr; GATE</a>
+
+  <main class="amen-shell">
+    <header class="amen-header">
+      <p class="amen-kicker">IN-ROOM COLLECTION &middot; <span data-count-to="9">9</span> COMFORTS</p>
+      <h1 class="amen-title">Room Amenities</h1>
+      <div class="amen-tabs" id="amen-tabs" role="tablist" aria-label="Filter room amenities">
+        <span class="amen-tab-indicator" id="amen-tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="amen-tab is-active" role="tab" data-cat="All">ALL (9)</button>
+        <button type="button" class="amen-tab" role="tab" data-cat="Comfort">COMFORT</button>
+        <button type="button" class="amen-tab" role="tab" data-cat="Bathroom">BATHROOM</button>
+        <button type="button" class="amen-tab" role="tab" data-cat="Toiletries">TOILETRIES</button>
+      </div>
+    </header>
+
+    <div class="ring-viewport" id="ring-viewport" tabindex="0" aria-label="Rotating ring of Le Bay room amenities. Drag or use arrow keys to rotate.">
+      <div class="ring-halo" aria-hidden="true"></div>
+      <button type="button" class="ring-nav-btn ring-nav-btn--prev" id="ring-prev" aria-label="Previous amenity">&larr;</button>
+      <div class="ring-track" id="ring-track"></div>
+      <button type="button" class="ring-nav-btn ring-nav-btn--next" id="ring-next" aria-label="Next amenity">&rarr;</button>
+    </div>
+
+    <footer class="amen-footer">
+      <div class="amen-readout">
+        <span class="amen-count" id="amen-count">01 / 09</span>
+        <span class="amen-active-name" id="amen-active-name">Air Conditioning</span>
+        <p class="amen-active-note" id="amen-active-note">Stay cool and comfortable with air-conditioned rooms.</p>
+      </div>
+      <div class="amen-actions">
+        <a class="amen-pill-btn" id="amen-enquire-btn" style="text-decoration:none" href="https://wa.me/916379730950?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20Air%20Conditioning." target="_blank" rel="noopener">ENQUIRE &rarr;</a>
+      </div>
+    </footer>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inIframe = window.self !== window.top;
+
+  /* Ambient bamboo videos */
+  document.querySelectorAll('.amen-bamboo video').forEach((v, i) => {
+    if (i === 1) v.addEventListener('loadedmetadata', () => { if (v.duration > 3.5) v.currentTime = 2.4; }, { once: true });
+    if (reduced) v.pause();
+    else v.play().catch(() => {});
+  });
+
+  const ICONS = [
+    '<rect x="8" y="22" width="84" height="32" rx="6"/><path d="M18 44h64M28 66q-6 10 0 18M50 66q-6 10 0 18M72 66q-6 10 0 18"/>',
+    '<rect x="8" y="22" width="84" height="54" rx="4"/><path d="M34 90h32M50 76v14M36 8l14 14 14-14"/>',
+    '<path d="M12 40q38-34 76 0M26 56q24-22 48 0M39 69q11-10 22 0"/><circle cx="50" cy="83" r="4"/>',
+    '<path d="M24 90V14h52v76M14 90h72"/><circle cx="64" cy="54" r="3"/>',
+    '<path d="M18 92V24q0-16 20-12t18 12M40 28h32M46 40l-4 14M58 40v18M68 40l5 14M40 66l-4 14M58 70v16M74 66l5 14"/>',
+    '<path d="M50 34q22 28 22 40a22 22 0 0 1-44 0q0-12 22-40zM30 8q-7 9 0 18M50 4q-7 9 0 18M70 8q-7 9 0 18"/>',
+    '<rect x="14" y="52" width="72" height="34" rx="16"/><circle cx="32" cy="30" r="9"/><circle cx="57" cy="19" r="6"/><circle cx="68" cy="39" r="4"/>',
+    '<rect x="28" y="36" width="44" height="56" rx="10"/><path d="M42 36V22h16v14M50 22V10h22M38 60h24"/>',
+    '<path d="M24 92V40M16 10h16v30H16zM32 16h8M32 24h8M32 32h8M64 92V44M56 12h16l-2 32H58z"/>'
+  ];
+
+  const ALL_ITEMS = [
+    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false },
+    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true  },
+    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false },
+    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false },
+    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false },
+    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true  },
+    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false },
+    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary shampoo available for your grooming needs.',                   bg: '#5b3430', ink: '#f6f3ec', light: false },
+    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true  }
+  ];
+
+  const viewport = document.getElementById('ring-viewport');
+  const track = document.getElementById('ring-track');
+  const countEl = document.getElementById('amen-count');
+  const nameEl = document.getElementById('amen-active-name');
+  const noteEl = document.getElementById('amen-active-note');
+  const enquireBtn = document.getElementById('amen-enquire-btn');
+  const tabsWrap = document.getElementById('amen-tabs');
+  const indicator = document.getElementById('amen-tab-indicator');
+
+  let activeCat = 'All';
+  let list = [...ALL_ITEMS];
+  let cards = [];
+  let angle = 0;
+  let targetAngle = 0;
+  let dragging = false;
+  let startX = 0;
+  let startTarget = 0;
+  let lastIndex = -1;
+  let hoverPause = false;
+  let idleTimer = 0;
+
+  function cardMetrics() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const mobile = w < 640;
+    const tablet = w < 1024;
+    const cw = mobile ? 174 : (tablet ? 202 : 226);
+    const ch = mobile ? 232 : (tablet ? 268 : 298);
+    const n = Math.max(3, list.length);
+    const baseR = (cw / 2) / Math.tan(Math.PI / n) + (mobile ? 26 : 64);
+    const maxR = Math.min(w * 0.42, mobile ? 225 : 420);
+    return { cw, ch, r: Math.max(mobile ? 180 : 250, Math.min(baseR, maxR, h * 0.56)) };
+  }
+
+  function renderCards() {
+    list = activeCat === 'All' ? [...ALL_ITEMS] : ALL_ITEMS.filter(it => it.cat === activeCat);
+    const { cw, ch, r } = cardMetrics();
+    track.style.setProperty('--card-w', `${cw}px`);
+    track.style.setProperty('--card-h', `${ch}px`);
+    const step = 360 / list.length;
+
+    track.innerHTML = list.map((it, idx) => `
+      <article class="amen-card" data-idx="${idx}" data-id="${it.id}" data-light="${it.light}"
+        style="--card-bg:${it.bg};--card-ink:${it.ink};transform:rotateY(${idx * step}deg) translateZ(${r}px)">
+        <div class="amen-card-top">
+          <span>NO. ${String(it.id + 1).padStart(2, '0')}</span>
+          <span>${it.cat.toUpperCase()}</span>
+        </div>
+        <div class="amen-card-icon">
+          <svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[it.id]}</svg>
+        </div>
+        <div>
+          <h2 class="amen-card-title">${it.title}</h2>
+          <p class="amen-card-sub">${it.sub}</p>
+        </div>
+        <p class="amen-card-desc">${it.note}</p>
+      </article>
+    `).join('');
+
+    cards = Array.from(track.querySelectorAll('.amen-card'));
+    angle = targetAngle = 0;
+    lastIndex = -1;
+    syncCards();
+  }
+
+  function currentFrontIndex() {
+    const step = 360 / list.length;
+    const raw = Math.round(-targetAngle / step);
+    return ((raw % list.length) + list.length) % list.length;
+  }
+
+  function syncCards() {
+    const step = 360 / list.length;
+    cards.forEach((c, idx) => {
+      const world = ((idx * step + angle) % 360 + 540) % 360 - 180;
+      const facing = Math.cos(world * Math.PI / 180);
+      const opacity = 0.24 + Math.max(0, (facing + 0.35) / 1.35) * 0.76;
+      c.style.opacity = opacity.toFixed(3);
+      c.style.zIndex = String(Math.round((facing + 1) * 100));
+      c.classList.toggle('is-front', Math.abs(world) < step * 0.45);
+    });
+
+    const frontIdx = currentFrontIndex();
+    if (frontIdx !== lastIndex && list[frontIdx]) {
+      lastIndex = frontIdx;
+      const it = list[frontIdx];
+      countEl.textContent = `${String(frontIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      nameEl.textContent = it.title;
+      noteEl.textContent = it.note;
+      if (enquireBtn) {
+        enquireBtn.href = 'https://wa.me/916379730950?text=' + encodeURIComponent(`Hello Le Bay Beach Resort, I would like to enquire about ${it.title}.`);
+      }
+    }
+  }
+
+  function stepBy(dir) {
+    idleTimer = 0;
+    const step = 360 / list.length;
+    targetAngle = Math.round(targetAngle / step) * step - dir * step;
+  }
+
+  /* Sliding Active Tab Indicator */
+  function moveTabIndicator() {
+    const active = tabsWrap.querySelector('.amen-tab.is-active');
+    if (!active) return;
+    const tr = tabsWrap.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+    indicator.style.width = `${ar.width}px`;
+    indicator.style.transform = `translateX(${ar.left - tr.left - 4}px)`;
+  }
+
+  tabsWrap.addEventListener('click', e => {
+    const btn = e.target.closest('.amen-tab');
+    if (!btn) return;
+    tabsWrap.querySelectorAll('.amen-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+    activeCat = btn.dataset.cat;
+    moveTabIndicator();
+    renderCards();
+  });
+
+  /* Click card to focus it */
+  track.addEventListener('click', e => {
+    const card = e.target.closest('.amen-card');
+    if (!card || dragging) return;
+    const idx = Number(card.dataset.idx);
+    const step = 360 / list.length;
+    const cur = currentFrontIndex();
+    let diff = idx - cur;
+    if (diff > list.length / 2) diff -= list.length;
+    if (diff < -list.length / 2) diff += list.length;
+    if (diff !== 0) stepBy(diff);
+  });
+
+  document.getElementById('ring-prev').addEventListener('click', () => stepBy(-1));
+  document.getElementById('ring-next').addEventListener('click', () => stepBy(1));
+
+  /* Pointer & Touch Swipe Rotation */
+  viewport.addEventListener('pointerenter', () => { hoverPause = true; });
+  viewport.addEventListener('pointerleave', () => { hoverPause = false; });
+
+  viewport.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    dragging = true;
+    startX = e.clientX;
+    startTarget = targetAngle;
+    viewport.classList.add('is-dragging');
+    try { viewport.setPointerCapture(e.pointerId); } catch {}
+  });
+  viewport.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    targetAngle = startTarget + dx * 0.34;
+    idleTimer = 0;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    const step = 360 / list.length;
+    targetAngle = Math.round(targetAngle / step) * step;
+  }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+
+  /* Keyboard */
+  viewport.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
+  });
+
+  /* Horizontal / Shift wheel only when inside iframe so vertical page scroll never traps */
+  window.addEventListener('wheel', e => {
+    if (inIframe && !e.shiftKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    targetAngle -= (e.deltaX || e.deltaY) * 0.14;
+    idleTimer = 0;
+  }, { passive: false });
+
+  /* Silky damped 60fps ring loop with gentle auto-rotate */
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!reduced && !dragging && !hoverPause) {
+      idleTimer += dt;
+      if (idleTimer > 4.2) {
+        idleTimer = 0;
+        stepBy(1);
+      }
+    }
+    const factor = reduced ? 1 : (1 - Math.exp(-dt * 7.5));
+    angle += (targetAngle - angle) * factor;
+    if (Math.abs(targetAngle - angle) < 0.02) angle = targetAngle;
+    track.style.transform = `translateZ(0) rotateY(${angle.toFixed(2)}deg)`;
+    syncCards();
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => {
+    const { cw, ch, r } = cardMetrics();
+    track.style.setProperty('--card-w', `${cw}px`);
+    track.style.setProperty('--card-h', `${ch}px`);
+    const step = 360 / list.length;
+    cards.forEach((c, idx) => {
+      c.style.transform = `rotateY(${idx * step}deg) translateZ(${r}px)`;
+    });
+    moveTabIndicator();
+  });
+
+  renderCards();
+  requestAnimationFrame(moveTabIndicator);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   LE BAY BEACH RESORT — Additive Premium Motion Layer
+   Lenis + GSAP + ScrollTrigger choreography layered on top of the existing
+   design. Zero layout, colour, copy or structural changes.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --pm-ease: cubic-bezier(.19, 1, .22, 1);
+  --pm-silk: cubic-bezier(.22, 1, .36, 1);
+  --pm-vel: 0;
+}
+
+/* ── 1. Silk page-transition veil (injected by premium-motion.js) ─────── */
+.pm-page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 42%, rgba(246, 243, 236, 0.98), rgba(233, 237, 243, 0.96) 56%, rgba(6, 38, 92, 0.92) 140%);
+  will-change: opacity, transform;
+}
+
+.pm-page-veil.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pm-page-veil::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(62vw, 460px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 109, 59, 0.55), transparent);
+  opacity: 0;
+  transform: translate(-50%, 48px) scaleX(0.2);
+  content: "";
+}
+
+.pm-page-veil.is-active::before {
+  animation: pm-veil-rule 720ms var(--pm-ease) both;
+}
+
+.pm-page-veil-mark {
+  position: relative;
+  z-index: 1;
+  color: var(--color-navy, #06265c);
+  font-family: "Gate Script", cursive;
+  font-size: clamp(48px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="night"] .pm-page-veil {
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 42%, rgba(8, 24, 48, 0.98), rgba(4, 14, 30, 0.98) 55%, rgba(2, 8, 20, 0.99) 100%);
+}
+
+html[data-theme="night"] .pm-page-veil-mark {
+  color: #f3e6cf;
+  text-shadow: 0 2px 28px rgba(215, 189, 142, 0.24);
+}
+
+@keyframes pm-veil-rule {
+  from { opacity: 0; transform: translate(-50%, 48px) scaleX(0.2); }
+  to   { opacity: 1; transform: translate(-50%, 48px) scaleX(1); }
+}
+
+/* ── 2. Lenis scroll-velocity polish on the progress hairline ─────────── */
+.scroll-progress,
+.lb-progress-bar {
+  opacity: calc(0.82 + var(--pm-vel, 0) * 0.18);
+  filter: drop-shadow(0 0 calc(3px + var(--pm-vel, 0) * 9px) rgba(138, 109, 59, 0.32));
+  transition: opacity 220ms linear, filter 220ms linear;
+}
+
+/* ── 3. GSAP ownership on pages with native CSS scroll-timelines ───────── */
+/* Added only when Lenis + GSAP + ScrollTrigger are active; prevents double
+   animation between native animation-timeline and GSAP ScrollTrigger. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    html.pm-gsap-native .scroll-progress,
+    html.pm-gsap-native .bamboo-side--left,
+    html.pm-gsap-native .bamboo-side--right,
+
+    /* about.html */
+    html.pm-gsap-native .about-hero .hero-bg,
+    html.pm-gsap-native .about-hero .hero-copy,
+    html.pm-gsap-native .about-hero .hero-scroll,
+    html.pm-gsap-native .story-watermark,
+    html.pm-gsap-native .story-inner,
+    html.pm-gsap-native .story-section .section-kicker,
+    html.pm-gsap-native .story-section .section-rule,
+    html.pm-gsap-native .story-section .mask-line > span,
+    html.pm-gsap-native .story-copy .scroll-word,
+    html.pm-gsap-native .value-card--vision .value-watermark,
+    html.pm-gsap-native .value-card--mission .value-watermark,
+    html.pm-gsap-native .value-card--vision .value-content,
+    html.pm-gsap-native .value-card--mission .value-content,
+    html.pm-gsap-native .value-card--vision .section-kicker,
+    html.pm-gsap-native .value-card--mission .section-kicker,
+    html.pm-gsap-native .value-card--vision .section-rule,
+    html.pm-gsap-native .value-card--mission .section-rule,
+    html.pm-gsap-native .value-card--vision .mask-line > span,
+    html.pm-gsap-native .value-card--mission .mask-line > span,
+    html.pm-gsap-native .value-card--vision .scroll-word,
+    html.pm-gsap-native .value-card--mission .scroll-word,
+
+    /* experiences.html */
+    html.pm-gsap-native .exp-hero .exp-hero-bg,
+    html.pm-gsap-native .exp-hero .hero-copy,
+    html.pm-gsap-native .exp-hero .hero-scroll,
+    html.pm-gsap-native .pool-watermark,
+    html.pm-gsap-native .pool-section .section-kicker,
+    html.pm-gsap-native .pool-section .section-rule,
+    html.pm-gsap-native .pool-section .mask-line > span,
+    html.pm-gsap-native .pool-visuals .arch-frame,
+    html.pm-gsap-native .pool-inset,
+    html.pm-gsap-native .pool-copy .scroll-word,
+    html.pm-gsap-native .twilight-section .mask-line > span,
+    html.pm-gsap-native .twilight-section .mood-stage,
+    html.pm-gsap-native .play-watermark,
+    html.pm-gsap-native .play-section .mask-line > span,
+    html.pm-gsap-native .arena-card--outdoor .scroll-word,
+    html.pm-gsap-native .arena-card--indoor .scroll-word {
+      animation: none !important;
+    }
+  }
+}
+
+/* Neutralize timed hero settle + competing CSS transitions when GSAP owns scroll */
+html.pm-gsap-native .about-hero .hero-bg,
+html.pm-gsap-native .exp-hero .exp-hero-bg {
+  animation: none !important;
+}
+
+html.pm-gsap-native .scroll-reveal,
+html.pm-gsap-native .scroll-word {
+  transition: none !important;
+}
+
+/* Word-by-word editorial heading reveal spans (injected by premium-motion.js) */
+html.pm-gsap-native .pm-hw {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Compositor hints on GSAP-owned motion targets */
+html.pm-gsap-native .story-watermark,
+html.pm-gsap-native .value-watermark,
+html.pm-gsap-native .pool-watermark,
+html.pm-gsap-native .play-watermark,
+html.pm-gsap-native .hero-bg,
+html.pm-gsap-native .exp-hero-bg,
+html.pm-gsap-native .scroll-progress,
+html.pm-gsap-native .bamboo-side {
+  will-change: transform, opacity;
+}
+
+/* ── 4. Accessibility ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html.pm-gsap-native .pm-hw {
+    will-change: auto;
+  }
+
+  .pm-page-veil,
+  .pm-page-veil::before {
+    display: none !important;
+  }
+
+  .scroll-progress,
+  .lb-progress-bar {
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

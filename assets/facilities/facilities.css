@@ -1,0 +1,749 @@
+/* ═══════════════════════════════════════════════════════════
+   LE BAY BEACH RESORT — Facilities (3D Flip Print Gallery)
+   Dark coastal navy wall + ivory museum-framed prints that
+   flip 180° in 3D when clicked to reveal details on the back.
+═══════════════════════════════════════════════════════════ */
+
+#facilities-section {
+  position: relative;
+  z-index: 10;
+  overflow-x: clip;
+  padding: clamp(92px, 12vh, 148px) 0 clamp(84px, 10vh, 132px);
+  color: #f6f3ec;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 18%, rgba(215, 189, 142, 0.14), transparent 68%),
+    radial-gradient(ellipse 52% 46% at 12% 84%, rgba(56, 104, 168, 0.18), transparent 68%),
+    linear-gradient(180deg, #041a3c 0%, #06265c 48%, #041a3c 100%);
+  font-family: "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.fac-transition-mist {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(80px, 11vh, 130px);
+  background: linear-gradient(180deg, rgba(246, 243, 236, 0.16), transparent);
+  pointer-events: none;
+}
+
+/* Header */
+.fac-header {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(100%, 1340px);
+  margin: 0 auto;
+  padding: 0 clamp(24px, 6vw, 72px);
+}
+
+.fac-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #d7bd8e;
+}
+
+.fac-kicker::after {
+  content: "";
+  width: 54px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.fac-title {
+  margin-top: 6px;
+  font-family: "Gate Script", cursive;
+  font-size: clamp(60px, 8vw, 118px);
+  font-weight: 400;
+  line-height: 0.98;
+  color: #f6f3ec;
+}
+
+.fac-sub {
+  max-width: 46ch;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.7;
+  color: rgba(246, 243, 236, 0.84);
+}
+
+/* Toolbar */
+.fac-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fac-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 189, 142, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.fac-toggle button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(246, 243, 236, 0.8);
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.fac-toggle button.is-on {
+  background: #d7bd8e;
+  color: #041a3c;
+}
+
+.fac-bag-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 189, 142, 0.52);
+  background: rgba(246, 243, 236, 0.1);
+  color: #f6f3ec;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.fac-bag-btn:hover,
+.fac-bag-btn:focus-visible {
+  background: #f6f3ec;
+  color: #041a3c;
+}
+
+.fac-bag-count {
+  min-width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7bd8e;
+  color: #041a3c;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 5px;
+}
+
+/* Gallery Rail Controls */
+.fac-gallery-controls {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 1340px);
+  margin: 34px auto 14px;
+  padding: 0 clamp(24px, 6vw, 72px);
+}
+
+.fac-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.fac-rbtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(215, 189, 142, 0.65);
+  background: rgba(4, 26, 60, 0.55);
+  color: #f6f3ec;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 260ms ease, color 260ms ease, transform 260ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-rbtn svg { width: 18px; height: 18px; }
+
+.fac-rbtn:hover,
+.fac-rbtn:focus-visible {
+  background: #d7bd8e;
+  color: #041a3c;
+  transform: scale(1.06);
+}
+
+.fac-hint {
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: rgba(215, 189, 142, 0.88);
+  text-align: right;
+}
+
+/* Scrollable Rail */
+.fac-rail-wrap {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  padding: 28px clamp(24px, 6vw, 72px) 60px;
+  cursor: grab;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fac-rail-wrap::-webkit-scrollbar { display: none; }
+.fac-rail-wrap.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+.fac-rail {
+  display: flex;
+  gap: clamp(24px, 3vw, 42px);
+  width: max-content;
+  align-items: flex-start;
+}
+
+/* ── 3D FLIP FACILITY CARD ────────────────────────────────── */
+.fac-card {
+  position: relative;
+  flex: 0 0 clamp(248px, 20vw, 294px);
+  scroll-snap-align: center;
+  text-align: left;
+  transition: transform 420ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-card:not(.is-flipped):hover {
+  transform: translate3d(0, -8px, 0);
+}
+
+.fac-flip-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.fac-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 780ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-card.is-flipped .fac-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.fac-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Front Face: Museum-Framed Poster Print */
+.fac-face--front {
+  padding: 12px;
+  background: #f6f3ec;
+  border: 1px solid rgba(215, 189, 142, 0.55);
+  box-shadow:
+    0 24px 52px rgba(2, 10, 26, 0.56),
+    inset 0 0 0 1px rgba(6, 38, 92, 0.08);
+  transition: box-shadow 420ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-card:hover .fac-face--front {
+  box-shadow:
+    0 32px 68px rgba(2, 10, 26, 0.72),
+    0 0 28px rgba(215, 189, 142, 0.28),
+    inset 0 0 0 1px rgba(138, 109, 59, 0.26);
+}
+
+.fac-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #06265c;
+}
+
+.fac-art svg,
+.fac-art img.fac-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-card:hover .fac-art img.fac-photo {
+  transform: scale(1.06);
+}
+
+.fac-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 18, 39, 0.08) 0%, rgba(4, 18, 39, 0.04) 55%, rgba(4, 18, 39, 0.68) 100%);
+  pointer-events: none;
+}
+
+.fac-photo-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(4, 26, 60, 0.82);
+  color: #f6eedc;
+  border: 1px solid rgba(215, 189, 142, 0.45);
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.fac-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(4, 26, 60, 0.92);
+  color: #d7bd8e;
+  border: 1px solid rgba(215, 189, 142, 0.58);
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.fac-card:not(.is-flipped):hover .fac-pill,
+.fac-card:not(.is-flipped):focus-within .fac-pill {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Back Face: Luxury Postcard Details (fits cleanly with Enquiry button always visible) */
+.fac-card.is-flipped {
+  z-index: 20;
+}
+
+.fac-card.is-flipped .fac-face--front {
+  pointer-events: none;
+}
+
+.fac-card.is-flipped .fac-face--back {
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.fac-face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 15px 13px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  color: #06265c;
+  background:
+    radial-gradient(ellipse at 18% 14%, rgba(215, 189, 142, 0.22), transparent 56%),
+    linear-gradient(160deg, #faf7f0 0%, #ede6d6 100%);
+  border: 1.5px solid #d7bd8e;
+  box-shadow:
+    0 28px 60px rgba(2, 10, 26, 0.65),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.55);
+}
+
+.fac-back-top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(138, 109, 59, 0.32);
+}
+
+.fac-back-no {
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #8a6d3b;
+}
+
+.fac-back-close {
+  border: 0;
+  background: rgba(6, 38, 92, 0.08);
+  color: #06265c;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.fac-back-close:hover {
+  background: #06265c;
+  color: #f6f3ec;
+}
+
+.fac-back-title {
+  margin-top: 8px;
+  font-family: "Gate Script", cursive;
+  font-size: clamp(24px, 2.15vw, 32px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: #06265c;
+}
+
+.fac-back-sub {
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 13px;
+  color: #8a6d3b;
+}
+
+.fac-back-desc {
+  margin-top: 7px;
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: #263b5a;
+}
+
+.fac-back-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 9px;
+}
+
+.fac-back-pills span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 109, 59, 0.36);
+  background: rgba(255, 255, 255, 0.65);
+  color: #06265c;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.fac-back-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  position: relative;
+  z-index: 4;
+}
+
+.fac-back-add {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #06265c;
+  color: #f6f3ec;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.fac-back-add:hover {
+  background: #8a6d3b;
+  color: #fff;
+}
+
+.fac-back-add.is-added {
+  background: #144b68;
+  color: #f6f3ec;
+}
+
+.fac-back-hint {
+  text-align: center;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  color: rgba(138, 109, 59, 0.85);
+}
+
+/* Below-card clean label */
+.fac-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.fac-no {
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #d7bd8e;
+}
+
+.fac-cat {
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(246, 243, 236, 0.72);
+}
+
+.fac-card-heading {
+  margin-top: 5px;
+  font-family: "Gate Script", cursive;
+  font-size: clamp(30px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #f6f3ec;
+}
+
+/* List / Grid Mode */
+#facilities-section.is-list .fac-gallery-controls { display: none; }
+
+#facilities-section.is-list .fac-rail-wrap {
+  overflow-x: visible;
+  cursor: default;
+  padding-inline: clamp(24px, 6vw, 72px);
+}
+
+#facilities-section.is-list .fac-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  width: min(100%, 1340px);
+  margin: 0 auto;
+  gap: 36px 28px;
+}
+
+#facilities-section.is-list .fac-card {
+  flex: none;
+  width: 100%;
+}
+
+/* Sliding Enquiry Drawer */
+.fac-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(92vw, 390px);
+  z-index: 1300;
+  padding: 28px;
+  background: #041a3c;
+  color: #f6f3ec;
+  border-left: 1px solid rgba(215, 189, 142, 0.32);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.48);
+  transform: translateX(102%);
+  transition: transform 420ms cubic-bezier(.19, 1, .22, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.fac-drawer.is-open { transform: translateX(0); }
+
+.fac-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(215, 189, 142, 0.26);
+}
+
+.fac-drawer-head h3 {
+  font-family: "Gate Script", cursive;
+  font-size: 38px;
+  font-weight: 400;
+  color: #d7bd8e;
+}
+
+.fac-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 189, 142, 0.45);
+  background: transparent;
+  color: #f6f3ec;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.fac-drawer-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fac-di {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fac-di-thumb {
+  flex: 0 0 54px;
+  aspect-ratio: 3 / 4;
+  padding: 3px;
+  background: #f6f3ec;
+  border-radius: 3px;
+}
+
+.fac-di-thumb svg { width: 100%; height: 100%; display: block; }
+.fac-di-text { flex: 1; min-width: 0; }
+.fac-di-text strong { display: block; font-family: "Gate Script", cursive; font-size: 24px; font-weight: 400; line-height: 1.05; }
+.fac-di-text span { font-family: "Gate Caps", Georgia, serif; font-size: 9.5px; letter-spacing: 0.18em; color: #d7bd8e; }
+.fac-di-remove { border: 0; background: none; color: rgba(246, 243, 236, 0.65); font-size: 18px; cursor: pointer; }
+
+.fac-drawer-empty {
+  margin-top: 60px;
+  text-align: center;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(246, 243, 236, 0.6);
+}
+
+.fac-drawer-foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(215, 189, 142, 0.26);
+  display: grid;
+  gap: 10px;
+}
+
+.fac-drawer-cta {
+  display: block;
+  text-align: center;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: #d7bd8e;
+  color: #041a3c;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+}
+
+.fac-drawer-cta--alt {
+  background: transparent;
+  color: #f6f3ec;
+  border: 1px solid rgba(215, 189, 142, 0.5);
+}
+
+/* Bamboo + Lanterns inside Facilities */
+.fac-bamboo-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+.fac-bamboo { position: absolute; bottom: -16px; width: clamp(160px, 15vw, 260px); aspect-ratio: 880 / 1080; opacity: 0.85; }
+.fac-bamboo--left { left: clamp(-46px, -2.5vw, -16px); }
+.fac-bamboo--right { right: clamp(-46px, -2.5vw, -16px); }
+.fac-bamboo video { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+.fac-bamboo--right video { transform: scaleX(-1); }
+
+.fac-lantern-left { left: clamp(8px, 1.8vw, 26px); width: clamp(72px, 7.2vw, 114px); }
+.fac-lantern-right { right: clamp(8px, 1.8vw, 26px); width: clamp(72px, 7.2vw, 114px); }
+
+/* Embedded Room Amenities Library */
+#amenities-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 760px;
+  overflow: hidden;
+  background: #f6f3ec;
+  transition: background-color 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.amenities-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* Resort Contact & Policies Strip in Footer */
+.resort-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1080px;
+  margin: 42px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(215, 189, 142, 0.24);
+  text-align: center;
+}
+
+.resort-info-item small {
+  display: block;
+  font-family: "Gate Caps", Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: #d7bd8e;
+}
+
+.resort-info-item p {
+  margin-top: 8px;
+  font-family: "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: rgba(246, 243, 236, 0.88);
+}
+
+@media (max-width: 820px) {
+  .resort-info-grid { grid-template-columns: 1fr; }
+  .fac-hint { display: none; }
+  .fac-bamboo { width: clamp(150px, 40vw, 210px); opacity: 0.72; }
+  .fac-bamboo--left { left: -46px; }
+  .fac-bamboo--right { right: -46px; }
+  #amenities-section { min-height: 680px; }
+}
