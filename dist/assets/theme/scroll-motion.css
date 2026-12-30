@@ -484,6 +484,9 @@ html[data-theme="night"] .wc-section:not(.lb-spotlight-host)::after {
     line-height: 1.2 !important;
     font-size: clamp(32px, 9.2vw, 44px) !important;
     overflow-wrap: break-word;
+    margin-top: 16px !important;
+    padding-top: .16em !important;
+    padding-bottom: .16em !important;
   }
   .rm-title-word {
     margin-bottom: 0 !important;
@@ -550,8 +553,20 @@ html[data-theme="night"] .wc-section:not(.lb-spotlight-host)::after {
     font-size: 15.5px !important;
     line-height: 1.6 !important;
   }
+  .fac-card-heading {
+    line-height: 1.14 !important;
+    padding-top: .08em !important;
+    padding-bottom: .08em !important;
+    overflow-wrap: break-word;
+  }
   .rooms-footer {
     padding: 64px 20px 88px !important;
+  }
+  .rooms-footer h3 {
+    line-height: 1.14 !important;
+    padding-top: .08em !important;
+    padding-bottom: .08em !important;
+    overflow-wrap: break-word;
   }
   .rooms-footer-links {
     flex-wrap: wrap !important;

@@ -114,6 +114,21 @@
   /* ── Interactive Chinese Lanterns (touch / click to glow & swing!) ── */
   const galleryWrap = document.getElementById('rooms-gallery-wrap');
   const lanterns = Array.from(document.querySelectorAll('.lantern-fixture'));
+  const mobileGalleryMq = window.matchMedia('(max-width: 720px)');
+
+  function syncGalleryMode() {
+    if (!galleryWrap) return;
+    if (mobileGalleryMq.matches) {
+      galleryWrap.classList.remove('lb-spotlight-host');
+      galleryWrap.style.removeProperty('--rm-ring-bottom');
+      galleryWrap.style.removeProperty('--spot-x');
+      galleryWrap.style.removeProperty('--spot-y');
+    } else if (window.matchMedia('(pointer: fine)').matches) {
+      galleryWrap.classList.add('lb-spotlight-host');
+    }
+  }
+
+  syncGalleryMode();
 
   function syncLanternAmbient() {
     if (!galleryWrap) return;
@@ -626,7 +641,50 @@
   } catch (err) {
     console.warn('WebGL2 unavailable for 3D room ring; editorial cards remain visible below.', err);
     const nogl = document.getElementById('rm-nogl');
-    if (nogl) nogl.hidden = false;
+    if (nogl) nogl.hidden = true;
+    galleryWrap.classList.add('is-ring-fallback');
+    const fallback = document.createElement('div');
+    fallback.className = 'ring-fallback';
+    fallback.setAttribute('aria-label', 'Rotating room cards');
+    const fallbackTrack = document.createElement('div');
+    fallbackTrack.className = 'ring-fallback-track';
+    fallback.appendChild(fallbackTrack);
+    galleryWrap.appendChild(fallback);
+    const fallbackRadius = window.innerWidth <= 720 ? 190 : 280;
+    let fallbackAngle = 0;
+    let fallbackIndex = 0;
+    const fallbackCards = ROOMS.map((room, index) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ring-fallback-card';
+      card.style.transform = `rotateY(${index * 72}deg) translateZ(${fallbackRadius}px)`;
+      card.setAttribute('aria-label', `View ${room.title}`);
+      const image = document.createElement('img');
+      image.src = room.cover;
+      image.alt = room.title;
+      const label = document.createElement('span');
+      label.textContent = `${String(index + 1).padStart(2, '0')} / ${room.title}`;
+      card.append(image, label);
+      card.addEventListener('click', () => openRoomDetail(index));
+      fallbackTrack.appendChild(card);
+      return card;
+    });
+    const updateFallback = () => {
+      fallbackTrack.style.transform = `rotateY(${fallbackAngle}deg)`;
+      fallbackCards.forEach((card, index) => card.classList.toggle('is-front', index === fallbackIndex));
+    };
+    const stepFallback = dir => {
+      fallbackIndex = (fallbackIndex + dir + ROOMS.length) % ROOMS.length;
+      fallbackAngle -= dir * 72;
+      updateFallback();
+    };
+    document.getElementById('ring-prev').addEventListener('click', () => stepFallback(-1));
+    document.getElementById('ring-next').addEventListener('click', () => stepFallback(1));
+    updateFallback();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fallbackTimer = window.setInterval(() => stepFallback(1), 4200);
+      fallback.addEventListener('pointerenter', () => window.clearInterval(fallbackTimer));
+    }
     return;
   }
 
@@ -1156,6 +1214,7 @@
   }
 
   let lastRender = 0;
+  let lastRingBottomPx = -1;
   function render() {
     buildMatrix();
     const centre = along(turn.pos), { radius } = view, prints = [], fronts = [];
@@ -1192,6 +1251,21 @@
 
     drawNumbers(fronts, clamp(now - lastRender, 0, 0.1));
     lastRender = now;
+
+    // Expose exact bottom edge of the projected front-facing room images so the
+    // room name + Inspect button dock right below the ring animation (no overlap).
+    if (!project.open) {
+      let lowest = 0;
+      for (const f of fronts) {
+        if (f.face < 0.2) continue;
+        for (const p of f.points) if (p.y > lowest) lowest = p.y;
+      }
+      const rounded = Math.round(lowest);
+      if (rounded > view.h * 0.3 && rounded < view.h * 0.85 && rounded !== lastRingBottomPx) {
+        lastRingBottomPx = rounded;
+        galleryWrap.style.setProperty('--rm-ring-bottom', rounded + 'px');
+      }
+    }
 
     if (project.open || shot.flat > 0.02) {
       const item = items[project.focus];
@@ -1276,7 +1350,11 @@
   el.prev.addEventListener('click', () => { autoSpinTimer = 0; glide(Math.round(destination()) - 1 - destination()); });
   el.next.addEventListener('click', () => { autoSpinTimer = 0; glide(Math.round(destination()) + 1 - destination()); });
   el.back.addEventListener('click', closeProject);
-  el.openMedia.addEventListener('click', () => openRoomDetail(project.focus));
+  el.openMedia.addEventListener('click', () => {
+    const focus = project.focus;
+    closeProject();
+    openRoomDetail(focus);
+  });
   el.viewDetails.addEventListener('click', () => openPrint(mod(Math.round(destination()), items.length)));
 
   stage.addEventListener('keydown', e => {
@@ -1308,6 +1386,16 @@
   });
 
   window.addEventListener('resize', () => {
+    layout();
+    resetCamera(camera.pitch.x);
+    setProjectView(items[project.focus]);
+    update(1 / 120);
+    render();
+  });
+
+  mobileGalleryMq.addEventListener('change', () => {
+    syncGalleryMode();
+    lastRingBottomPx = -1;
     layout();
     resetCamera(camera.pitch.x);
     setProjectView(items[project.focus]);

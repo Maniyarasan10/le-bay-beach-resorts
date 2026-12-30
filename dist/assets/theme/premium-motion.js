@@ -598,9 +598,6 @@
     const bridge = q('.rooms-bridge-copy');
     if (bridge) reveal(qa('*', bridge), bridge, { y: 22, stagger: 0.08, start: 'top 90%' });
 
-    const stageHeader = q('.rooms-stage-header');
-    if (stageHeader) reveal(qa('*', stageHeader), stageHeader, { y: 18, stagger: 0.06, start: 'top 90%' });
-
     const caption = q('.rooms-caption');
     if (caption) reveal(caption, caption, { y: 18, start: 'top 92%' });
 

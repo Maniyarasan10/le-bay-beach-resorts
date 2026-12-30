@@ -504,7 +504,8 @@
       display: block;
       font-family: "Gate Script", cursive;
       font-size: clamp(72px, 13vw, 190px);
-      line-height: 1.1;
+      line-height: .96;
+      padding-bottom: .08em;
     }
 
     #gate-title small {
@@ -514,7 +515,7 @@
       font-size: clamp(20px, 3.6vw, 52px);
       font-weight: 600;
       letter-spacing: 0.32em;
-      line-height: 1.5;
+      line-height: 1.35;
     }
 
     .gate-actions {
@@ -523,7 +524,8 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-top: 26px;
+      margin-top: 32px;
+      max-width: 760px;
       pointer-events: auto;
     }
 
@@ -786,6 +788,27 @@
         font-size: 15px;
         letter-spacing: 0.025em;
       }
+
+      #gate-title {
+        padding: 13vh 16px 17vh;
+      }
+
+      #gate-title span {
+        font-size: clamp(58px, 18vw, 92px);
+        line-height: .98;
+      }
+
+      #gate-title small {
+        margin-top: .16em;
+        font-size: clamp(16px, 5vw, 24px);
+        letter-spacing: .26em;
+        line-height: 1.35;
+      }
+
+      .gate-actions {
+        margin-top: 24px;
+        max-width: 92vw;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -962,7 +985,7 @@
   ═══════════════════════════════════════════════════════ -->
   <section id="rooms-section" data-theme="light" aria-label="Room Types and Descriptions">
     <!-- Atmospheric misty transition band with rising bamboo & silk glow -->
-    <div class="rooms-bridge" aria-hidden="true">
+    <div aria-hidden="true">
       <div class="rooms-bridge-glow"></div>
       <div class="rooms-bridge-copy">
         <span class="rooms-bridge-line"></span>
@@ -1041,14 +1064,16 @@
       </div>
       <div id="rm-thumbs" inert></div>
 
-      <div class="rooms-caption">
-        <span class="rm-count rm-ink" id="rm-count">01 / 05</span>
-        <span class="rm-mask rm-title" id="rm-title"><span class="rm-ink">Deluxe Room</span></span>
+      <div class="rooms-caption-dock">
+        <div class="rooms-caption">
+          <span class="rm-count rm-ink" id="rm-count">01 / 05</span>
+          <span class="rm-mask rm-title" id="rm-title"><span class="rm-ink">Deluxe Room</span></span>
+        </div>
+        <button type="button" class="rooms-cta-btn" id="rm-view-details">
+          <span>INSPECT ROOM DETAILS</span>
+          <span aria-hidden="true">&#8599;</span>
+        </button>
       </div>
-      <button type="button" class="rooms-cta-btn" id="rm-view-details">
-        <span>INSPECT ROOM DETAILS</span>
-        <span aria-hidden="true">&#8599;</span>
-      </button>
       <p class="rm-nogl" id="rm-nogl" hidden>Scroll below to explore all five Le Bay Beach Resort room categories.</p>
     </div>
 
@@ -1750,6 +1775,57 @@
     }
 
     const roomsSectionEl = document.getElementById('rooms-section');
+    const homeWheelGesture = { startY: 0, accumulated: 0, lastAt: 0, consumed: false };
+
+    function scrollHomeByOneAndQuarterViewportHeights(direction) {
+      const target = Math.max(0, window.scrollY + direction * window.innerHeight * 1.25);
+      if (window.lebayLenis && !reducedMotion) {
+        window.lebayLenis.scrollTo(target, { duration: 0.65 });
+      } else {
+        window.scrollTo({ top: target, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    window.addEventListener('wheel', event => {
+      if (reducedMotion || !roomsSectionEl) return;
+      if (event.target?.closest?.('[data-lenis-prevent], dialog[open], .fac-drawer.is-open')) return;
+      if (window.scrollY >= roomsSectionEl.offsetTop - 4) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const delta = event.deltaY;
+      if (!delta) return;
+      const direction = Math.sign(delta);
+
+      if (event.deltaMode === 1 || Math.abs(delta) >= 40) {
+        scrollHomeByOneAndQuarterViewportHeights(direction);
+        homeWheelGesture.lastAt = performance.now();
+        homeWheelGesture.consumed = true;
+        return;
+      }
+
+      const now = performance.now();
+      if (now - homeWheelGesture.lastAt > 220) {
+        homeWheelGesture.startY = window.scrollY;
+        homeWheelGesture.accumulated = 0;
+        homeWheelGesture.consumed = false;
+      }
+      homeWheelGesture.lastAt = now;
+      if (homeWheelGesture.consumed) return;
+
+      homeWheelGesture.accumulated += delta;
+      if (Math.abs(homeWheelGesture.accumulated) >= window.innerHeight * 1.25) {
+        const target = Math.max(0, homeWheelGesture.startY + Math.sign(homeWheelGesture.accumulated) * window.innerHeight * 1.25);
+        if (window.lebayLenis && !reducedMotion) {
+          window.lebayLenis.scrollTo(target, { duration: 0.65 });
+        } else {
+          window.scrollTo({ top: target, behavior: 'smooth' });
+        }
+        homeWheelGesture.consumed = true;
+      }
+    }, { capture: true, passive: false });
+
     let scrollTarget = 0;
     let smoothScrollProgress = 0;
     let lastHeroFrame = null;

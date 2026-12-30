@@ -63,15 +63,16 @@
   font-family: "Gate Script", cursive;
   font-size: clamp(60px, 8vw, 118px);
   font-weight: 400;
-  line-height: 0.98;
+  line-height: 1.08;
+  padding-bottom: .06em;
   color: #f6f3ec;
 }
 
 .fac-sub {
-  max-width: 46ch;
+  max-width: 52ch;
   margin-top: 10px;
   font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.7;
+  line-height: 1.65;
   color: rgba(246, 243, 236, 0.84);
 }
 
@@ -204,7 +205,7 @@
   overflow-x: auto;
   overflow-y: visible;
   scrollbar-width: none;
-  padding: 28px clamp(24px, 6vw, 72px) 60px;
+  padding: 48px clamp(24px, 6vw, 72px) 60px;
   cursor: grab;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;

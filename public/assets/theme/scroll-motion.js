@@ -1092,22 +1092,6 @@
 
     const stageHeader = document.querySelector('#rooms-section .rooms-stage-header');
     if (stageHeader) {
-      const kids = stageHeader.querySelectorAll('.rooms-stage-eyebrow, .rooms-stage-heading');
-      if (kids.length) {
-        gsap.fromTo(
-          kids,
-          { y: 28, opacity: 0, filter: 'blur(6px)' },
-          {
-            y: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 0.9,
-            stagger: 0.1,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: stageHeader, start: 'top 88%', toggleActions: 'play none none reverse' }
-          }
-        );
-      }
       gsap.fromTo(
         stageHeader,
         { y: 0 },

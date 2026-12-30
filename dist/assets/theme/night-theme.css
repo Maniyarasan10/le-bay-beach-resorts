@@ -666,6 +666,16 @@ html[data-theme="night"] .rm-details {
   box-shadow: 0 28px 66px rgba(0, 0, 0, 0.65);
 }
 
+@media (max-width: 720px) {
+  html[data-theme="night"] #rm-project {
+    background: #071022;
+  }
+
+  html[data-theme="night"] .rm-details {
+    background: #0e1c38;
+  }
+}
+
 html[data-theme="night"] .rm-btn-back {
   color: var(--lb-night-ink);
   border-color: rgba(215, 189, 142, 0.48);
