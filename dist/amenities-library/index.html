@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en" class="amen-page"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#06265c"><title>Room Amenities — Le Bay Beach Resort</title><link rel="stylesheet" href="/assets/theme/night-theme.css"><link rel="stylesheet" href="/assets/theme/interactions.css"><link rel="stylesheet" href="/assets/vendor/lenis.css"><link rel="stylesheet" href="/assets/theme/scroll-motion.css"><script src="/assets/theme/night-theme.js"></script><script src="/assets/theme/interactions.js" defer></script><script src="/assets/vendor/lenis.min.js" defer></script><script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/theme/motion-engine.js" defer></script><script src="/assets/theme/scroll-motion.js" defer></script><script src="/assets/theme/premium-motion.js" defer></script><link rel="stylesheet" href="/assets/theme/premium-motion.css"><link rel="stylesheet" href="/_astro/amenities-library.BxdU9sqT.css"></head> <body class="amen-page"> <!-- Ambient Bottom-Corner Bamboo (auto-lit at Night!) --> <div class="amen-bamboo-stage" aria-hidden="true"> <div class="amen-bamboo amen-bamboo--left"> <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video> </div> <div class="amen-bamboo amen-bamboo--right"> <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video> </div> </div> <a class="amen-home-btn" href="/#gate">&larr; GATE</a> <main class="amen-shell"> <header class="amen-header"> <p class="amen-kicker">IN-ROOM COLLECTION &middot; <span data-count-to="9">9</span> COMFORTS</p> <h1 class="amen-title">Room Amenities</h1> <div class="amen-tabs" id="amen-tabs" role="tablist" aria-label="Filter room amenities"> <span class="amen-tab-indicator" id="amen-tab-indicator" aria-hidden="true"></span> <button type="button" class="amen-tab is-active" role="tab" data-cat="All">ALL (9)</button> <button type="button" class="amen-tab" role="tab" data-cat="Comfort">COMFORT</button> <button type="button" class="amen-tab" role="tab" data-cat="Bathroom">BATHROOM</button> <button type="button" class="amen-tab" role="tab" data-cat="Toiletries">TOILETRIES</button> </div> </header> <div class="ring-viewport" id="ring-viewport" tabindex="0" aria-label="Rotating ring of Le Bay room amenities. Drag or use arrow keys to rotate."> <div class="ring-halo" aria-hidden="true"></div> <button type="button" class="ring-nav-btn ring-nav-btn--prev" id="ring-prev" aria-label="Previous amenity">&larr;</button> <div class="ring-track" id="ring-track"></div> <button type="button" class="ring-nav-btn ring-nav-btn--next" id="ring-next" aria-label="Next amenity">&rarr;</button> </div> <footer class="amen-footer"> <div class="amen-readout"> <span class="amen-count" id="amen-count">01 / 09</span> <span class="amen-active-name" id="amen-active-name">Air Conditioning</span> <p class="amen-active-note" id="amen-active-note">Stay cool and comfortable with air-conditioned rooms.</p> </div> <div class="amen-actions"> <a class="amen-pill-btn" id="amen-enquire-btn" style="text-decoration:none" href="https://wa.me/916379730950?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20Air%20Conditioning." target="_blank" rel="noopener">ENQUIRE &rarr;</a> </div> </footer> </main> <script>
+(() => {
+  'use strict';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inIframe = window.self !== window.top;
+
+  /* Ambient bamboo videos */
+  document.querySelectorAll('.amen-bamboo video').forEach((v, i) => {
+    if (i === 1) v.addEventListener('loadedmetadata', () => { if (v.duration > 3.5) v.currentTime = 2.4; }, { once: true });
+    if (reduced) v.pause();
+    else v.play().catch(() => {});
+  });
+
+  const ICONS = [
+    '<rect x="8" y="22" width="84" height="32" rx="6"/><path d="M18 44h64M28 66q-6 10 0 18M50 66q-6 10 0 18M72 66q-6 10 0 18"/>',
+    '<rect x="8" y="22" width="84" height="54" rx="4"/><path d="M34 90h32M50 76v14M36 8l14 14 14-14"/>',
+    '<path d="M12 40q38-34 76 0M26 56q24-22 48 0M39 69q11-10 22 0"/><circle cx="50" cy="83" r="4"/>',
+    '<path d="M24 90V14h52v76M14 90h72"/><circle cx="64" cy="54" r="3"/>',
+    '<path d="M18 92V24q0-16 20-12t18 12M40 28h32M46 40l-4 14M58 40v18M68 40l5 14M40 66l-4 14M58 70v16M74 66l5 14"/>',
+    '<path d="M50 34q22 28 22 40a22 22 0 0 1-44 0q0-12 22-40zM30 8q-7 9 0 18M50 4q-7 9 0 18M70 8q-7 9 0 18"/>',
+    '<rect x="14" y="52" width="72" height="34" rx="16"/><circle cx="32" cy="30" r="9"/><circle cx="57" cy="19" r="6"/><circle cx="68" cy="39" r="4"/>',
+    '<rect x="28" y="36" width="44" height="56" rx="10"/><path d="M42 36V22h16v14M50 22V10h22M38 60h24"/>',
+    '<path d="M24 92V40M16 10h16v30H16zM32 16h8M32 24h8M32 32h8M64 92V44M56 12h16l-2 32H58z"/>'
+  ];
+
+  const ALL_ITEMS = [
+    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false },
+    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true  },
+    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false },
+    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false },
+    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false },
+    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true  },
+    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false },
+    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary shampoo available for your grooming needs.',                   bg: '#5b3430', ink: '#f6f3ec', light: false },
+    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true  }
+  ];
+
+  const viewport = document.getElementById('ring-viewport');
+  const track = document.getElementById('ring-track');
+  const countEl = document.getElementById('amen-count');
+  const nameEl = document.getElementById('amen-active-name');
+  const noteEl = document.getElementById('amen-active-note');
+  const enquireBtn = document.getElementById('amen-enquire-btn');
+  const tabsWrap = document.getElementById('amen-tabs');
+  const indicator = document.getElementById('amen-tab-indicator');
+
+  let activeCat = 'All';
+  let list = [...ALL_ITEMS];
+  let cards = [];
+  let angle = 0;
+  let targetAngle = 0;
+  let dragging = false;
+  let startX = 0;
+  let startTarget = 0;
+  let lastIndex = -1;
+  let hoverPause = false;
+  let idleTimer = 0;
+
+  function cardMetrics() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const mobile = w < 640;
+    const tablet = w < 1024;
+    const cw = mobile ? 174 : (tablet ? 202 : 226);
+    const ch = mobile ? 232 : (tablet ? 268 : 298);
+    const n = Math.max(3, list.length);
+    const baseR = (cw / 2) / Math.tan(Math.PI / n) + (mobile ? 26 : 64);
+    const maxR = Math.min(w * 0.42, mobile ? 225 : 420);
+    return { cw, ch, r: Math.max(mobile ? 180 : 250, Math.min(baseR, maxR, h * 0.56)) };
+  }
+
+  function renderCards() {
+    list = activeCat === 'All' ? [...ALL_ITEMS] : ALL_ITEMS.filter(it => it.cat === activeCat);
+    const { cw, ch, r } = cardMetrics();
+    track.style.setProperty('--card-w', `${cw}px`);
+    track.style.setProperty('--card-h', `${ch}px`);
+    const step = 360 / list.length;
+
+    track.innerHTML = list.map((it, idx) => `
+      <article class="amen-card" data-idx="${idx}" data-id="${it.id}" data-light="${it.light}"
+        style="--card-bg:${it.bg};--card-ink:${it.ink};transform:rotateY(${idx * step}deg) translateZ(${r}px)">
+        <div class="amen-card-top">
+          <span>NO. ${String(it.id + 1).padStart(2, '0')}</span>
+          <span>${it.cat.toUpperCase()}</span>
+        </div>
+        <div class="amen-card-icon">
+          <svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[it.id]}</svg>
+        </div>
+        <div>
+          <h2 class="amen-card-title">${it.title}</h2>
+          <p class="amen-card-sub">${it.sub}</p>
+        </div>
+        <p class="amen-card-desc">${it.note}</p>
+      </article>
+    `).join('');
+
+    cards = Array.from(track.querySelectorAll('.amen-card'));
+    angle = targetAngle = 0;
+    lastIndex = -1;
+    syncCards();
+  }
+
+  function currentFrontIndex() {
+    const step = 360 / list.length;
+    const raw = Math.round(-targetAngle / step);
+    return ((raw % list.length) + list.length) % list.length;
+  }
+
+  function syncCards() {
+    const step = 360 / list.length;
+    cards.forEach((c, idx) => {
+      const world = ((idx * step + angle) % 360 + 540) % 360 - 180;
+      const facing = Math.cos(world * Math.PI / 180);
+      const opacity = 0.24 + Math.max(0, (facing + 0.35) / 1.35) * 0.76;
+      c.style.opacity = opacity.toFixed(3);
+      c.style.zIndex = String(Math.round((facing + 1) * 100));
+      c.classList.toggle('is-front', Math.abs(world) < step * 0.45);
+    });
+
+    const frontIdx = currentFrontIndex();
+    if (frontIdx !== lastIndex && list[frontIdx]) {
+      lastIndex = frontIdx;
+      const it = list[frontIdx];
+      countEl.textContent = `${String(frontIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      nameEl.textContent = it.title;
+      noteEl.textContent = it.note;
+      if (enquireBtn) {
+        enquireBtn.href = 'https://wa.me/916379730950?text=' + encodeURIComponent(`Hello Le Bay Beach Resort, I would like to enquire about ${it.title}.`);
+      }
+    }
+  }
+
+  function stepBy(dir) {
+    idleTimer = 0;
+    const step = 360 / list.length;
+    targetAngle = Math.round(targetAngle / step) * step - dir * step;
+  }
+
+  /* Sliding Active Tab Indicator */
+  function moveTabIndicator() {
+    const active = tabsWrap.querySelector('.amen-tab.is-active');
+    if (!active) return;
+    const tr = tabsWrap.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+    indicator.style.width = `${ar.width}px`;
+    indicator.style.transform = `translateX(${ar.left - tr.left - 4}px)`;
+  }
+
+  tabsWrap.addEventListener('click', e => {
+    const btn = e.target.closest('.amen-tab');
+    if (!btn) return;
+    tabsWrap.querySelectorAll('.amen-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+    activeCat = btn.dataset.cat;
+    moveTabIndicator();
+    renderCards();
+  });
+
+  /* Click card to focus it */
+  track.addEventListener('click', e => {
+    const card = e.target.closest('.amen-card');
+    if (!card || dragging) return;
+    const idx = Number(card.dataset.idx);
+    const step = 360 / list.length;
+    const cur = currentFrontIndex();
+    let diff = idx - cur;
+    if (diff > list.length / 2) diff -= list.length;
+    if (diff < -list.length / 2) diff += list.length;
+    if (diff !== 0) stepBy(diff);
+  });
+
+  document.getElementById('ring-prev').addEventListener('click', () => stepBy(-1));
+  document.getElementById('ring-next').addEventListener('click', () => stepBy(1));
+
+  /* Pointer & Touch Swipe Rotation */
+  viewport.addEventListener('pointerenter', () => { hoverPause = true; });
+  viewport.addEventListener('pointerleave', () => { hoverPause = false; });
+
+  viewport.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    dragging = true;
+    startX = e.clientX;
+    startTarget = targetAngle;
+    viewport.classList.add('is-dragging');
+    try { viewport.setPointerCapture(e.pointerId); } catch {}
+  });
+  viewport.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    targetAngle = startTarget + dx * 0.34;
+    idleTimer = 0;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    const step = 360 / list.length;
+    targetAngle = Math.round(targetAngle / step) * step;
+  }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+
+  /* Keyboard */
+  viewport.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
+  });
+
+  /* Horizontal / Shift wheel only when inside iframe so vertical page scroll never traps */
+  window.addEventListener('wheel', e => {
+    if (inIframe && !e.shiftKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    targetAngle -= (e.deltaX || e.deltaY) * 0.14;
+    idleTimer = 0;
+  }, { passive: false });
+
+  /* Silky damped 60fps ring loop with gentle auto-rotate */
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!reduced && !dragging && !hoverPause) {
+      idleTimer += dt;
+      if (idleTimer > 4.2) {
+        idleTimer = 0;
+        stepBy(1);
+      }
+    }
+    const factor = reduced ? 1 : (1 - Math.exp(-dt * 7.5));
+    angle += (targetAngle - angle) * factor;
+    if (Math.abs(targetAngle - angle) < 0.02) angle = targetAngle;
+    track.style.transform = `translateZ(0) rotateY(${angle.toFixed(2)}deg)`;
+    syncCards();
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => {
+    const { cw, ch, r } = cardMetrics();
+    track.style.setProperty('--card-w', `${cw}px`);
+    track.style.setProperty('--card-h', `${ch}px`);
+    const step = 360 / list.length;
+    cards.forEach((c, idx) => {
+      c.style.transform = `rotateY(${idx * step}deg) translateZ(${r}px)`;
+    });
+    moveTabIndicator();
+  });
+
+  renderCards();
+  requestAnimationFrame(moveTabIndicator);
+  requestAnimationFrame(tick);
+})();
+</script> </body> </html>

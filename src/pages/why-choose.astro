@@ -6,28 +6,28 @@
   <meta name="theme-color" content="#06265c" />
   <title>Why Choose Le Bay Beach Resort</title>
   <meta name="description" content="Why choose Le Bay Beach Resort in Pondicherry — Serenity Beach, tailored rooms, modern amenities, and unforgettable coastal experiences." />
-  <link rel="stylesheet" href="assets/theme/night-theme.css" />
-  <link rel="stylesheet" href="assets/theme/interactions.css" />
-  <link rel="stylesheet" href="assets/vendor/lenis.css" />
-  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
-  <script src="assets/theme/night-theme.js"></script>
-  <script src="assets/theme/interactions.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/theme/motion-engine.js" defer></script>
-  <script src="assets/theme/scroll-motion.js" defer></script>
-  <script src="assets/theme/premium-motion.js" defer></script>
-  <style>
+  <link rel="stylesheet" href="/assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="/assets/theme/interactions.css" />
+  <link rel="stylesheet" href="/assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="/assets/theme/scroll-motion.css" />
+  <script is:inline src="/assets/theme/night-theme.js"></script>
+  <script is:inline src="/assets/theme/interactions.js" defer></script>
+  <script is:inline src="/assets/vendor/lenis.min.js" defer></script>
+  <script is:inline src="/assets/vendor/gsap.min.js" defer></script>
+  <script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script is:inline src="/assets/theme/motion-engine.js" defer></script>
+  <script is:inline src="/assets/theme/scroll-motion.js" defer></script>
+  <script is:inline src="/assets/theme/premium-motion.js" defer></script>
+  <style is:global>
     @font-face {
       font-family: "Gate Script";
-      src: url("assets/gate/script.woff2") format("woff2");
+      src: url("/assets/gate/script.woff2") format("woff2");
       font-display: swap;
     }
 
     @font-face {
       font-family: "Gate Caps";
-      src: url("assets/gate/caps.woff2") format("woff2");
+      src: url("/assets/gate/caps.woff2") format("woff2");
       font-weight: 600;
       font-display: swap;
     }
@@ -532,26 +532,26 @@
       .wc-btn, .wc-back, .brand { transition: none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+  <link rel="stylesheet" href="/assets/theme/premium-motion.css" />
 </head>
 <body class="why-page">
   <header class="wc-header" id="wc-header">
-    <a class="brand" href="index.html#gate" aria-label="Le Bay Beach Resort Gate">
+    <a class="brand" href="/#gate" aria-label="Le Bay Beach Resort Gate">
       <span class="brand-logo-slot" aria-hidden="true">
-        <img src="assets/loader/figma-frame-transparent.png" alt="" />
+        <img src="/assets/loader/figma-frame-transparent.png" alt="" />
       </span>
       <span class="brand-name">Le Bay Beach Resort</span>
     </a>
-    <a class="wc-back" href="index.html#gate">&larr; GATE</a>
+    <a class="wc-back" href="/#gate">&larr; GATE</a>
   </header>
 
   <!-- Ambient Bamboo Corners (auto-lit at Night!) -->
   <div class="bamboo-stage" aria-hidden="true">
     <div class="bamboo-side bamboo-side--left">
-      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
     </div>
     <div class="bamboo-side bamboo-side--right">
-      <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
     </div>
   </div>
 
@@ -622,7 +622,7 @@
             <h3>Unwind &amp; celebrate.</h3>
             <p>Enjoy swimming under sunlit or starlit skies, beachside bonfires, billiards, foosball, music nights, and tranquil coastal walks steps from the surf.</p>
             <div class="wc-card-actions">
-              <a class="wc-btn" href="experiences.html">POOL &amp; PLAYING ZONE &rarr;</a>
+              <a class="wc-btn" href="/experiences">POOL &amp; PLAYING ZONE &rarr;</a>
             </div>
           </div>
         </article>
@@ -635,7 +635,7 @@
             <p>Whether it is a romantic getaway, a family retreat, or a milestone celebration, our team is ready on WhatsApp to craft your perfect Pondicherry stay.</p>
             <div class="wc-card-actions">
               <a class="wc-btn" href="https://wa.me/916379730950?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener">WHATSAPP 6379730950 &rarr;</a>
-              <a class="wc-btn wc-btn--alt" href="index.html#rooms-section">VIEW ROOMS</a>
+              <a class="wc-btn wc-btn--alt" href="/#rooms-section">VIEW ROOMS</a>
             </div>
           </div>
         </article>
@@ -646,14 +646,14 @@
   <footer class="wc-footer">
     <p class="kicker" style="color:#d7bd8e">LE BAY BEACH RESORT &middot; PONDICHERRY</p>
     <div class="wc-footer-links">
-      <a href="index.html#gate">HOME &amp; GATE</a>
-      <a href="about.html">ABOUT US</a>
-      <a href="experiences.html">POOL &amp; PLAY</a>
+      <a href="/#gate">HOME &amp; GATE</a>
+      <a href="/about">ABOUT US</a>
+      <a href="/experiences">POOL &amp; PLAY</a>
       <a href="https://wa.me/916379730950" target="_blank" rel="noopener">WHATSAPP 6379730950</a>
     </div>
   </footer>
 
-  <script>
+  <script is:inline>
     const $ = q => document.querySelector(q);
     const root = document.documentElement;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

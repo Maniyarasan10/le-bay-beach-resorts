@@ -1,0 +1,627 @@
+/* ═══════════════════════════════════════════════════════════
+   LE BAY BEACH RESORT — Premium Scroll-Based Motion System
+   Distinct cinematic animations per section. Reversible on
+   scroll up & down. Zero design/layout/color/font changes.
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  --sm-ease: cubic-bezier(.19, 1, .22, 1);
+  --sm-silk: cubic-bezier(.22, 1, .36, 1);
+  --sm-soft: cubic-bezier(.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Lenis Compatibility Guards ── */
+/* Neutralize native CSS smooth-scroll so Lenis never fights anchor/JS scrolling */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+/* Keep embedded Amenities 3D ring clickable/draggable at rest while still silky during active scroll */
+html.lenis.lenis-smooth iframe {
+  pointer-events: auto;
+}
+html.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* When GSAP ScrollTrigger owns reveal animations, disable competing CSS transitions */
+html.gsap-scroll-ready #rooms-section .room-band .room-band-grid > .room-band-media,
+html.gsap-scroll-ready #rooms-section .room-band .room-band-grid > div:last-child,
+html.gsap-scroll-ready #rooms-section .room-band .room-band-media img,
+html.gsap-scroll-ready #rooms-section .room-band .room-kicker,
+html.gsap-scroll-ready #rooms-section .room-band h3,
+html.gsap-scroll-ready #rooms-section .room-band p.room-desc,
+html.gsap-scroll-ready #rooms-section .room-band .room-specs-row .room-spec,
+html.gsap-scroll-ready #rooms-section .room-band .room-band-btn,
+html.gsap-scroll-ready .sm-word,
+html.gsap-scroll-ready .sm-line,
+html.gsap-scroll-ready .sm-char,
+html.gsap-scroll-ready #facilities-section .fac-card,
+html.gsap-scroll-ready .photo-tile,
+html.gsap-scroll-ready .strip-card,
+html.gsap-scroll-ready .sm-reveal-scale,
+html.gsap-scroll-ready .rooms-footer h3,
+html.gsap-scroll-ready .rooms-footer .rooms-footer-links a,
+html.gsap-scroll-ready .rooms-footer .resort-info-item,
+html.gsap-scroll-ready .closing-horizon h2,
+html.gsap-scroll-ready .closing-horizon p,
+html.gsap-scroll-ready .closing-horizon .closing-actions a,
+html.gsap-scroll-ready .wc-card {
+  transition: none;
+}
+
+/* Re-enable crisp card hover lift after GSAP reveal completes */
+html.gsap-scroll-ready #facilities-section .fac-card.is-sm-revealed {
+  transition: transform 360ms var(--sm-ease), box-shadow 360ms var(--sm-ease);
+  transition-delay: 0ms;
+}
+html.gsap-scroll-ready #facilities-section .fac-card.is-sm-revealed:not(.is-flipped):hover {
+  transform: translate3d(0, -8px, 0);
+}
+html.gsap-scroll-ready .amen-page .amen-card {
+  animation: none;
+}
+
+/* Neutralize overlapping native scroll-timelines on elements now driven exclusively by GSAP + ScrollTrigger */
+html.gsap-scroll-ready .story-watermark,
+html.gsap-scroll-ready .pool-watermark,
+html.gsap-scroll-ready .play-watermark,
+html.gsap-scroll-ready .pool-visuals .arch-frame,
+html.gsap-scroll-ready .pool-inset,
+html.gsap-scroll-ready .twilight-section .mood-stage,
+html.gsap-scroll-ready .pool-section .section-kicker,
+html.gsap-scroll-ready .pool-section .section-rule,
+html.gsap-scroll-ready #rooms-section .rooms-bridge-copy,
+html.gsap-scroll-ready #rooms-section .rooms-stage-header {
+  animation: none !important;
+}
+
+/* Signature Brass Section-Boundary Hairline Accent (purely decorative, zero layout shift) */
+.rooms-footer::before,
+.pool-section::before,
+.play-section::before,
+.wc-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(215, 189, 142, 0.72), transparent);
+  transform-origin: center center;
+  transform: scaleX(var(--sm-rule-scale, 1));
+  z-index: 3;
+}
+.pool-section,
+.play-section,
+.wc-section {
+  position: relative;
+}
+
+/* ── Kinetic Room Description Typography (GSAP + ScrollTrigger) ── */
+.rm-title-word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.06em 0.14em 0;
+  margin-bottom: -0.14em;
+}
+
+.rm-title-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transform-origin: left bottom;
+}
+
+.rm-desc-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Avoid container double-fade while child kinetic words/chars animate */
+html.gsap-scroll-ready #rooms-section .room-band .room-band-grid > div:last-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-title-char,
+  .rm-desc-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Safe horizontal overflow containment so side-sliding entrances never cause scrollbars */
+#rooms-section,
+.room-band,
+#facilities-section,
+.rooms-footer,
+.wc-section,
+.wc-footer,
+.closing-horizon,
+.play-section,
+.pool-section,
+.twilight-section {
+  overflow-x: clip;
+}
+
+/* ── 1. ROOMS SECTION — ALTERNATING RIGHT↔LEFT EDITORIAL ── */
+/* Override earlier vertical-only scroll-timeline on .room-band so directional reveals stay silky */
+#rooms-section .room-band .room-band-media,
+#rooms-section .room-band .room-band-grid > div:last-child {
+  animation: none !important;
+}
+
+#rooms-section .room-band .room-band-grid > .room-band-media,
+#rooms-section .room-band .room-band-grid > div:last-child {
+  opacity: 0;
+  will-change: transform, opacity, clip-path;
+  transition:
+    transform 980ms var(--sm-ease),
+    opacity 820ms var(--sm-silk),
+    clip-path 1050ms var(--sm-ease);
+}
+
+/* Room 01, 03, 05 (odd): slide RIGHT → LEFT */
+#rooms-section .room-band[data-sm-dir="rtl"] .room-band-grid > .room-band-media {
+  transform: translate3d(72px, 0, 0);
+  clip-path: inset(0 0 0 14% round 22px);
+}
+#rooms-section .room-band[data-sm-dir="rtl"] .room-band-grid > div:last-child {
+  transform: translate3d(56px, 0, 0);
+}
+
+/* Room 02, 04 (even): slide LEFT → RIGHT */
+#rooms-section .room-band[data-sm-dir="ltr"] .room-band-grid > .room-band-media {
+  transform: translate3d(-72px, 0, 0);
+  clip-path: inset(0 14% 0 0 round 22px);
+}
+#rooms-section .room-band[data-sm-dir="ltr"] .room-band-grid > div:last-child {
+  transform: translate3d(-56px, 0, 0);
+}
+
+/* Subtle image zoom-out settle */
+#rooms-section .room-band .room-band-media img {
+  transform: scale(1.08);
+  transition: transform 1280ms var(--sm-ease);
+}
+
+/* Staggered text inside each room band */
+#rooms-section .room-band .room-kicker,
+#rooms-section .room-band h3,
+#rooms-section .room-band p.room-desc,
+#rooms-section .room-band .room-specs-row .room-spec,
+#rooms-section .room-band .room-band-btn {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: transform 760ms var(--sm-ease), opacity 640ms var(--sm-silk);
+}
+
+/* Active (entered viewport) state */
+#rooms-section .room-band.is-sm-in .room-band-grid > .room-band-media,
+#rooms-section .room-band.is-sm-in .room-band-grid > div:last-child {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0 0 round 22px);
+}
+
+#rooms-section .room-band.is-sm-in .room-band-media img {
+  transform: scale(1);
+}
+
+#rooms-section .room-band.is-sm-in .room-kicker { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 80ms; }
+#rooms-section .room-band.is-sm-in h3 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 160ms; }
+#rooms-section .room-band.is-sm-in p.room-desc { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 240ms; }
+#rooms-section .room-band.is-sm-in .room-specs-row .room-spec { opacity: 1; transform: translate3d(0, 0, 0); }
+#rooms-section .room-band.is-sm-in .room-specs-row .room-spec:nth-child(1) { transition-delay: 280ms; }
+#rooms-section .room-band.is-sm-in .room-specs-row .room-spec:nth-child(2) { transition-delay: 340ms; }
+#rooms-section .room-band.is-sm-in .room-specs-row .room-spec:nth-child(3) { transition-delay: 400ms; }
+#rooms-section .room-band.is-sm-in .room-specs-row .room-spec:nth-child(4) { transition-delay: 460ms; }
+#rooms-section .room-band.is-sm-in .room-band-btn { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 520ms; }
+
+/* ── 2. FACILITIES — WORD-BY-WORD BLUR-TO-SHARP & LINE REVEAL ── */
+.sm-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 26px, 0);
+  transition:
+    transform 820ms var(--sm-ease),
+    opacity 680ms var(--sm-silk),
+    filter 820ms var(--sm-silk);
+  transition-delay: calc(var(--wi, 0) * 68ms);
+}
+
+.is-sm-in .sm-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.sm-line {
+  display: inline;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 720ms var(--sm-silk),
+    filter 720ms var(--sm-silk),
+    transform 760ms var(--sm-ease);
+  transition-delay: calc(180ms + var(--li, 0) * 90ms);
+}
+
+.is-sm-in .sm-line {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered subtle entrance on facility poster cards (preserves 3D flip completely!) */
+#facilities-section .fac-card {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.96);
+  transition: opacity 720ms var(--sm-silk), transform 820ms var(--sm-ease);
+  transition-delay: var(--sm-delay, 0ms);
+}
+
+#facilities-section.is-sm-in .fac-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Keep hover lift snappy once revealed */
+#facilities-section.is-sm-in .fac-card:not(.is-flipped):hover {
+  transform: translate3d(0, -8px, 0);
+  transition-delay: 0ms;
+}
+
+/* ── 3. AMENITIES — LETTER-BY-LETTER REVEAL & CLIPPING ──── */
+.sm-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 22px, 0) rotate(2deg);
+  transition:
+    opacity 620ms var(--sm-silk),
+    filter 640ms var(--sm-silk),
+    transform 740ms var(--sm-ease);
+  transition-delay: calc(var(--ci, 0) * 34ms);
+  will-change: transform, opacity, filter;
+}
+
+.is-sm-in .sm-char {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* Smooth clip-path poster entrance for amenity cards (separate keyframe so inline 3D ring transform stays intact) */
+@keyframes sm-amen-clip-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 18px);
+    filter: brightness(0.9);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+    filter: brightness(1);
+  }
+}
+
+.amen-page .amen-card {
+  animation: sm-amen-clip-in 900ms var(--sm-ease) both;
+  animation-delay: calc(var(--card-i, 0) * 60ms + 120ms);
+}
+
+/* Smooth line-by-line fade on active amenity note */
+.amen-active-note.is-note-swap {
+  animation: sm-note-rise 480ms var(--sm-ease) both;
+}
+
+@keyframes sm-note-rise {
+  from { opacity: 0; filter: blur(4px); transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+}
+
+/* ── 4. HERO / ABOUT / GALLERY / CONTACT SECTIONS ───────── */
+.sm-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.95);
+  transition: opacity 780ms var(--sm-silk), transform 920ms var(--sm-ease);
+  transition-delay: var(--sm-delay, 0ms);
+}
+
+.sm-reveal-scale.is-sm-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth clip-reveal for gallery photography in experiences.html */
+.photo-tile,
+.strip-card {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.96);
+  clip-path: inset(10% 0 0 0 round 18px);
+  transition:
+    opacity 760ms var(--sm-silk),
+    transform 880ms var(--sm-ease),
+    clip-path 920ms var(--sm-ease);
+  transition-delay: var(--sm-delay, 0ms);
+}
+
+.photo-tile.is-sm-in,
+.strip-card.is-sm-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+/* Contact / Footer smooth reveal */
+.rooms-footer h3,
+.rooms-footer .rooms-footer-links a,
+.rooms-footer .resort-info-item,
+.closing-horizon h2,
+.closing-horizon p,
+.closing-horizon .closing-actions a,
+.wc-card {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 760ms var(--sm-silk), transform 880ms var(--sm-ease);
+  transition-delay: var(--sm-delay, 0ms);
+}
+
+.rooms-footer.is-sm-in h3,
+.rooms-footer.is-sm-in .rooms-footer-links a,
+.rooms-footer.is-sm-in .resort-info-item,
+.closing-horizon.is-sm-in h2,
+.closing-horizon.is-sm-in p,
+.closing-horizon.is-sm-in .closing-actions a,
+.wc-card.is-sm-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero subtle entrance on about.html & experiences.html */
+@keyframes sm-hero-bg-settle {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+
+.about-hero .hero-bg,
+.exp-hero .exp-hero-bg {
+  animation: sm-hero-bg-settle 1600ms var(--sm-ease) both;
+}
+
+/* Boutique brass hairline page-entry shimmer on subpages (never index.html hero) */
+.lb-page-sheen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1200;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(138, 109, 59, 0.2), #d7bd8e, #f6f3ec, #d7bd8e);
+  box-shadow: 0 2px 18px rgba(215, 189, 142, 0.65);
+  will-change: transform, opacity;
+}
+
+/* Rooms bridge line center-out transform origin for scrubbed GSAP draw */
+#rooms-section .rooms-bridge-line {
+  transform-origin: center center;
+}
+
+/* Subtle brass hairline glow sweep on footer top */
+.rooms-footer,
+.wc-footer {
+  position: relative;
+}
+
+/* ── Coordinated Section Atmosphere (BG + Font + Text + Image) ── */
+.room-band,
+#facilities-section,
+.pool-section,
+.twilight-section,
+.play-section,
+.story-section,
+.wc-section,
+.closing-horizon {
+  position: relative;
+}
+
+.room-band:not(.lb-spotlight-host)::after,
+.pool-section:not(.lb-spotlight-host)::after,
+.play-section:not(.lb-spotlight-host)::after,
+.wc-section:not(.lb-spotlight-host)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--sm-bg-bloom, 0);
+  background: radial-gradient(ellipse 72% 52% at 50% 42%, rgba(215, 189, 142, 0.12), transparent 68%);
+  will-change: opacity;
+}
+
+.room-band--dark.lb-spotlight-host,
+#facilities-section.lb-spotlight-host {
+  box-shadow: inset 0 0 140px rgba(215, 189, 142, calc(var(--sm-bg-bloom, 0) * 0.11));
+}
+
+html[data-theme="night"] .room-band:not(.lb-spotlight-host)::after,
+html[data-theme="night"] .pool-section:not(.lb-spotlight-host)::after,
+html[data-theme="night"] .play-section:not(.lb-spotlight-host)::after,
+html[data-theme="night"] .wc-section:not(.lb-spotlight-host)::after {
+  background: radial-gradient(ellipse 68% 50% at 50% 40%, rgba(215, 189, 142, 0.14), rgba(20, 48, 92, 0.12) 48%, transparent 72%);
+}
+
+/* Ensure inner content always stays cleanly above atmospheric glow layer */
+.room-band > *,
+#facilities-section > *:not(.fac-bamboo-stage):not(.fac-transition-mist),
+.pool-section > *:not(.bg-watermark),
+.play-section > *:not(.bg-watermark),
+.wc-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile refinements: zero text overlap across every page (360px → 720px) */
+@media (max-width: 720px) {
+  #rooms-section .room-band[data-sm-dir="rtl"] .room-band-grid > .room-band-media,
+  #rooms-section .room-band[data-sm-dir="rtl"] .room-band-grid > div:last-child {
+    transform: translate3d(28px, 0, 0);
+  }
+  #rooms-section .room-band[data-sm-dir="ltr"] .room-band-grid > .room-band-media,
+  #rooms-section .room-band[data-sm-dir="ltr"] .room-band-grid > div:last-child {
+    transform: translate3d(-28px, 0, 0);
+  }
+
+  /* Prevent wrapped cursive/serif headings from overlapping vertically on narrow phones */
+  .room-band h3 {
+    line-height: 1.2 !important;
+    font-size: clamp(32px, 9.2vw, 44px) !important;
+    overflow-wrap: break-word;
+  }
+  .rm-title-word {
+    margin-bottom: 0 !important;
+    padding: 0.05em 0.06em 0.08em 0 !important;
+    white-space: normal !important;
+  }
+  .room-band p.room-desc {
+    font-size: clamp(16px, 4.1vw, 18px) !important;
+    line-height: 1.65 !important;
+    margin-top: 12px !important;
+  }
+  .room-specs-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 14px !important;
+  }
+  .room-spec strong {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  .room-band-grid {
+    gap: 24px !important;
+    padding-inline: 18px !important;
+  }
+  .room-band {
+    padding-block: 64px !important;
+  }
+
+  /* Keep giant background watermarks ultra-subtle on mobile so text stays sharp */
+  .room-band-watermark,
+  .story-watermark,
+  .pool-watermark,
+  .play-watermark,
+  .vm-watermark {
+    opacity: 0.045 !important;
+  }
+
+  /* Safe heading line-heights across About, Pool & Play, and Facilities */
+  .story-section h2,
+  .pool-section h2,
+  .play-section h2,
+  .twilight-section h2,
+  .vm-heading,
+  .fac-title,
+  .closing-horizon h2 {
+    line-height: 1.14 !important;
+    overflow-wrap: break-word;
+  }
+  .mask-line {
+    padding-block: 0.04em 0.1em !important;
+    margin-bottom: 0 !important;
+  }
+  .fac-header {
+    padding-inline: 18px !important;
+    gap: 18px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .fac-toolbar {
+    width: 100%;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  .fac-sub {
+    font-size: 15.5px !important;
+    line-height: 1.6 !important;
+  }
+  .rooms-footer {
+    padding: 64px 20px 88px !important;
+  }
+  .rooms-footer-links {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  .rooms-footer-links a {
+    font-size: 10px !important;
+    padding: 10px 14px !important;
+  }
+  .lb-float-bar {
+    gap: 2px !important;
+    padding: 4px !important;
+    max-width: 96vw !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lb-float-bar::-webkit-scrollbar { display: none; }
+}
+
+/* ── NATURAL LIVING BAMBOO WIND SWAY (GSAP + ScrollTrigger) ── */
+/* Root-anchored origin; live organic gusts & Lenis scroll velocity bending
+   are driven by GSAP + ScrollTrigger in scroll-motion.js (no CSS conflict). */
+.rooms-bamboo video,
+.fac-bamboo video,
+.bamboo-side video,
+.amen-bamboo video {
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+/* Full accessibility: instant visibility with prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .rooms-bamboo video,
+  .fac-bamboo video,
+  .bamboo-side video,
+  .amen-bamboo video {
+    animation: none !important;
+  }
+  #rooms-section .room-band .room-band-grid > .room-band-media,
+  #rooms-section .room-band .room-band-grid > div:last-child,
+  #rooms-section .room-band .room-band-media img,
+  #rooms-section .room-band .room-kicker,
+  #rooms-section .room-band h3,
+  #rooms-section .room-band p.room-desc,
+  #rooms-section .room-band .room-specs-row .room-spec,
+  #rooms-section .room-band .room-band-btn,
+  .sm-word,
+  .sm-line,
+  .sm-char,
+  #facilities-section .fac-card,
+  .photo-tile,
+  .strip-card,
+  .sm-reveal-scale,
+  .rooms-footer h3,
+  .rooms-footer .rooms-footer-links a,
+  .rooms-footer .resort-info-item,
+  .closing-horizon h2,
+  .closing-horizon p,
+  .closing-horizon .closing-actions a,
+  .wc-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .amen-page .amen-card,
+  .about-hero .hero-bg,
+  .exp-hero .exp-hero-bg {
+    animation: none !important;
+  }
+}

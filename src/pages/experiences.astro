@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06265c" />
   <title>Pool &amp; Playing Zone — Le Bay Beach Resort</title>
-  <link rel="stylesheet" href="assets/theme/night-theme.css" />
-  <link rel="stylesheet" href="assets/theme/interactions.css" />
-  <link rel="stylesheet" href="assets/vendor/lenis.css" />
-  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
-  <script src="assets/theme/night-theme.js"></script>
-  <script src="assets/theme/interactions.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/theme/motion-engine.js" defer></script>
-  <script src="assets/theme/scroll-motion.js" defer></script>
-  <script src="assets/theme/premium-motion.js" defer></script>
-  <style>
+  <link rel="stylesheet" href="/assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="/assets/theme/interactions.css" />
+  <link rel="stylesheet" href="/assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="/assets/theme/scroll-motion.css" />
+  <script is:inline src="/assets/theme/night-theme.js"></script>
+  <script is:inline src="/assets/theme/interactions.js" defer></script>
+  <script is:inline src="/assets/vendor/lenis.min.js" defer></script>
+  <script is:inline src="/assets/vendor/gsap.min.js" defer></script>
+  <script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script is:inline src="/assets/theme/motion-engine.js" defer></script>
+  <script is:inline src="/assets/theme/scroll-motion.js" defer></script>
+  <script is:inline src="/assets/theme/premium-motion.js" defer></script>
+  <style is:global>
     :root {
       color-scheme: light;
       --color-ink: #082553;
@@ -34,13 +34,13 @@
 
     @font-face {
       font-family: "Gate Script";
-      src: url("assets/gate/script.woff2") format("woff2");
+      src: url("/assets/gate/script.woff2") format("woff2");
       font-display: swap;
     }
 
     @font-face {
       font-family: "Gate Caps";
-      src: url("assets/gate/caps.woff2") format("woff2");
+      src: url("/assets/gate/caps.woff2") format("woff2");
       font-weight: 600;
       font-display: swap;
     }
@@ -372,7 +372,7 @@
       inset: -8% 0;
       background:
         linear-gradient(180deg, rgba(4, 18, 39, 0.46) 0%, rgba(4, 18, 39, 0.28) 44%, rgba(4, 18, 39, 0.62) 100%),
-        url("assets/experiences/pool/pool-3.jpg") center / cover no-repeat;
+        url("/assets/experiences/pool/pool-3.jpg") center / cover no-repeat;
       will-change: transform;
     }
     .exp-hero-clouds {
@@ -994,19 +994,19 @@
       .scroll-progress { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
+  <link rel="stylesheet" href="/assets/theme/premium-motion.css" />
 </head>
 <body>
   <!-- Cloud-parting entry curtain -->
   <div class="cloud-entry" id="cloud-entry" aria-hidden="true">
-    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video>
   </div>
 
   <!-- Outgoing cloud transition -->
   <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
-    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
     <div class="cloud-transition-label">
       <div>
         <small>RETURNING</small>
@@ -1020,26 +1020,26 @@
   <!-- Bamboo framing pinned to bottom-left and bottom-right -->
   <div class="bamboo-stage" aria-hidden="true">
     <div class="bamboo-side bamboo-side--left" id="bamboo-left">
-      <video class="bamboo-video ambient-media" src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      <video class="bamboo-video ambient-media" src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
     </div>
     <div class="bamboo-side bamboo-side--right" id="bamboo-right">
-      <video class="bamboo-video ambient-media" src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+      <video class="bamboo-video ambient-media" src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
     </div>
   </div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Le Bay Beach Resort, Pool and Playing Zone">
       <span class="brand-logo-slot" aria-hidden="true">
-        <img src="assets/loader/figma-frame-transparent.png" alt="" />
+        <img src="/assets/loader/figma-frame-transparent.png" alt="" />
       </span>
       <span class="brand-name">Le Bay Beach Resort</span>
     </a>
     <nav class="section-nav" aria-label="Pool and Playing Zone">
-      <a class="return-link" href="index.html#gate" data-cloud-link data-cloud-title="Le Bay Gate" aria-label="Return to the opening gate">
+      <a class="return-link" href="/#gate" data-cloud-link data-cloud-title="Le Bay Gate" aria-label="Return to the opening gate">
         <span class="return-full" aria-hidden="true">&larr; GATE</span>
         <span class="return-compact" aria-hidden="true">&larr;</span>
       </a>
-      <a href="about.html" data-cloud-link data-cloud-title="About Us">ABOUT</a>
+      <a href="/about" data-cloud-link data-cloud-title="About Us">ABOUT</a>
       <a href="#pool">POOL</a>
       <a href="#play">PLAY</a>
       <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause ambient motion" data-paused="false">
@@ -1058,7 +1058,7 @@
     <!-- Hero featuring real daylight Le Bay swimming pool -->
     <section class="exp-hero" id="top" aria-labelledby="page-title">
       <div class="exp-hero-bg" aria-hidden="true"></div>
-      <video class="exp-hero-clouds ambient-media" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video class="exp-hero-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="hero-copy">
         <p class="hero-eyebrow">LE BAY BEACH RESORT</p>
         <h1 id="page-title">
@@ -1096,11 +1096,11 @@
         </div>
 
         <div class="pool-visuals scroll-reveal">
-          <div class="arch-frame" data-lightbox-src="assets/experiences/pool/pool-3.jpg" data-lightbox-title="Daylight Le Bay Pool" data-lightbox-meta="SWIMMING POOL · DAY VIEW">
-            <img src="assets/experiences/pool/pool-3.jpg" alt="Daylight view of the Le Bay tiled swimming pool surrounded by lush green bamboo" />
+          <div class="arch-frame" data-lightbox-src="/assets/experiences/pool/pool-3.jpg" data-lightbox-title="Daylight Le Bay Pool" data-lightbox-meta="SWIMMING POOL · DAY VIEW">
+            <img src="/assets/experiences/pool/pool-3.jpg" alt="Daylight view of the Le Bay tiled swimming pool surrounded by lush green bamboo" />
           </div>
-          <div class="pool-inset" data-lightbox-src="assets/experiences/pool/pool-1.jpg" data-lightbox-title="Stone Cascade Waterfall" data-lightbox-meta="SWIMMING POOL · NIGHT VIEW">
-            <img src="assets/experiences/pool/pool-1.jpg" alt="Stone waterfall pouring into the illuminated blue Le Bay swimming pool at night" />
+          <div class="pool-inset" data-lightbox-src="/assets/experiences/pool/pool-1.jpg" data-lightbox-title="Stone Cascade Waterfall" data-lightbox-meta="SWIMMING POOL · NIGHT VIEW">
+            <img src="/assets/experiences/pool/pool-1.jpg" alt="Stone waterfall pouring into the illuminated blue Le Bay swimming pool at night" />
           </div>
           <div class="pool-inset-badge" aria-hidden="true">
             <strong>Le Bay</strong>
@@ -1133,23 +1133,23 @@
         </div>
 
         <div class="mood-stage scroll-reveal" id="pool-stage">
-          <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="assets/experiences/pool/pool-video.mp4" poster="assets/experiences/pool/pool-2.jpg" autoplay muted loop playsinline controls preload="auto"></video>
-          <img class="stage-media" data-stage-item="night" src="assets/experiences/pool/pool-2.jpg" alt="Night view of the glowing blue Le Bay tiled swimming pool" />
-          <img class="stage-media" data-stage-item="waterfall" src="assets/experiences/pool/pool-1.jpg" alt="Illuminated stone waterfall flowing into the pool at night" />
-          <img class="stage-media" data-stage-item="day" src="assets/experiences/pool/pool-3.jpg" alt="Sunlit daytime view of the Le Bay swimming pool lined with bamboo" />
+          <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="/assets/experiences/pool/pool-video.mp4" poster="/assets/experiences/pool/pool-2.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+          <img class="stage-media" data-stage-item="night" src="/assets/experiences/pool/pool-2.jpg" alt="Night view of the glowing blue Le Bay tiled swimming pool" />
+          <img class="stage-media" data-stage-item="waterfall" src="/assets/experiences/pool/pool-1.jpg" alt="Illuminated stone waterfall flowing into the pool at night" />
+          <img class="stage-media" data-stage-item="day" src="/assets/experiences/pool/pool-3.jpg" alt="Sunlit daytime view of the Le Bay swimming pool lined with bamboo" />
         </div>
 
         <div class="pool-strip scroll-reveal">
           <button type="button" class="strip-card" data-jump-stage="day">
-            <img src="assets/experiences/pool/pool-3.jpg" alt="Daylight bamboo-lined pool" />
+            <img src="/assets/experiences/pool/pool-3.jpg" alt="Daylight bamboo-lined pool" />
             <span class="strip-caption">DAYLIGHT POOL</span>
           </button>
           <button type="button" class="strip-card" data-jump-stage="night">
-            <img src="assets/experiences/pool/pool-2.jpg" alt="Night illuminated Le Bay pool" />
+            <img src="/assets/experiences/pool/pool-2.jpg" alt="Night illuminated Le Bay pool" />
             <span class="strip-caption">NIGHT ILLUMINATION</span>
           </button>
           <button type="button" class="strip-card" data-jump-stage="waterfall">
-            <img src="assets/experiences/pool/pool-1.jpg" alt="Stone cascade waterfall at night" />
+            <img src="/assets/experiences/pool/pool-1.jpg" alt="Stone cascade waterfall at night" />
             <span class="strip-caption">WATERFALL CASCADE</span>
           </button>
         </div>
@@ -1191,7 +1191,7 @@
 
       <!-- Real Playing Zone Video Tour -->
       <div class="play-video-card scroll-reveal">
-        <video src="assets/experiences/play/play-video.mp4" poster="assets/experiences/play/play-3.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+        <video src="/assets/experiences/play/play-video.mp4" poster="/assets/experiences/play/play-3.jpg" autoplay muted loop playsinline controls preload="auto"></video>
         <div class="video-meta-bar">
           <strong>Playing Zone Walkthrough</strong>
           <span>BILLIARDS &middot; FOOSBALL &middot; CARROM &middot; LANTERN PAVILION</span>
@@ -1202,8 +1202,8 @@
       <div class="arenas-split">
         <article class="arena-card arena-card--outdoor scroll-reveal">
           <span class="arena-num" aria-hidden="true">01</span>
-          <div class="arena-photo" data-lightbox-src="assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · DAY VIEW">
-            <img src="assets/experiences/play/play-1.jpg" alt="Daylight billiards table with racked balls looking out to tropical greenery" />
+          <div class="arena-photo" data-lightbox-src="/assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · DAY VIEW">
+            <img src="/assets/experiences/play/play-1.jpg" alt="Daylight billiards table with racked balls looking out to tropical greenery" />
           </div>
           <div class="section-kicker-row">
             <p class="section-kicker">DAYTIME PAVILION</p>
@@ -1221,8 +1221,8 @@
 
         <article class="arena-card arena-card--indoor is-dark scroll-reveal">
           <span class="arena-num" aria-hidden="true">02</span>
-          <div class="arena-photo" data-lightbox-src="assets/experiences/play/play-3.jpg" data-lightbox-title="Lantern-Lit Games Lounge" data-lightbox-meta="PLAYING ZONE · EVENING VIEW">
-            <img src="assets/experiences/play/play-3.jpg" alt="Warm evening games pavilion with red lanterns, foosball, billiards, and blue pool lights outside" />
+          <div class="arena-photo" data-lightbox-src="/assets/experiences/play/play-3.jpg" data-lightbox-title="Lantern-Lit Games Lounge" data-lightbox-meta="PLAYING ZONE · EVENING VIEW">
+            <img src="/assets/experiences/play/play-3.jpg" alt="Warm evening games pavilion with red lanterns, foosball, billiards, and blue pool lights outside" />
           </div>
           <div class="section-kicker-row">
             <p class="section-kicker">EVENING LOUNGE</p>
@@ -1253,8 +1253,8 @@
 
         <div class="photo-grid" id="photo-grid">
           <article class="photo-tile" data-category="billiards">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
-              <img src="assets/experiences/play/play-1.jpg" alt="Racked billiards table in daylight looking toward foosball and garden plants" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
+              <img src="/assets/experiences/play/play-1.jpg" alt="Racked billiards table in daylight looking toward foosball and garden plants" />
               <div class="photo-tile-body">
                 <p class="photo-meta">BILLIARDS &middot; DAYLIGHT</p>
                 <h4>Classic Pool Table</h4>
@@ -1264,8 +1264,8 @@
           </article>
 
           <article class="photo-tile" data-category="foosball">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-2.jpg" data-lightbox-title="Pavilion Foosball" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
-              <img src="assets/experiences/play/play-2.jpg" alt="Foosball table aligned with the billiards table in the daytime pavilion" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-2.jpg" data-lightbox-title="Pavilion Foosball" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
+              <img src="/assets/experiences/play/play-2.jpg" alt="Foosball table aligned with the billiards table in the daytime pavilion" />
               <div class="photo-tile-body">
                 <p class="photo-meta">FOOSBALL &middot; DAYLIGHT</p>
                 <h4>Foosball Arena</h4>
@@ -1275,8 +1275,8 @@
           </article>
 
           <article class="photo-tile photo-tile--dark" data-category="lounge">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-3.jpg" data-lightbox-title="Evening Games Pavilion" data-lightbox-meta="PLAYING ZONE · LOUNGE">
-              <img src="assets/experiences/play/play-3.jpg" alt="Wide evening view of the brick games pavilion lit with warm glowing lanterns" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-3.jpg" data-lightbox-title="Evening Games Pavilion" data-lightbox-meta="PLAYING ZONE · LOUNGE">
+              <img src="/assets/experiences/play/play-3.jpg" alt="Wide evening view of the brick games pavilion lit with warm glowing lanterns" />
               <div class="photo-tile-body">
                 <p class="photo-meta">LOUNGE &middot; EVENING</p>
                 <h4>Lantern Pavilion</h4>
@@ -1286,8 +1286,8 @@
           </article>
 
           <article class="photo-tile photo-tile--dark" data-category="lounge">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-4.jpg" data-lightbox-title="Carrom Board Corner" data-lightbox-meta="PLAYING ZONE · CARROM">
-              <img src="assets/experiences/play/play-4.jpg" alt="Carrom board arranged in the foreground of the warmly lit playing lounge" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-4.jpg" data-lightbox-title="Carrom Board Corner" data-lightbox-meta="PLAYING ZONE · CARROM">
+              <img src="/assets/experiences/play/play-4.jpg" alt="Carrom board arranged in the foreground of the warmly lit playing lounge" />
               <div class="photo-tile-body">
                 <p class="photo-meta">CARROM &middot; EVENING</p>
                 <h4>Carrom Corner</h4>
@@ -1297,8 +1297,8 @@
           </article>
 
           <article class="photo-tile photo-tile--dark" data-category="billiards">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-5.jpg" data-lightbox-title="Twilight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
-              <img src="assets/experiences/play/play-5.jpg" alt="Billiards table with crossed cues in warm evening light" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-5.jpg" data-lightbox-title="Twilight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS">
+              <img src="/assets/experiences/play/play-5.jpg" alt="Billiards table with crossed cues in warm evening light" />
               <div class="photo-tile-body">
                 <p class="photo-meta">BILLIARDS &middot; EVENING</p>
                 <h4>Night Cue Sessions</h4>
@@ -1308,8 +1308,8 @@
           </article>
 
           <article class="photo-tile photo-tile--dark" data-category="foosball">
-            <button type="button" class="photo-tile-btn" data-lightbox-src="assets/experiences/play/play-6.jpg" data-lightbox-title="Night Foosball Match" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
-              <img src="assets/experiences/play/play-6.jpg" alt="Close view of the foosball table inside the glowing brick evening lounge" />
+            <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-6.jpg" data-lightbox-title="Night Foosball Match" data-lightbox-meta="PLAYING ZONE · FOOSBALL">
+              <img src="/assets/experiences/play/play-6.jpg" alt="Close view of the foosball table inside the glowing brick evening lounge" />
               <div class="photo-tile-body">
                 <p class="photo-meta">FOOSBALL &middot; EVENING</p>
                 <h4>Evening Foosball</h4>
@@ -1323,13 +1323,13 @@
 
     <!-- Closing Cloud Horizon -->
     <section class="closing-horizon" aria-labelledby="closing-title">
-      <video class="closing-clouds ambient-media" src="assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video class="closing-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="closing-inner scroll-reveal">
         <p class="section-kicker">LE BAY BEACH RESORT</p>
         <h2 id="closing-title">See You by the Bay</h2>
         <div class="closing-actions">
-          <a href="about.html" data-cloud-link data-cloud-title="About Us">OUR STORY &amp; VISION</a>
-          <a class="closing-secondary" href="index.html#gate" data-cloud-link data-cloud-title="Le Bay Gate">&larr; RETURN TO GATE</a>
+          <a href="/about" data-cloud-link data-cloud-title="About Us">OUR STORY &amp; VISION</a>
+          <a class="closing-secondary" href="/#gate" data-cloud-link data-cloud-title="Le Bay Gate">&larr; RETURN TO GATE</a>
         </div>
       </div>
     </section>
@@ -1349,7 +1349,7 @@
     </div>
   </dialog>
 
-  <script>
+  <script is:inline>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const cloudEntry = document.getElementById('cloud-entry');
     const cloudEntryVideos = Array.from(cloudEntry.querySelectorAll('video'));
