@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Le Bay Beach Resort</title>
-  <link rel="stylesheet" href="/assets/rooms/rooms.css" />
-  <link rel="stylesheet" href="/assets/facilities/facilities.css" />
-  <link rel="stylesheet" href="/assets/theme/night-theme.css" />
-  <link rel="stylesheet" href="/assets/theme/interactions.css" />
-  <link rel="stylesheet" href="/assets/vendor/lenis.css" />
-  <link rel="stylesheet" href="/assets/theme/scroll-motion.css" />
-  <script is:inline src="/assets/theme/night-theme.js"></script>
-  <script is:inline src="/assets/theme/interactions.js" defer></script>
-  <script is:inline src="/assets/vendor/lenis.min.js" defer></script>
-  <script is:inline src="/assets/vendor/gsap.min.js" defer></script>
-  <script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script is:inline src="/assets/theme/motion-engine.js" defer></script>
-  <script is:inline src="/assets/theme/scroll-motion.js" defer></script>
-  <script is:inline src="/assets/theme/premium-motion.js" defer></script>
+  <link rel="stylesheet" href="assets/rooms/rooms.css" />
+  <link rel="stylesheet" href="assets/facilities/facilities.css" />
+  <link rel="stylesheet" href="assets/theme/night-theme.css" />
+  <link rel="stylesheet" href="assets/theme/interactions.css" />
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/theme/scroll-motion.css" />
+  <script is:inline src="assets/theme/night-theme.js"></script>
+  <script is:inline src="assets/theme/interactions.js" defer></script>
+  <script is:inline src="assets/vendor/lenis.min.js" defer></script>
+  <script is:inline src="assets/vendor/gsap.min.js" defer></script>
+  <script is:inline src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script is:inline src="assets/theme/motion-engine.js" defer></script>
+  <script is:inline src="assets/theme/scroll-motion.js" defer></script>
+  <script is:inline src="assets/theme/premium-motion.js" defer></script>
   <style is:global>
     @font-face {
       font-family: "Gate Script";
@@ -853,7 +853,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/assets/theme/premium-motion.css" />
+  <link rel="stylesheet" href="assets/theme/premium-motion.css" />
 </head>
 <body>
 
@@ -870,7 +870,7 @@
       <div id="scene">
         <video
           id="sea"
-          src="/assets/sunrise/sea.mp4"
+          src="assets/sunrise/sea.mp4"
           poster="/assets/sunrise/beach.jpg"
           autoplay
           muted
@@ -879,7 +879,7 @@
           preload="metadata"
           aria-hidden="true"
         ></video>
-        <img id="night-sky" src="/assets/sunrise/night.jpg" alt="" />
+        <img id="night-sky" src="assets/sunrise/night.jpg" alt="" />
         <div id="dusk" class="scene-layer"></div>
         <div id="day" class="scene-layer"></div>
         <svg viewBox="0 0 1920 820" aria-hidden="true">
@@ -926,7 +926,7 @@
       <div id="night-hero-scene" aria-hidden="true">
         <video
           id="night-sea"
-          src="/assets/night/sea.mp4"
+          src="assets/night/sea.mp4"
           poster="/assets/night/sky.jpg"
           muted
           loop
@@ -956,17 +956,17 @@
           <defs><clipPath id="night-above"><rect width="1920" height="419" /></clipPath></defs>
           <g clip-path="url(#night-above)">
             <g id="moon-disc" transform="translate(1036 466)">
-              <image href="/assets/night/moon.png" x="-46" y="-46" width="92" height="92" />
+              <image href="assets/night/moon.png" x="-46" y="-46" width="92" height="92" />
             </g>
           </g>
         </svg>
       </div>
       <canvas id="gate-canvas" aria-label="Resort gate opening onto a tree-lined path"></canvas>
-      <img id="gate-still" src="/assets/gate/front.jpg" alt="Resort entrance" />
-      <img id="gate-still-night" src="/assets/night/gate-front.jpg" alt="" aria-hidden="true" style="display:none" />
-      <img id="gate-lit-night" src="/assets/night/gate-lit.jpg" alt="" aria-hidden="true" style="display:none" />
-      <img id="gate-door-night" src="/assets/night/gate-doors.jpg" alt="" aria-hidden="true" style="display:none" />
-      <img id="gate-door-texture" src="/assets/gate/doors.jpg" alt="" aria-hidden="true" />
+      <img id="gate-still" src="assets/gate/front.jpg" alt="Resort entrance" />
+      <img id="gate-still-night" src="assets/night/gate-front.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-lit-night" src="assets/night/gate-lit.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-door-night" src="assets/night/gate-doors.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-door-texture" src="assets/gate/doors.jpg" alt="" aria-hidden="true" />
       <h1 id="gate-title">
         <span>Le Bay</span>
         <small>BEACH RESORT</small>
@@ -983,7 +983,7 @@
   </main>
 
   <!-- Ambient Beach Waves Audio (Auto-plays softly on both Sunrise & Moonrise hero, no button) -->
-  <audio id="beach-audio" src="/assets/audio/beach-waves.mp3" autoplay loop preload="auto" playsinline></audio>
+  <audio id="beach-audio" src="assets/audio/beach-waves.mp3" autoplay loop preload="auto" playsinline></audio>
 
   <!-- ═══════════════════════════════════════════════════════
        ROOMS & SUITES (revealed seamlessly on scroll after gate)
@@ -1009,10 +1009,10 @@
       <!-- Bamboo framing in bottom corners (scroll-linked transition asset) -->
       <div class="rooms-bamboo-stage" aria-hidden="true">
         <div class="rooms-bamboo rooms-bamboo--left">
-          <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+          <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
         </div>
         <div class="rooms-bamboo rooms-bamboo--right">
-          <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+          <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
         </div>
       </div>
 
@@ -1021,7 +1021,7 @@
         <span class="lantern-cord" aria-hidden="true"></span>
         <span class="lantern-body-wrap">
           <span class="lantern-halo" aria-hidden="true"></span>
-          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+          <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
           <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </span>
       </button>
@@ -1030,7 +1030,7 @@
         <span class="lantern-cord" aria-hidden="true"></span>
         <span class="lantern-body-wrap">
           <span class="lantern-halo" aria-hidden="true"></span>
-          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+          <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
           <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </span>
         <span class="lantern-hint" aria-hidden="true">TAP TO GLOW</span>
@@ -1091,7 +1091,7 @@
           <span class="lantern-cord" aria-hidden="true"></span>
           <span class="lantern-body-wrap">
             <span class="lantern-halo" aria-hidden="true"></span>
-            <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+            <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
             <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </span>
         </button>
@@ -1101,7 +1101,7 @@
         <span class="room-band-watermark" aria-hidden="true">01</span>
         <div class="room-band-grid">
           <div class="room-band-media" data-open-room="0" role="button" tabindex="0" aria-label="View Deluxe Room photos and video">
-            <img src="/assets/rooms/deluxe/3.jpg" data-day="/assets/rooms/deluxe/3.jpg" data-night="/assets/rooms/deluxe/1.jpg" alt="Deluxe Room at Le Bay Beach Resort" loading="lazy" />
+            <img src="assets/rooms/deluxe/3.jpg" data-day="/assets/rooms/deluxe/3.jpg" data-night="/assets/rooms/deluxe/1.jpg" alt="Deluxe Room at Le Bay Beach Resort" loading="lazy" />
           </div>
           <div>
             <p class="room-kicker">ROOM 01 / 05</p>
@@ -1123,7 +1123,7 @@
         <span class="room-band-watermark" aria-hidden="true">02</span>
         <div class="room-band-grid">
           <div class="room-band-media" data-open-room="1" role="button" tabindex="0" aria-label="View Superior Family Sea View Room photos and video">
-            <img src="/assets/rooms/superior-sea/3.jpg" data-day="/assets/rooms/superior-sea/3.jpg" data-night="/assets/rooms/superior-sea/1.jpg" alt="Superior Family Sea View Room at Le Bay Beach Resort" loading="lazy" />
+            <img src="assets/rooms/superior-sea/3.jpg" data-day="/assets/rooms/superior-sea/3.jpg" data-night="/assets/rooms/superior-sea/1.jpg" alt="Superior Family Sea View Room at Le Bay Beach Resort" loading="lazy" />
           </div>
           <div>
             <p class="room-kicker">ROOM 02 / 05</p>
@@ -1145,7 +1145,7 @@
         <span class="room-band-watermark" aria-hidden="true">03</span>
         <div class="room-band-grid">
           <div class="room-band-media" data-open-room="2" role="button" tabindex="0" aria-label="View Superior Family Room photos and video">
-            <img src="/assets/rooms/superior/2.jpg" data-day="/assets/rooms/superior/2.jpg" data-night="/assets/rooms/superior/1.jpg" alt="Superior Family Room heritage brick interiors and seating at Le Bay Beach Resort" loading="lazy" />
+            <img src="assets/rooms/superior/2.jpg" data-day="/assets/rooms/superior/2.jpg" data-night="/assets/rooms/superior/1.jpg" alt="Superior Family Room heritage brick interiors and seating at Le Bay Beach Resort" loading="lazy" />
           </div>
           <div>
             <p class="room-kicker">ROOM 03 / 05</p>
@@ -1167,7 +1167,7 @@
         <span class="room-band-watermark" aria-hidden="true">04</span>
         <div class="room-band-grid">
           <div class="room-band-media" data-open-room="3" role="button" tabindex="0" aria-label="View VIP Family Sea View Room photos and video">
-            <img src="/assets/rooms/vip-sea/1.jpg" data-day="/assets/rooms/vip-sea/1.jpg" data-night="/assets/rooms/vip-sea/2.jpg" alt="VIP Family Sea View Room overlooking the ocean" loading="lazy" />
+            <img src="assets/rooms/vip-sea/1.jpg" data-day="/assets/rooms/vip-sea/1.jpg" data-night="/assets/rooms/vip-sea/2.jpg" alt="VIP Family Sea View Room overlooking the ocean" loading="lazy" />
           </div>
           <div>
             <p class="room-kicker">ROOM 04 / 05</p>
@@ -1189,7 +1189,7 @@
         <span class="room-band-watermark" aria-hidden="true">05</span>
         <div class="room-band-grid">
           <div class="room-band-media" data-open-room="4" role="button" tabindex="0" aria-label="View Party Room photos and video">
-            <img src="/assets/rooms/party/1.jpg" data-day="/assets/rooms/party/1.jpg" data-night="/assets/rooms/party/2.jpg" alt="Party Room celebration layout at Le Bay Beach Resort" loading="lazy" />
+            <img src="assets/rooms/party/1.jpg" data-day="/assets/rooms/party/1.jpg" data-night="/assets/rooms/party/2.jpg" alt="Party Room celebration layout at Le Bay Beach Resort" loading="lazy" />
           </div>
           <div>
             <p class="room-kicker">ROOM 05 / 05</p>
@@ -1218,10 +1218,10 @@
     <!-- Bamboo framing in bottom corners -->
     <div class="fac-bamboo-stage" aria-hidden="true">
       <div class="fac-bamboo fac-bamboo--left">
-        <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+        <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
       </div>
       <div class="fac-bamboo fac-bamboo--right">
-        <video src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
+        <video src="assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video>
       </div>
     </div>
 
@@ -1230,7 +1230,7 @@
       <span class="lantern-cord" aria-hidden="true"></span>
       <span class="lantern-body-wrap">
         <span class="lantern-halo" aria-hidden="true"></span>
-        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+        <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
         <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </span>
     </button>
@@ -1238,7 +1238,7 @@
       <span class="lantern-cord" aria-hidden="true"></span>
       <span class="lantern-body-wrap">
         <span class="lantern-halo" aria-hidden="true"></span>
-        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+        <img class="lantern-img" src="assets/rooms/chinese-lantern.png" alt="" />
         <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </span>
     </button>
@@ -1385,29 +1385,29 @@
 
           <!-- SUN (enters 3rd @ 0.8 s) -->
           <div class="sun-group">
-            <img class="layer-halo"       src="/assets/loader/halo.png"       alt="" />
-            <img class="layer-sun-disk"   src="/assets/loader/sun-disk.png"   alt="" />
-            <img class="layer-warm-light" src="/assets/loader/warm-light.png" alt="" />
+            <img class="layer-halo"       src="assets/loader/halo.png"       alt="" />
+            <img class="layer-sun-disk"   src="assets/loader/sun-disk.png"   alt="" />
+            <img class="layer-warm-light" src="assets/loader/warm-light.png" alt="" />
           </div>
 
           <!-- BIRDS (enter last @ 1.6 s, 150 ms stagger) -->
-          <img class="layer-bird-high" src="/assets/loader/bird-high.png" alt="" />
-          <img class="layer-bird-left" src="/assets/loader/bird-left.png" alt="" />
-          <img class="layer-bird-low"  src="/assets/loader/bird-low.png"  alt="" />
+          <img class="layer-bird-high" src="assets/loader/bird-high.png" alt="" />
+          <img class="layer-bird-left" src="assets/loader/bird-left.png" alt="" />
+          <img class="layer-bird-low"  src="assets/loader/bird-low.png"  alt="" />
 
           <!-- PALM TREES (enter 4th @ 1.2 s) -->
-          <img class="layer-palm-trees" src="/assets/loader/palm-trees.png" alt="" />
+          <img class="layer-palm-trees" src="assets/loader/palm-trees.png" alt="" />
 
           <!-- ISLAND GROUND + HOUSE (enter 2nd @ 0.4 s) -->
-          <img class="layer-island-ground" src="/assets/loader/island-ground.png" alt="" />
-          <img class="layer-house"         src="/assets/loader/house.png"         alt="" />
+          <img class="layer-island-ground" src="assets/loader/island-ground.png" alt="" />
+          <img class="layer-house"         src="assets/loader/house.png"         alt="" />
 
           <!-- WAVES (enter 1st @ 0.0 s) — rendered on top -->
-          <img class="layer-wave-crest"   src="/assets/loader/wave-crest.png"   alt="" />
-          <img class="layer-long-swell"   src="/assets/loader/long-swell.png"   alt="" />
-          <img class="layer-left-ripple"  src="/assets/loader/left-ripple.png"  alt="" />
-          <img class="layer-right-ripple" src="/assets/loader/right-ripple.png" alt="" />
-          <img class="layer-outer-ripple" src="/assets/loader/outer-ripple.png" alt="" />
+          <img class="layer-wave-crest"   src="assets/loader/wave-crest.png"   alt="" />
+          <img class="layer-long-swell"   src="assets/loader/long-swell.png"   alt="" />
+          <img class="layer-left-ripple"  src="assets/loader/left-ripple.png"  alt="" />
+          <img class="layer-right-ripple" src="assets/loader/right-ripple.png" alt="" />
+          <img class="layer-outer-ripple" src="assets/loader/outer-ripple.png" alt="" />
 
         </div>
       </div>
@@ -1416,8 +1416,8 @@
 
   <div id="page-transition" aria-hidden="true"></div>
   <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
-    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-front" src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
     <div class="cloud-transition-label">
       <div>
         <small>ENTERING THE GROUNDS</small>
@@ -2059,8 +2059,8 @@
     syncHeroVideos(document.documentElement.getAttribute('data-theme') || 'day');
     window.requestAnimationFrame(animateHeroScroll);
   </script>
-  <script is:inline src="/assets/rooms/rooms.js" defer></script>
-  <script is:inline src="/assets/facilities/facilities.js" defer></script>
+  <script is:inline src="assets/rooms/rooms.js" defer></script>
+  <script is:inline src="assets/facilities/facilities.js" defer></script>
 
 </body>
 </html>
