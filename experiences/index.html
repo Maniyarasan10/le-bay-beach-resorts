@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#06265c"><title>Pool &amp; Playing Zone — Le Bay Beach Resort</title><link rel="stylesheet" href="/assets/theme/night-theme.css"><link rel="stylesheet" href="/assets/theme/interactions.css"><link rel="stylesheet" href="/assets/vendor/lenis.css"><link rel="stylesheet" href="/assets/theme/scroll-motion.css"><script src="/assets/theme/night-theme.js"></script><script src="/assets/theme/interactions.js" defer></script><script src="/assets/vendor/lenis.min.js" defer></script><script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/theme/motion-engine.js" defer></script><script src="/assets/theme/scroll-motion.js" defer></script><script src="/assets/theme/premium-motion.js" defer></script><link rel="stylesheet" href="/assets/theme/premium-motion.css"><link rel="stylesheet" href="/_astro/experiences.8ol84es8.css"></head> <body> <!-- Cloud-parting entry curtain --> <div class="cloud-entry" id="cloud-entry" aria-hidden="true"> <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video> <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto"></video> </div> <!-- Outgoing cloud transition --> <div class="cloud-transition" id="cloud-transition" aria-hidden="true"> <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video> <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video> <div class="cloud-transition-label"> <div> <small>RETURNING</small> <span id="transition-title">Le Bay</span> </div> </div> </div> <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div> <!-- Bamboo framing pinned to bottom-left and bottom-right --> <div class="bamboo-stage" aria-hidden="true"> <div class="bamboo-side bamboo-side--left" id="bamboo-left"> <video class="bamboo-video ambient-media" src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video> </div> <div class="bamboo-side bamboo-side--right" id="bamboo-right"> <video class="bamboo-video ambient-media" src="/assets/bamboo/two-bamboo-natural.webm" autoplay muted loop playsinline preload="auto"></video> </div> </div> <header class="site-header"> <a class="brand" href="#top" aria-label="Le Bay Beach Resort, Pool and Playing Zone"> <span class="brand-logo-slot" aria-hidden="true"> <img src="/assets/loader/figma-frame-transparent.png" alt=""> </span> <span class="brand-name">Le Bay Beach Resort</span> </a> <nav class="section-nav" aria-label="Pool and Playing Zone"> <a class="return-link" href="/#gate" data-cloud-link data-cloud-title="Le Bay Gate" aria-label="Return to the opening gate"> <span class="return-full" aria-hidden="true">&larr; GATE</span> <span class="return-compact" aria-hidden="true">&larr;</span> </a> <a href="/about" data-cloud-link data-cloud-title="About Us">ABOUT</a> <a href="#pool">POOL</a> <a href="#play">PLAY</a> <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause ambient motion" data-paused="false"> <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"> <rect x="2" y="1.5" width="2.8" height="9" rx="0.8"></rect> <rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"></rect> </svg> <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"> <path d="M2.5 1.8l7.5 4.2-7.5 4.2z"></path> </svg> </button> </nav> </header> <main> <!-- Hero featuring real daylight Le Bay swimming pool --> <section class="exp-hero" id="top" aria-labelledby="page-title"> <div class="exp-hero-bg" aria-hidden="true"></div> <video class="exp-hero-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video> <div class="hero-copy"> <p class="hero-eyebrow">LE BAY BEACH RESORT</p> <h1 id="page-title"> <span class="mask-line"><span class="hero-title-anim">Pool &amp; Play</span></span> </h1> <p class="hero-sub">Our signature bamboo-lined swimming pool with stone waterfall cascade, paired with a warm lantern-lit brick games pavilion for billiards, foosball, and carrom.</p> <div class="hero-chips"> <a href="#pool">SWIMMING POOL</a> <a href="#play">PLAYING ZONE</a> </div> </div> <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div> </section> <!-- Section 1: Swimming Pool Overview (Light) --> <section class="pool-section" id="pool" aria-labelledby="pool-title"> <span class="bg-watermark pool-watermark" aria-hidden="true">Serenity</span> <div class="pool-grid"> <div class="pool-copy scroll-reveal"> <div class="section-kicker-row"> <p class="section-kicker">SWIMMING POOL</p> <span class="section-rule" aria-hidden="true"></span> </div> <h2 id="pool-title"> <span class="mask-line"><span>The Pool</span></span> </h2> <p class="editorial-lead scroll-copy" data-scroll-words data-start="8" data-span="36">Framed by tall green bamboo groves and cooling tropical palms, the signature Le Bay swimming pool pairs cobalt mosaic tiling with a soothing stone cascade waterfall. Enjoy bright sunlit swims all day, then watch the basin come alive in glowing midnight blue after dusk.</p> <div class="amenity-pills"> <span class="amenity-pill">Signature Le Bay Pool</span> <span class="amenity-pill">Stone Waterfall</span> <span class="amenity-pill">Bamboo Privacy</span> <span class="amenity-pill">Night Lighting</span> </div> <p class="pool-stamp">DAYLIGHT &amp; ILLUMINATED NIGHT SWIMS</p> </div> <div class="pool-visuals scroll-reveal"> <div class="arch-frame" data-lightbox-src="/assets/experiences/pool/pool-3.jpg" data-lightbox-title="Daylight Le Bay Pool" data-lightbox-meta="SWIMMING POOL · DAY VIEW"> <img src="/assets/experiences/pool/pool-3.jpg" alt="Daylight view of the Le Bay tiled swimming pool surrounded by lush green bamboo"> </div> <div class="pool-inset" data-lightbox-src="/assets/experiences/pool/pool-1.jpg" data-lightbox-title="Stone Cascade Waterfall" data-lightbox-meta="SWIMMING POOL · NIGHT VIEW"> <img src="/assets/experiences/pool/pool-1.jpg" alt="Stone waterfall pouring into the illuminated blue Le Bay swimming pool at night"> </div> <div class="pool-inset-badge" aria-hidden="true"> <strong>Le Bay</strong> <span>SIGNATURE POOL</span> </div> </div> </div> </section> <!-- Section 2: Real Pool Video & Interactive Gallery (Dark) --> <section class="twilight-section is-dark" id="pool-tour" aria-labelledby="pool-tour-title"> <div class="twilight-inner"> <div class="twilight-top"> <div class="twilight-header scroll-reveal"> <div class="section-kicker-row"> <p class="section-kicker">VIDEO &amp; GALLERY</p> <span class="section-rule" aria-hidden="true"></span> </div> <h2 id="pool-tour-title"> <span class="mask-line"><span>Pool Tour</span></span> </h2> <p class="editorial-lead">Watch the evening walkthrough of our illuminated swimming pool, or switch between every real photograph below.</p> </div> <div class="mood-switch" role="group" aria-label="Swimming pool media switcher"> <button type="button" class="mood-btn" data-stage="video" aria-pressed="true">VIDEO</button> <button type="button" class="mood-btn" data-stage="night" aria-pressed="false">NIGHT</button> <button type="button" class="mood-btn" data-stage="waterfall" aria-pressed="false">WATERFALL</button> <button type="button" class="mood-btn" data-stage="day" aria-pressed="false">DAY</button> </div> </div> <div class="mood-stage scroll-reveal" id="pool-stage"> <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="/assets/experiences/pool/pool-video.mp4" poster="/assets/experiences/pool/pool-2.jpg" autoplay muted loop playsinline controls preload="auto"></video> <img class="stage-media" data-stage-item="night" src="/assets/experiences/pool/pool-2.jpg" alt="Night view of the glowing blue Le Bay tiled swimming pool"> <img class="stage-media" data-stage-item="waterfall" src="/assets/experiences/pool/pool-1.jpg" alt="Illuminated stone waterfall flowing into the pool at night"> <img class="stage-media" data-stage-item="day" src="/assets/experiences/pool/pool-3.jpg" alt="Sunlit daytime view of the Le Bay swimming pool lined with bamboo"> </div> <div class="pool-strip scroll-reveal"> <button type="button" class="strip-card" data-jump-stage="day"> <img src="/assets/experiences/pool/pool-3.jpg" alt="Daylight bamboo-lined pool"> <span class="strip-caption">DAYLIGHT POOL</span> </button> <button type="button" class="strip-card" data-jump-stage="night"> <img src="/assets/experiences/pool/pool-2.jpg" alt="Night illuminated Le Bay pool"> <span class="strip-caption">NIGHT ILLUMINATION</span> </button> <button type="button" class="strip-card" data-jump-stage="waterfall"> <img src="/assets/experiences/pool/pool-1.jpg" alt="Stone cascade waterfall at night"> <span class="strip-caption">WATERFALL CASCADE</span> </button> </div> <div class="pool-pillars"> <div class="pillar scroll-reveal"> <span class="pillar-num">01</span> <h3>Signature Tiled Basin</h3> <p>Crisp cobalt mosaic tiles inlaid with Le Bay lettering, nestled between towering natural bamboo walls and palms.</p> </div> <div class="pillar scroll-reveal"> <span class="pillar-num">02</span> <h3>Stone Cascade Waterfall</h3> <p>A textured stone fountain gently spills across the poolside, adding calm water sound and refreshing movement.</p> </div> <div class="pillar scroll-reveal"> <span class="pillar-num">03</span> <h3>Lit Evening Sanctuary</h3> <p>Underwater blue lighting and glowing palm wraps turn the courtyard into a vibrant evening retreat after sunset.</p> </div> </div> </div> </section> <!-- Section 3: Playing Zone (Video + Split + All 6 Real Photos) --> <section class="play-section" id="play" aria-labelledby="play-title"> <span class="bg-watermark play-watermark" aria-hidden="true">Recreation</span> <div class="play-header scroll-reveal"> <div class="section-kicker-row"> <span class="section-rule" aria-hidden="true"></span> <p class="section-kicker">PLAYING ZONE</p> <span class="section-rule" aria-hidden="true"></span> </div> <h2 id="play-title"> <span class="mask-line"><span>Play &amp; Unwind</span></span> </h2> <p class="editorial-lead">Set inside our open brick-pillared pavilion overlooking the lit garden and pool, the playing zone brings together billiards, foosball, carrom, and relaxed evening seating.</p> </div> <!-- Real Playing Zone Video Tour --> <div class="play-video-card scroll-reveal"> <video src="/assets/experiences/play/play-video.mp4" poster="/assets/experiences/play/play-3.jpg" autoplay muted loop playsinline controls preload="auto"></video> <div class="video-meta-bar"> <strong>Playing Zone Walkthrough</strong> <span>BILLIARDS &middot; FOOSBALL &middot; CARROM &middot; LANTERN PAVILION</span> </div> </div> <!-- Light + Dark Split Arena Highlights --> <div class="arenas-split"> <article class="arena-card arena-card--outdoor scroll-reveal"> <span class="arena-num" aria-hidden="true">01</span> <div class="arena-photo" data-lightbox-src="/assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · DAY VIEW"> <img src="/assets/experiences/play/play-1.jpg" alt="Daylight billiards table with racked balls looking out to tropical greenery"> </div> <div class="section-kicker-row"> <p class="section-kicker">DAYTIME PAVILION</p> <span class="section-rule" aria-hidden="true"></span> </div> <h3>Breezy Matches</h3> <p class="scroll-copy" data-scroll-words data-start="8" data-span="34">Spend unhurried afternoons rallying over billiards and foosball between exposed-brick pillars open to the sea breeze and lush garden greenery right beside the pool.</p> <ul class="arena-tags"> <li>Billiards Table</li> <li>Foosball</li> <li>Open Brick Arches</li> <li>Garden Breeze</li> </ul> </article> <article class="arena-card arena-card--indoor is-dark scroll-reveal"> <span class="arena-num" aria-hidden="true">02</span> <div class="arena-photo" data-lightbox-src="/assets/experiences/play/play-3.jpg" data-lightbox-title="Lantern-Lit Games Lounge" data-lightbox-meta="PLAYING ZONE · EVENING VIEW"> <img src="/assets/experiences/play/play-3.jpg" alt="Warm evening games pavilion with red lanterns, foosball, billiards, and blue pool lights outside"> </div> <div class="section-kicker-row"> <p class="section-kicker">EVENING LOUNGE</p> <span class="section-rule" aria-hidden="true"></span> </div> <h3>Lantern Nights</h3> <p class="scroll-copy" data-scroll-words data-start="10" data-span="34">After sunset, warm red lanterns and hanging bulbs glow across the carrom board, billiards, foosball, and dining tables with the shimmering blue pool just outside.</p> <ul class="arena-tags"> <li>Carrom Board</li> <li>Evening Lighting</li> <li>Dining Tables</li> <li>Poolside View</li> </ul> </article> </div> <!-- Full 6-Photo Real Playing Zone Gallery --> <div class="gallery-board scroll-reveal"> <div class="filter-bar"> <h3>Playing Zone Gallery</h3> <div class="filter-tabs" role="group" aria-label="Filter playing zone photos"> <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">ALL (6)</button> <button type="button" class="filter-btn" data-filter="billiards" aria-pressed="false">BILLIARDS</button> <button type="button" class="filter-btn" data-filter="foosball" aria-pressed="false">FOOSBALL</button> <button type="button" class="filter-btn" data-filter="lounge" aria-pressed="false">CARROM &amp; LOUNGE</button> </div> </div> <div class="photo-grid" id="photo-grid"> <article class="photo-tile" data-category="billiards"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-1.jpg" data-lightbox-title="Daylight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS"> <img src="/assets/experiences/play/play-1.jpg" alt="Racked billiards table in daylight looking toward foosball and garden plants"> <div class="photo-tile-body"> <p class="photo-meta">BILLIARDS &middot; DAYLIGHT</p> <h4>Classic Pool Table</h4> <p>Green felt billiards framed by brick columns opening onto lush coastal foliage.</p> </div> </button> </article> <article class="photo-tile" data-category="foosball"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-2.jpg" data-lightbox-title="Pavilion Foosball" data-lightbox-meta="PLAYING ZONE · FOOSBALL"> <img src="/assets/experiences/play/play-2.jpg" alt="Foosball table aligned with the billiards table in the daytime pavilion"> <div class="photo-tile-body"> <p class="photo-meta">FOOSBALL &middot; DAYLIGHT</p> <h4>Foosball Arena</h4> <p>Ready for quick group tournaments beside the main billiards floor and lounge.</p> </div> </button> </article> <article class="photo-tile photo-tile--dark" data-category="lounge"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-3.jpg" data-lightbox-title="Evening Games Pavilion" data-lightbox-meta="PLAYING ZONE · LOUNGE"> <img src="/assets/experiences/play/play-3.jpg" alt="Wide evening view of the brick games pavilion lit with warm glowing lanterns"> <div class="photo-tile-body"> <p class="photo-meta">LOUNGE &middot; EVENING</p> <h4>Lantern Pavilion</h4> <p>Warm hanging bulbs and red lanterns overlooking the blue-lit swimming pool.</p> </div> </button> </article> <article class="photo-tile photo-tile--dark" data-category="lounge"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-4.jpg" data-lightbox-title="Carrom Board Corner" data-lightbox-meta="PLAYING ZONE · CARROM"> <img src="/assets/experiences/play/play-4.jpg" alt="Carrom board arranged in the foreground of the warmly lit playing lounge"> <div class="photo-tile-body"> <p class="photo-meta">CARROM &middot; EVENING</p> <h4>Carrom Corner</h4> <p>Relaxed family carrom matches beside the foosball and billiards zone.</p> </div> </button> </article> <article class="photo-tile photo-tile--dark" data-category="billiards"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-5.jpg" data-lightbox-title="Twilight Billiards" data-lightbox-meta="PLAYING ZONE · BILLIARDS"> <img src="/assets/experiences/play/play-5.jpg" alt="Billiards table with crossed cues in warm evening light"> <div class="photo-tile-body"> <p class="photo-meta">BILLIARDS &middot; EVENING</p> <h4>Night Cue Sessions</h4> <p>Gather with friends for late-evening pool games under warm golden pendants.</p> </div> </button> </article> <article class="photo-tile photo-tile--dark" data-category="foosball"> <button type="button" class="photo-tile-btn" data-lightbox-src="/assets/experiences/play/play-6.jpg" data-lightbox-title="Night Foosball Match" data-lightbox-meta="PLAYING ZONE · FOOSBALL"> <img src="/assets/experiences/play/play-6.jpg" alt="Close view of the foosball table inside the glowing brick evening lounge"> <div class="photo-tile-body"> <p class="photo-meta">FOOSBALL &middot; EVENING</p> <h4>Evening Foosball</h4> <p>High-energy matches bathed in the pavilion's signature warm evening glow.</p> </div> </button> </article> </div> </div> </section> <!-- Closing Cloud Horizon --> <section class="closing-horizon" aria-labelledby="closing-title"> <video class="closing-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video> <div class="closing-inner scroll-reveal"> <p class="section-kicker">LE BAY BEACH RESORT</p> <h2 id="closing-title">See You by the Bay</h2> <div class="closing-actions"> <a href="/about" data-cloud-link data-cloud-title="About Us">OUR STORY &amp; VISION</a> <a class="closing-secondary" href="/#gate" data-cloud-link data-cloud-title="Le Bay Gate">&larr; RETURN TO GATE</a> </div> </div> </section> </main> <!-- Full-screen photo lightbox --> <dialog class="lightbox" id="lightbox" data-lenis-prevent aria-label="Image preview"> <div class="lightbox-inner"> <img id="lightbox-img" src="" alt=""> <div class="lightbox-bar"> <div class="lightbox-caption"> <strong id="lightbox-title"></strong> <span id="lightbox-meta"></span> </div> <button type="button" class="lightbox-close" id="lightbox-close">CLOSE</button> </div> </div> </dialog> <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cloudEntry = document.getElementById('cloud-entry');
+    const cloudEntryVideos = Array.from(cloudEntry.querySelectorAll('video'));
+    if (cloudEntryVideos[1]) {
+      cloudEntryVideos[1].addEventListener('loadedmetadata', () => {
+        if (cloudEntryVideos[1].duration > 8) cloudEntryVideos[1].currentTime = 7.5;
+      }, { once: true });
+    }
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        cloudEntry.classList.add('is-cleared');
+        window.setTimeout(() => cloudEntry.remove(), prefersReducedMotion.matches ? 50 : 1400);
+      }, prefersReducedMotion.matches ? 0 : 280);
+    });
+
+    // Outgoing cloud transition
+    const cloudOverlay = document.getElementById('cloud-transition');
+    const cloudVideos = Array.from(cloudOverlay.querySelectorAll('video'));
+    const transitionTitle = document.getElementById('transition-title');
+    document.querySelectorAll('[data-cloud-link]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = event.currentTarget.href;
+        if (prefersReducedMotion.matches) { window.location.assign(destination); return; }
+        transitionTitle.textContent = event.currentTarget.dataset.cloudTitle || 'Le Bay';
+        cloudVideos.forEach((v, i) => {
+          if (i === 1 && v.readyState >= 1) v.currentTime = 8.5;
+          v.play().catch(() => {});
+        });
+        cloudOverlay.classList.add('is-active');
+        window.setTimeout(() => window.location.assign(destination), 1150);
+      });
+    });
+    function replayExperiencesEntry() {
+      if (prefersReducedMotion.matches) return;
+      document.querySelectorAll('.brand, .hero-eyebrow, .hero-title-anim, .hero-sub, .hero-rule, .hero-scroll, .exp-hero .exp-hero-bg').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+
+    window.addEventListener('pageshow', event => {
+      cloudOverlay.classList.remove('is-active');
+      cloudVideos.forEach(v => v.pause());
+      if (event.persisted) replayExperiencesEntry();
+    });
+
+    // Ambient bamboo & cloud motion toggle
+    const ambientVideos = Array.from(document.querySelectorAll('.ambient-media'));
+    const motionToggle = document.getElementById('motion-toggle');
+    let pausedByUser = false;
+    function syncAmbientPlayback() {
+      const shouldPause = pausedByUser || prefersReducedMotion.matches;
+      ambientVideos.forEach((video, i) => {
+        if (shouldPause) {
+          video.pause();
+          if (video.readyState >= 1 && video.currentTime === 0) video.currentTime = i === 1 ? 2.4 : 0.6;
+        } else {
+          video.play().catch(() => {});
+        }
+      });
+      motionToggle.dataset.paused = String(shouldPause);
+      motionToggle.setAttribute('aria-label', shouldPause ? 'Play ambient motion' : 'Pause ambient motion');
+    }
+    const rightBamboo = document.querySelector('#bamboo-right video');
+    if (rightBamboo) {
+      rightBamboo.addEventListener('loadedmetadata', () => {
+        if (rightBamboo.duration > 3.5) rightBamboo.currentTime = 3.2;
+      }, { once: true });
+    }
+    motionToggle.addEventListener('click', () => { pausedByUser = !pausedByUser; syncAmbientPlayback(); });
+    prefersReducedMotion.addEventListener('change', syncAmbientPlayback);
+    syncAmbientPlayback();
+
+    // Pool Video / Photo Stage Switcher
+    const stageButtons = Array.from(document.querySelectorAll('[data-stage]'));
+    const stageItems = Array.from(document.querySelectorAll('[data-stage-item]'));
+    const poolVideoEl = document.getElementById('pool-video-el');
+    function selectPoolStage(key) {
+      stageButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stage === key)));
+      stageItems.forEach(item => item.classList.toggle('is-active', item.dataset.stageItem === key));
+      if (key !== 'video' && poolVideoEl) poolVideoEl.pause();
+    }
+    stageButtons.forEach(btn => btn.addEventListener('click', () => selectPoolStage(btn.dataset.stage)));
+    document.querySelectorAll('[data-jump-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectPoolStage(btn.dataset.jumpStage);
+        document.getElementById('pool-stage').scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+
+    // Playing Zone Gallery Filter
+    const photoTiles = Array.from(document.querySelectorAll('#photo-grid .photo-tile'));
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        photoTiles.forEach(tile => tile.classList.toggle('is-hidden', filter !== 'all' && tile.dataset.category !== filter));
+      });
+    });
+
+    // Native <dialog> Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbMeta = document.getElementById('lightbox-meta');
+    document.querySelectorAll('[data-lightbox-src]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        lbImg.src = trigger.dataset.lightboxSrc;
+        lbImg.alt = trigger.dataset.lightboxTitle || '';
+        lbTitle.textContent = trigger.dataset.lightboxTitle || '';
+        lbMeta.textContent = trigger.dataset.lightboxMeta || '';
+        lightbox.showModal();
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    // Word-by-word scroll illumination
+    const wordContainers = Array.from(document.querySelectorAll('[data-scroll-words]'));
+    const allWordGroups = [];
+    for (const container of wordContainers) {
+      const baseStart = Number(container.dataset.start || 8);
+      const totalSpan = Number(container.dataset.span || 34);
+      const text = container.textContent.trim();
+      const fragment = document.createDocumentFragment();
+      const spans = [];
+      for (const token of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(token)) fragment.appendChild(document.createTextNode(token));
+        else if (token) {
+          const span = document.createElement('span');
+          span.className = 'scroll-word';
+          span.textContent = token;
+          fragment.appendChild(span);
+          spans.push(span);
+        }
+      }
+      container.textContent = '';
+      container.appendChild(fragment);
+      const count = spans.length;
+      const spread = 8;
+      spans.forEach((word, idx) => {
+        const p = count > 1 ? idx / (count - 1) : 0;
+        const start = baseStart + p * Math.max(8, totalSpan - spread);
+        word.style.setProperty('--w-start', `${start.toFixed(2)}%`);
+        word.style.setProperty('--w-end', `${(start + spread).toFixed(2)}%`);
+      });
+      allWordGroups.push({ container, spans });
+    }
+
+    // Active nav highlight
+    const navLinks = new Map(Array.from(document.querySelectorAll('.section-nav a[href^="#"]')).map(l => [l.getAttribute('href').slice(1), l]));
+    if ('IntersectionObserver' in window && navLinks.size) {
+      const ratios = new Map();
+      const navObs = new IntersectionObserver(entries => {
+        for (const e of entries) ratios.set(e.target.id, e.intersectionRatio);
+        let bestId = null; let bestRatio = 0.15;
+        for (const [id, r] of ratios) { if (r > bestRatio) { bestRatio = r; bestId = id; } }
+        for (const [id, link] of navLinks) {
+          if (id === bestId) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }, { threshold: [0.1, 0.3, 0.55] });
+      for (const id of navLinks.keys()) { const el = document.getElementById(id); if (el) navObs.observe(el); }
+    }
+
+    // Fallback for browsers without native Scroll-Driven Animations
+    const supportsScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+    if (!supportsScrollTimeline && !prefersReducedMotion.matches) {
+      document.documentElement.classList.add('is-scroll-fallback');
+      const progressBar = document.getElementById('scroll-progress');
+      const revealEls = document.querySelectorAll('.scroll-reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          for (const e of entries) { if (!e.isIntersecting) continue; e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+      let rafId = 0;
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      function updateFallback() {
+        rafId = 0;
+        if (window.LeBayPremium && window.LeBayPremium.active) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.transform = `scaleX(${clamp(window.scrollY / maxScroll).toFixed(4)})`;
+        const vh = window.innerHeight;
+        for (const group of allWordGroups) {
+          const rect = group.container.getBoundingClientRect();
+          const progress = clamp((vh * 0.9 - rect.top) / (vh * 0.45));
+          const len = group.spans.length;
+          group.spans.forEach((w, i) => {
+            const p = len > 1 ? i / (len - 1) : 0;
+            w.style.opacity = (0.22 + clamp((progress - p * 0.78) / 0.22) * 0.78).toFixed(3);
+          });
+        }
+      }
+      window.addEventListener('scroll', () => { if (!rafId) rafId = window.requestAnimationFrame(updateFallback); }, { passive: true });
+      updateFallback();
+    }
+  </script> </body> </html>
