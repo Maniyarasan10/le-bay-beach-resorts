@@ -145,6 +145,8 @@
 
   /* Header */
   .amen-header {
+    position: relative;
+    z-index: 10;
     text-align: center;
     max-width: 720px;
   }
@@ -215,7 +217,7 @@
     position: relative;
     width: 100%;
     flex: 1;
-    min-height: 300px;
+    min-height: 220px;
     display: grid;
     place-items: center;
     perspective: 1450px;
@@ -253,14 +255,15 @@
     position: absolute;
     inset: 0;
     border-radius: 18px;
-    padding: 20px 18px;
+    padding: 16px 16px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     text-align: center;
     background: var(--card-bg, #06265c);
-    color: var(--card-ink, #f6f3ec);
+    color: #f6f3ec;
     border: 1.5px solid rgba(215, 189, 142, 0.52);
     box-shadow: var(--card-shadow);
     backface-visibility: visible;
@@ -273,8 +276,9 @@
     content: "";
     position: absolute;
     inset: 8px;
+    z-index: 2;
     border-radius: 12px;
-    border: 1px solid rgba(215, 189, 142, 0.28);
+    border: 1px solid rgba(215, 189, 142, 0.34);
     pointer-events: none;
   }
 
@@ -284,6 +288,8 @@
   }
 
   .amen-card-top {
+    position: relative;
+    z-index: 3;
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -291,30 +297,46 @@
     font-family: "Gate Caps", Georgia, serif;
     font-size: 9px;
     letter-spacing: 0.2em;
-    opacity: 0.84;
+    opacity: 0.94;
+    text-shadow: 0 1px 6px rgba(4, 16, 36, 0.85);
   }
 
-  .amen-card-icon {
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: rgba(246, 243, 236, 0.14);
-    border: 1px solid rgba(215, 189, 142, 0.38);
+  .amen-card-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--media-bg, #06265c);
   }
-  .amen-card[data-light="true"] .amen-card-icon {
-    background: rgba(6, 38, 92, 0.06);
-    border-color: rgba(138, 109, 59, 0.36);
+  .amen-card-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 16, 36, 0.38) 0%,
+      rgba(4, 16, 36, 0) 22%,
+      rgba(4, 16, 36, 0) 62%,
+      rgba(4, 16, 36, 0.74) 100%
+    );
+    pointer-events: none;
   }
-  .amen-card-icon svg {
-    width: 44px;
-    height: 44px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .amen-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--media-pos, center center);
+    display: block;
+    pointer-events: none;
+  }
+
+  .amen-card-body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 0 2px 10px rgba(4, 16, 36, 0.85);
   }
 
   .amen-card-title {
@@ -327,14 +349,14 @@
   .amen-card-sub {
     font-style: italic;
     font-size: 14px;
-    opacity: 0.86;
+    opacity: 0.9;
     margin-top: 2px;
   }
 
   .amen-card-desc {
-    font-size: 13px;
-    line-height: 1.44;
-    opacity: 0.9;
+    font-size: 12.5px;
+    line-height: 1.4;
+    opacity: 0.92;
     max-width: 24ch;
   }
 
@@ -365,6 +387,8 @@
 
   /* Bottom Active Amenity Readout & Controls */
   .amen-footer {
+    position: relative;
+    z-index: 10;
     width: min(100%, 820px);
     display: flex;
     flex-direction: column;
@@ -437,9 +461,7 @@
     .ring-nav-btn { width: 40px; height: 40px; font-size: 16px; }
     .ring-nav-btn--prev { left: 4px; }
     .ring-nav-btn--next { right: 4px; }
-    .amen-card { padding: 16px 14px; }
-    .amen-card-icon { width: 64px; height: 64px; }
-    .amen-card-icon svg { width: 34px; height: 34px; }
+    .amen-card { padding: 14px 12px; gap: 6px; }
     .amen-card-desc { display: none; }
     .amen-card-title {
       line-height: 1.14;
@@ -518,28 +540,16 @@
     else v.play().catch(() => {});
   });
 
-  const ICONS = [
-    '<rect x="8" y="22" width="84" height="32" rx="6"/><path d="M18 44h64M28 66q-6 10 0 18M50 66q-6 10 0 18M72 66q-6 10 0 18"/>',
-    '<rect x="8" y="22" width="84" height="54" rx="4"/><path d="M34 90h32M50 76v14M36 8l14 14 14-14"/>',
-    '<path d="M12 40q38-34 76 0M26 56q24-22 48 0M39 69q11-10 22 0"/><circle cx="50" cy="83" r="4"/>',
-    '<path d="M24 90V14h52v76M14 90h72"/><circle cx="64" cy="54" r="3"/>',
-    '<path d="M18 92V24q0-16 20-12t18 12M40 28h32M46 40l-4 14M58 40v18M68 40l5 14M40 66l-4 14M58 70v16M74 66l5 14"/>',
-    '<path d="M50 34q22 28 22 40a22 22 0 0 1-44 0q0-12 22-40zM30 8q-7 9 0 18M50 4q-7 9 0 18M70 8q-7 9 0 18"/>',
-    '<rect x="14" y="52" width="72" height="34" rx="16"/><circle cx="32" cy="30" r="9"/><circle cx="57" cy="19" r="6"/><circle cx="68" cy="39" r="4"/>',
-    '<rect x="28" y="36" width="44" height="56" rx="10"/><path d="M42 36V22h16v14M50 22V10h22M38 60h24"/>',
-    '<path d="M24 92V40M16 10h16v30H16zM32 16h8M32 24h8M32 32h8M64 92V44M56 12h16l-2 32H58z"/>'
-  ];
-
   const ALL_ITEMS = [
-    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false },
-    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true  },
-    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false },
-    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false },
-    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false },
-    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true  },
-    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false },
-    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary shampoo available for your grooming needs.',                   bg: '#5b3430', ink: '#f6f3ec', light: false },
-    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true  }
+    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    img: '/assets/amenities/air-conditioner.jpg', pos: 'center center', fit: 'cover',   mediaBg: '#e8e0d5', note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false },
+    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    img: '/assets/amenities/tv.jpg',              pos: 'center 42%', fit: 'cover',   mediaBg: '#121824', note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true  },
+    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    img: '/assets/amenities/wifi.jpg',            pos: 'center 48%', fit: 'cover',   mediaBg: '#1f2836', note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false },
+    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   img: '/assets/amenities/washroom.jpg',        pos: 'center 58%', fit: 'cover',   mediaBg: '#8e867c', note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false },
+    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   img: '/assets/amenities/shower.jpg',          pos: '62% center', fit: 'cover',   mediaBg: '#6c7275', note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false },
+    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   img: '/assets/amenities/hot%20water.webp',    pos: 'center 30%', fit: 'cover',   mediaBg: '#232629', note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true  },
+    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', img: '/assets/amenities/soap.jpg',            pos: 'center 76%', fit: 'cover',   mediaBg: '#e4e5e7', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false },
+    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', img: '/assets/amenities/shampoo.jpg',         pos: 'center center', fit: 'cover', mediaBg: '#9cb8d5', note: 'Complimentary shampoo available for your grooming needs.', bg: '#5b3430', ink: '#f6f3ec', light: false },
+    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', img: '/assets/amenities/toothbrush.jpg',      pos: 'center 66%', fit: 'cover',   mediaBg: '#d8ccc0', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true  }
   ];
 
   const viewport = document.getElementById('ring-viewport');
@@ -568,12 +578,21 @@
     const h = window.innerHeight;
     const mobile = w <= 768;
     const tablet = w < 1024;
-    const cw = mobile ? 174 : (tablet ? 202 : 226);
-    const ch = mobile ? 232 : (tablet ? 268 : 298);
+    const baseCw = mobile ? 174 : (tablet ? 202 : 226);
+    const baseCh = mobile ? 232 : (tablet ? 268 : 298);
     const n = Math.max(3, list.length);
-    const baseR = (cw / 2) / Math.tan(Math.PI / n) + (mobile ? 26 : 64);
-    const maxR = Math.min(w * 0.42, mobile ? 300 : 420);
-    return { cw, ch, r: Math.max(mobile ? 280 : 250, Math.min(baseR, maxR, h * 0.56)) };
+    const baseR = (baseCw / 2) / Math.tan(Math.PI / n) + (mobile ? 26 : 64);
+    const maxR = Math.min(w * 0.42, mobile ? 280 : 400);
+    const r = Math.max(mobile ? 240 : 250, Math.min(baseR, maxR, h * 0.52));
+
+    const persp = mobile ? 1080 : 1450;
+    const scale = persp / Math.max(240, persp - r);
+    const availH = viewport.clientHeight || (h * 0.54);
+    const maxCh = Math.floor((availH * 0.84) / scale);
+    const ch = Math.max(168, Math.min(baseCh, maxCh));
+    const cw = ch < baseCh ? Math.round(ch * 0.75) : baseCw;
+
+    return { cw, ch, r };
   }
 
   function renderCards() {
@@ -586,18 +605,20 @@
     track.innerHTML = list.map((it, idx) => `
       <article class="amen-card" data-idx="${idx}" data-id="${it.id}" data-light="${it.light}"
         style="--card-bg:${it.bg};--card-ink:${it.ink};transform:rotateY(${idx * step}deg) translateZ(${r}px)">
+        <div class="amen-card-media" style="--media-bg:${it.mediaBg};--media-pos:${it.pos}">
+          <img src="${it.img}" alt="${it.title}" loading="eager" />
+        </div>
         <div class="amen-card-top">
           <span>NO. ${String(it.id + 1).padStart(2, '0')}</span>
           <span>${it.cat.toUpperCase()}</span>
         </div>
-        <div class="amen-card-icon">
-          <svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[it.id]}</svg>
+        <div class="amen-card-body">
+          <div>
+            <h2 class="amen-card-title">${it.title}</h2>
+            <p class="amen-card-sub">${it.sub}</p>
+          </div>
+          <p class="amen-card-desc">${it.note}</p>
         </div>
-        <div>
-          <h2 class="amen-card-title">${it.title}</h2>
-          <p class="amen-card-sub">${it.sub}</p>
-        </div>
-        <p class="amen-card-desc">${it.note}</p>
       </article>
     `).join('');
 

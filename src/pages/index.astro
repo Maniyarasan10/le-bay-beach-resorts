@@ -45,12 +45,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 1.05s cubic-bezier(.22, 1, .36, 1), visibility 1.05s ease;
+      will-change: opacity;
     }
     #coastal-loader.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+    #loader-scene.is-settled > *,
+    #loader-scene.is-settled .sun-group > img {
+      animation: none !important;
+      opacity: 1 !important;
     }
 
     /*
@@ -1862,16 +1868,17 @@
     function finishLogoTransition() {
       if (logo.parentElement === logoSlot) return;
       logo.removeEventListener('transitionend', onLogoTransitionEnd);
+      logo.classList.add('is-settled');
       logoSlot.appendChild(logo);
       logo.removeAttribute('style');
       header.classList.add('is-visible');
       track.classList.add('is-visible');
       loader.classList.add('hidden');
-      window.setTimeout(() => loader.remove(), 750);
+      window.setTimeout(() => loader.remove(), 1100);
     }
 
     function onLogoTransitionEnd(event) {
-      if (event.target === logo && event.propertyName === 'left') {
+      if (event.target === logo && event.propertyName === 'transform') {
         finishLogoTransition();
       }
     }
@@ -1879,32 +1886,37 @@
     function transitionLogo() {
       const start = logo.getBoundingClientRect();
       const end = logoSlot.getBoundingClientRect();
-      const duration = reducedMotion ? 500 : 1250;
+      const duration = reducedMotion ? 400 : 1200;
       const startScale = start.width / 576;
       const endScale = end.width / 576;
+      const dx = end.left - start.left;
+      const dy = end.top - start.top;
 
+      logo.classList.add('is-settled');
       logo.style.position = 'fixed';
       logo.style.left = `${start.left}px`;
       logo.style.top = `${start.top}px`;
+      logo.style.margin = '0';
       logo.style.transformOrigin = '0 0';
-      logo.style.transform = `scale(${startScale})`;
+      logo.style.transform = `translate3d(0, 0, 0) scale(${startScale})`;
       logo.style.zIndex = '10001';
-      logo.style.transition = [
-        `left ${duration}ms cubic-bezier(.16,1,.3,1)`,
-        `top ${duration}ms cubic-bezier(.16,1,.3,1)`,
-        `transform ${duration}ms cubic-bezier(.16,1,.3,1)`
-      ].join(', ');
+      logo.style.willChange = 'transform';
+      logo.style.transition = `transform ${duration}ms cubic-bezier(.16, 1, .3, 1)`;
       logo.addEventListener('transitionend', onLogoTransitionEnd);
       document.body.appendChild(logo);
+
+      /* Reveal hero & header while the white backdrop dissolves smoothly */
+      track.classList.add('is-visible');
       header.classList.add('is-visible');
+      loader.classList.add('hidden');
 
       window.requestAnimationFrame(() => {
-        logo.style.left = `${end.left}px`;
-        logo.style.top = `${end.top}px`;
-        logo.style.transform = `scale(${endScale})`;
+        window.requestAnimationFrame(() => {
+          logo.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${endScale})`;
+        });
       });
 
-      window.setTimeout(finishLogoTransition, duration + 150);
+      window.setTimeout(finishLogoTransition, duration + 180);
     }
 
     function scrollToOpenGate(smooth = true) {
